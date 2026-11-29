@@ -14,6 +14,7 @@ const POSTED = path.join(ROOT, "queue", "posted.json");
 const args = new Set(process.argv.slice(2));
 const DRY = args.has("--dry-run");
 const CHECK = args.has("--check");
+const TEST_REEL = args.has("--test-reel"); // builds a Reel container from media/reels/test.mp4 but never publishes it
 
 const env = (k, d) => process.env[k] || d;
 const IG_BASE = env("IG_API_BASE", "https://graph.instagram.com");
@@ -110,14 +111,39 @@ async function igWaitReady(containerId, maxWaitMs) {
   throw new Error("Instagram took too long to process the media");
 }
 
+// Reels: Drive links aren't a clean video link for Instagram, so mirror-reels.js copies the
+// video into media/reels/<id>.mp4 and GitHub Pages serves it. Wait until Pages has it live.
+async function waitForUrl(url, maxWaitMs) {
+  const start = Date.now();
+  while (true) {
+    try {
+      const r = await fetch(url, { method: "HEAD" });
+      if (r.ok && /video|mp4/i.test(r.headers.get("content-type") || "")) return;
+    } catch { /* not up yet */ }
+    if (Date.now() - start > maxWaitMs) throw new Error(`video isn't live at ${url} yet (GitHub Pages may still be updating)`);
+    await sleep(15_000);
+  }
+}
+
+async function reelVideoUrl(p) {
+  const mirrored = `media/reels/${p.id}.mp4`;
+  let url;
+  if (fs.existsSync(path.join(ROOT, mirrored))) url = publicUrl(mirrored);
+  else if (/drive\.(google|usercontent\.google)\.com/i.test(p.media[0])) throw new Error("reel video hasn't been copied from Drive yet (mirror step)");
+  else url = publicUrl(p.media[0]);
+  await waitForUrl(url, Number(env("PAGES_WAIT_MS", "480000")));
+  return url;
+}
+
 async function postInstagram(p) {
   const uid = process.env.IG_USER_ID;
   let containerId;
   if (p.type === "image") {
     ({ json: { id: containerId } } = await http("POST", igUrl(`${uid}/media`, { image_url: publicUrl(p.media[0]), caption: p.caption })));
   } else if (p.type === "reel") {
+    const videoUrl = await reelVideoUrl(p);
     ({ json: { id: containerId } } = await http("POST", igUrl(`${uid}/media`, {
-      media_type: "REELS", video_url: publicUrl(p.media[0]), caption: p.caption, share_to_feed: "true",
+      media_type: "REELS", video_url: videoUrl, caption: p.caption, share_to_feed: "true",
     })));
   } else {
     const kids = [];
@@ -201,6 +227,18 @@ async function postLinkedIn(p) {
   return { id: postUrn, note };
 }
 
+async function testReel() {
+  const url = publicUrl("media/reels/test.mp4");
+  log(`Checking ${url} ...`);
+  await waitForUrl(url, Number(env("PAGES_WAIT_MS", "480000")));
+  log("Video is live on GitHub Pages.");
+  const { json } = await http("POST", igUrl(`${process.env.IG_USER_ID}/media`, {
+    media_type: "REELS", video_url: url, caption: "test (not published)",
+  }));
+  await igWaitReady(json.id, 300_000);
+  log("TEST PASSED: Instagram accepted and processed the Reel. Nothing was published.");
+}
+
 // ---------- main ----------
 async function main() {
   const queue = readJson(QUEUE, []);
@@ -210,6 +248,7 @@ async function main() {
     process.exit(1);
   }
   if (CHECK) return log(`Queue looks good: ${queue.length} post(s).`);
+  if (TEST_REEL) return testReel();
 
   const posted = readJson(POSTED, {});
   const save = () => !DRY && fs.writeFileSync(POSTED, JSON.stringify(posted, null, 2) + "\n");
