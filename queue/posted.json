@@ -33,5 +33,126 @@
     "status": "posted",
     "at": "2026-11-28T14:51:37.606Z",
     "platform_id": "18112282727287493"
+  },
+  "_insights": {
+    "generated_at": "2026-11-29T05:48:23.344Z",
+    "days": 21,
+    "instagram_followers": 9,
+    "instagram_media_count": 10,
+    "facebook_enabled": false,
+    "posts": [
+      {
+        "id": "2026-11-22-sunday-scaries-test",
+        "card_id": "",
+        "type": "carousel",
+        "posted_at": "2026-11-23T00:00:12.077Z",
+        "hook": "Sunday scaries check 🍪",
+        "instagram": {
+          "views": 7,
+          "reach": 3,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        }
+      },
+      {
+        "id": "2026-11-23-ig",
+        "card_id": "SS-0632",
+        "type": "carousel",
+        "posted_at": "2026-11-23T12:47:51.598Z",
+        "hook": "Monday brain, meet Monday snack 🍪",
+        "instagram": {
+          "views": 11,
+          "reach": 3,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        }
+      },
+      {
+        "id": "2026-11-24-ig",
+        "card_id": "SS-0150",
+        "type": "carousel",
+        "posted_at": "2026-11-24T12:48:30.915Z",
+        "hook": "Tuesday snack, fresh off the spreadsheet 🍪",
+        "instagram": {
+          "views": 7,
+          "reach": 3,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1
+        }
+      },
+      {
+        "id": "2026-11-25-ig",
+        "card_id": "SS-0215",
+        "type": "carousel",
+        "posted_at": "2026-11-25T13:52:15.818Z",
+        "hook": "Halfway to Friday 🍪",
+        "instagram": {
+          "views": 10,
+          "reach": 3,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        }
+      },
+      {
+        "id": "2026-11-26-ig",
+        "card_id": "SS-0799",
+        "type": "carousel",
+        "posted_at": "2026-11-26T13:51:19.089Z",
+        "hook": "Happy Thanksgiving from the spreadsheet corner 🍪",
+        "instagram": {
+          "views": 3,
+          "reach": 2,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        }
+      },
+      {
+        "id": "2026-11-27-ig",
+        "card_id": "RECAP",
+        "type": "carousel",
+        "posted_at": "2026-11-27T12:46:57.256Z",
+        "hook": "Long weekend leftovers 🍪",
+        "instagram": {
+          "views": 7,
+          "reach": 3,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        }
+      },
+      {
+        "id": "2026-11-28-ig",
+        "card_id": "SS-0461",
+        "type": "carousel",
+        "posted_at": "2026-11-28T14:51:37.606Z",
+        "hook": "Saturday coffee, Saturday snack 🍪",
+        "instagram": {
+          "views": 6,
+          "reach": 2,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        }
+      }
+    ]
   }
 }
