@@ -16,6 +16,7 @@ concurrency:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   publish:
@@ -26,6 +27,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Copy queued Reel videos from Drive
+        id: mirror
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p media/reels
+          node scripts/mirror-reels.js
+          git config user.name "happierhq-bot"
+          git config user.email "happierhq-bot@users.noreply.github.com"
+          git add media/reels
+          if ! git diff --cached --quiet; then
+            git commit -m "Copy Reel videos for GitHub Pages"
+            git pull --rebase && git push
+            gh api -X POST "repos/$REPO/pages/builds" >/dev/null || echo "Pages will rebuild on its own"
+          fi
       - name: Post anything that's due
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
