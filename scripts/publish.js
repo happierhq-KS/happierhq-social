@@ -227,6 +227,42 @@ async function postLinkedIn(p) {
   return { id: postUrn, note };
 }
 
+// ---------- facebook (cross-post of Instagram posts) ----------
+// Turned on only when FB_PAGE_ID and FB_PAGE_TOKEN secrets exist. Never blocks Instagram.
+const FB_BASE = env("FB_API_BASE", "https://graph.facebook.com");
+const FB_VERSION = env("FB_API_VERSION", "v24.0");
+const FB_ON = Boolean(process.env.FB_PAGE_ID && process.env.FB_PAGE_TOKEN);
+function fbUrl(p, params = {}) {
+  const u = new URL(`${FB_BASE}/${FB_VERSION}/${p}`);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  u.searchParams.set("access_token", process.env.FB_PAGE_TOKEN);
+  return u.toString();
+}
+
+async function postFacebook(p) {
+  const page = process.env.FB_PAGE_ID;
+  if (p.type === "reel") {
+    const videoUrl = await reelVideoUrl(p);
+    const { json: start } = await http("POST", fbUrl(`${page}/video_reels`, { upload_phase: "start" }));
+    await http("POST", `${env("FB_UPLOAD_BASE", "https://rupload.facebook.com")}/video-upload/${FB_VERSION}/${start.video_id}`, {
+      headers: { Authorization: `OAuth ${process.env.FB_PAGE_TOKEN}`, file_url: videoUrl },
+    });
+    await http("POST", fbUrl(`${page}/video_reels`, {
+      upload_phase: "finish", video_id: start.video_id, video_state: "PUBLISHED", description: p.caption,
+    }));
+    return start.video_id;
+  }
+  const ids = [];
+  for (const m of p.media) {
+    const { json } = await http("POST", fbUrl(`${page}/photos`, { url: publicUrl(m), published: "false" }));
+    ids.push(json.id);
+  }
+  const params = { message: p.caption };
+  ids.forEach((id, i) => { params[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id }); });
+  const { json } = await http("POST", fbUrl(`${page}/feed`, params));
+  return json.id;
+}
+
 async function testReel() {
   const url = publicUrl("media/reels/test.mp4");
   log(`Checking ${url} ...`);
@@ -258,7 +294,7 @@ async function main() {
     .filter((p) => new Date(p.publish_at) <= NOW)
     .sort((a, b) => Date.parse(a.publish_at) - Date.parse(b.publish_at));
 
-  if (!due.length) return log("Nothing due right now.");
+  if (!due.length) log("Nothing due right now.");
   if (!DRY && due.some((p) => p.platform === "instagram")) {
     if (!MEDIA_BASE_URL && due.some((p) => p.media.some((m) => !isUrl(m)))) throw new Error("MEDIA_BASE_URL isn't set, so Instagram can't fetch the images");
     for (const k of ["IG_USER_ID", "IG_ACCESS_TOKEN"]) if (!process.env[k]) throw new Error(`${k} isn't set`);
@@ -288,6 +324,29 @@ async function main() {
       failures++;
     }
     save();
+  }
+  // Facebook copies of Instagram posts that just went out (or are retrying).
+  if (FB_ON && !DRY) {
+    for (const p of queue) {
+      if (p.platform !== "instagram" || p.facebook === false) continue;
+      const ig = posted[p.id];
+      if (ig?.status !== "posted") continue;
+      const key = `${p.id}-fb`;
+      const prev = posted[key] || { tries: 0 };
+      if (["posted", "failed"].includes(prev.status)) continue;
+      if ((NOW - new Date(ig.at)) / 36e5 > LATE_HOURS) continue; // older posts aren't copied over
+      try {
+        const id = await postFacebook(p);
+        posted[key] = { status: "posted", at: new Date().toISOString(), platform_id: id };
+        log(`POSTED  ${key}  -> ${id}`);
+      } catch (e) {
+        const tries = (prev.tries || 0) + 1;
+        posted[key] = { status: tries >= MAX_TRIES ? "failed" : "retrying", tries, last_error: e.message, at: new Date().toISOString() };
+        console.error(`ERROR  ${key} (try ${tries} of ${MAX_TRIES}): ${e.message}`);
+        failures++;
+      }
+      save();
+    }
   }
   if (failures) process.exit(1); // a red run makes GitHub email you
 }
