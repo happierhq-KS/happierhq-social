@@ -1,0 +1,42 @@
+name: Test Reel posting (publishes nothing)
+
+# Copies a video from Drive, waits for GitHub Pages to serve it, then asks Instagram to
+# process it as a Reel. It stops before publishing, so nothing shows on the account.
+on:
+  workflow_dispatch:
+    inputs:
+      drive_file_id:
+        description: "Drive file ID of a test .mp4 (shared anyone with the link)"
+        required: true
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Copy the test video from Drive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          node scripts/mirror-reels.js --test "${{ inputs.drive_file_id }}"
+          git config user.name "happierhq-bot"
+          git config user.email "happierhq-bot@users.noreply.github.com"
+          git add media/reels/test.mp4
+          git diff --cached --quiet || (git commit -m "Reel test video" && git pull --rebase && git push)
+          gh api -X POST "repos/$REPO/pages/builds" >/dev/null || echo "Pages will rebuild on its own"
+      - name: Ask Instagram to process it (no publish)
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+        run: node scripts/publish.js --test-reel
