@@ -53,6 +53,8 @@ jobs:
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           IG_API_VERSION: ${{ vars.IG_API_VERSION }}
           LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: node scripts/publish.js ${{ inputs.dry_run && '--dry-run' || '' }}
       - name: Save what posted
         if: always()
