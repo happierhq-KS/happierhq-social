@@ -2,6 +2,8 @@
 // (and Facebook, if it's set up) how each post did. Writes queue/insights.json, which the
 // Sunday batch reads to log results and pick more of what works.
 // Usage: node scripts/insights.js [--days 21]
+// The publisher also calls collect() once each Sunday and saves the result in
+// queue/posted.json under "_insights" (that file is already committed every run).
 
 const fs = require("fs");
 const path = require("path");
@@ -70,13 +72,12 @@ async function fbMetrics(postId, type) {
   return out;
 }
 
-async function main() {
+async function collect(prevPosts = []) {
   if (!process.env.IG_ACCESS_TOKEN || !process.env.IG_USER_ID) throw new Error("IG_ACCESS_TOKEN / IG_USER_ID aren't set");
   const queue = readJson(QUEUE, []);
   const posted = readJson(POSTED, {});
-  const prev = readJson(OUT, { posts: [] });
   const byId = Object.fromEntries(queue.map((p) => [p.id, p]));
-  const prevById = Object.fromEntries((prev.posts || []).map((p) => [p.id, p]));
+  const prevById = Object.fromEntries(prevPosts.map((p) => [p.id, p]));
   const cutoff = NOW - DAYS * 864e5;
 
   const account = await get(IG_BASE, IG_VERSION, process.env.IG_USER_ID, { fields: "followers_count,media_count" }, process.env.IG_ACCESS_TOKEN)
@@ -84,7 +85,7 @@ async function main() {
 
   const posts = [];
   for (const [id, rec] of Object.entries(posted)) {
-    if (id.endsWith("-fb") || rec.status !== "posted" || !rec.platform_id) continue;
+    if (id.startsWith("_") || id.endsWith("-fb") || rec.status !== "posted" || !rec.platform_id) continue;
     if (new Date(rec.at) < cutoff) continue;
     const q = byId[id] || prevById[id] || {};
     if (q.platform && q.platform !== "instagram") continue;
@@ -112,8 +113,15 @@ async function main() {
     posts,
   };
   if (account.error) result.account_error = account.error;
-  fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + "\n");
-  console.log(`Saved results for ${posts.length} post(s). Followers: ${result.instagram_followers}`);
+  return result;
 }
 
-main().catch((e) => { console.error(e.message); process.exit(1); });
+async function main() {
+  const prev = readJson(OUT, { posts: [] });
+  const result = await collect(prev.posts || []);
+  fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + "\n");
+  console.log(`Saved results for ${result.posts.length} post(s). Followers: ${result.instagram_followers}`);
+}
+
+module.exports = { collect };
+if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

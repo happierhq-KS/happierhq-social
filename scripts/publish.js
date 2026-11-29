@@ -348,6 +348,21 @@ async function main() {
       save();
     }
   }
+  // Weekly results: once each Sunday (New York time), ask Instagram how recent posts did and
+  // keep it in posted.json under "_insights" for the Sunday batch. Never blocks posting.
+  if (!DRY && process.env.IG_ACCESS_TOKEN) {
+    const ny = new Date(NOW.toLocaleString("en-US", { timeZone: "America/New_York" }));
+    const last = posted._insights?.generated_at ? new Date(posted._insights.generated_at) : 0;
+    if (ny.getDay() === 0 && NOW - last > 20 * 36e5) {
+      try {
+        posted._insights = await require("./insights").collect(posted._insights?.posts || []);
+        log(`RESULTS  saved for ${posted._insights.posts.length} post(s), ${posted._insights.instagram_followers} followers`);
+        save();
+      } catch (e) {
+        console.error(`RESULTS  couldn't pull this week: ${e.message}`);
+      }
+    }
+  }
   if (failures) process.exit(1); // a red run makes GitHub email you
 }
 
