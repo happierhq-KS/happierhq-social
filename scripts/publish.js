@@ -239,15 +239,30 @@ function fbUrl(p, params = {}) {
   return u.toString();
 }
 
-// Facebook has no "link in bio", so swap in the real link.
+// Facebook has no "link in bio" and no swiping, so reword those bits.
 const FB_LINK = env("FB_SITE_LINK", "https://happierhq.com/sheet-snacks");
-function fbCaption(text = "") {
-  return text.replace(/,?\s*link in bio\.?/gi, `: ${FB_LINK}`);
+function fbCaption(text = "", oneImage = true) {
+  let t = text.replace(/,?\s*link in bio\.?/gi, `: ${FB_LINK}`);
+  if (oneImage) {
+    t = t
+      .replace(/\s+before you swipe\b[^.\n]*\./gi, ", then see if you got it at the link below.")
+      .replace(/,?\s*then swipe\b[^.\n]*\./gi, ", then see if you got it at the link below.");
+  } else {
+    t = t.replace(/\bswipe through\b/gi, (m) => (m[0] === "S" ? "Click through" : "click through"))
+      .replace(/\blast slide\b/gi, "last image");
+  }
+  return t;
 }
+
+// Which images go to Facebook. It shows them all at once, so a 2-image post (question +
+// answer) only gets the question. Bigger sets keep everything: the last one ends up
+// behind Facebook's "+N" tile, so the answer key stays hidden.
+const fbMedia = (p) => (p.media.length <= 2 ? p.media.slice(0, 1) : p.media);
 
 async function postFacebook(p) {
   const page = process.env.FB_PAGE_ID;
-  const caption = fbCaption(p.caption);
+  const media = fbMedia(p);
+  const caption = fbCaption(p.caption, p.type === "reel" || media.length === 1);
   if (p.type === "reel") {
     const videoUrl = await reelVideoUrl(p);
     const { json: start } = await http("POST", fbUrl(`${page}/video_reels`, { upload_phase: "start" }));
@@ -260,9 +275,7 @@ async function postFacebook(p) {
     return start.video_id;
   }
   const ids = [];
-  // Facebook shows every image side by side, which gives away the answer slide.
-  // Post only the question image.
-  for (const m of p.media.slice(0, 1)) {
+  for (const m of media) {
     const { json } = await http("POST", fbUrl(`${page}/photos`, { url: publicUrl(m), published: "false" }));
     ids.push(json.id);
   }
@@ -375,5 +388,5 @@ async function main() {
   if (failures) process.exit(1); // a red run makes GitHub email you
 }
 
-module.exports = { liText, validate };
+module.exports = { liText, validate, fbCaption, fbMedia };
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
