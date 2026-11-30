@@ -162,6 +162,9 @@ async function postInstagram(p) {
 }
 
 // ---------- linkedin ----------
+// Posts as the Happier HQ company page when LINKEDIN_ORG_ID is set (LINKEDIN_AUTHOR_URN still wins if present).
+const liAuthor = () =>
+  process.env.LINKEDIN_AUTHOR_URN || (process.env.LINKEDIN_ORG_ID ? `urn:li:organization:${process.env.LINKEDIN_ORG_ID}` : "");
 const liHeaders = () => ({
   Authorization: `Bearer ${process.env.LINKEDIN_ACCESS_TOKEN}`,
   "LinkedIn-Version": LI_VERSION,
@@ -180,7 +183,7 @@ function liText(s) {
 }
 
 async function liUpload(kind, file) {
-  const owner = process.env.LINKEDIN_AUTHOR_URN;
+  const owner = liAuthor();
   const { json } = await http("POST", `${LI_BASE}/rest/${kind}?action=initializeUpload`, {
     headers: liHeaders(), body: { initializeUploadRequest: { owner } },
   });
@@ -194,7 +197,7 @@ async function liUpload(kind, file) {
 }
 
 async function postLinkedIn(p) {
-  const author = process.env.LINKEDIN_AUTHOR_URN;
+  const author = liAuthor();
   const file = p.media[0];
   const mediaUrn = await liUpload(p.type === "document" ? "documents" : "images", file);
   const media = { id: mediaUrn };
@@ -285,6 +288,34 @@ async function postFacebook(p) {
   return json.id;
 }
 
+// ---------- linkedin page (cross-post of Instagram posts) ----------
+// Turned on once LINKEDIN_ACCESS_TOKEN and LINKEDIN_ORG_ID exist. Same caption fixes as Facebook.
+// Reels are skipped for now. Posts before LI_CROSSPOST_FROM are skipped because those weeks
+// were scheduled by hand in LinkedIn.
+const LI_ON = Boolean(process.env.LINKEDIN_ACCESS_TOKEN && liAuthor());
+const LI_FROM = new Date(env("LI_CROSSPOST_FROM", "2026-12-07T00:00:00-05:00"));
+
+async function crossPostLinkedIn(p) {
+  const author = liAuthor();
+  const media = fbMedia(p);
+  const ids = [];
+  for (const m of media) ids.push(await liUpload("images", m));
+  const content = ids.length === 1 ? { media: { id: ids[0] } } : { multiImage: { images: ids.map((id) => ({ id })) } };
+  const { headers } = await http("POST", `${LI_BASE}/rest/posts`, {
+    headers: liHeaders(),
+    body: {
+      author,
+      commentary: liText(fbCaption(p.caption, media.length === 1)),
+      visibility: "PUBLIC",
+      distribution: { feedDistribution: "MAIN_FEED", targetEntities: [], thirdPartyDistributionChannels: [] },
+      content,
+      lifecycleState: "PUBLISHED",
+      isReshareDisabledByAuthor: false,
+    },
+  });
+  return headers.get("x-restli-id");
+}
+
 async function testReel() {
   const url = publicUrl("media/reels/test.mp4");
   log(`Checking ${url} ...`);
@@ -321,8 +352,10 @@ async function main() {
     if (!MEDIA_BASE_URL && due.some((p) => p.media.some((m) => !isUrl(m)))) throw new Error("MEDIA_BASE_URL isn't set, so Instagram can't fetch the images");
     for (const k of ["IG_USER_ID", "IG_ACCESS_TOKEN"]) if (!process.env[k]) throw new Error(`${k} isn't set`);
   }
-  if (!DRY && due.some((p) => p.platform === "linkedin"))
-    for (const k of ["LINKEDIN_ACCESS_TOKEN", "LINKEDIN_AUTHOR_URN"]) if (!process.env[k]) throw new Error(`${k} isn't set`);
+  if (!DRY && due.some((p) => p.platform === "linkedin")) {
+    if (!process.env.LINKEDIN_ACCESS_TOKEN) throw new Error("LINKEDIN_ACCESS_TOKEN isn't set");
+    if (!liAuthor()) throw new Error("LINKEDIN_ORG_ID isn't set");
+  }
 
   let failures = 0;
   for (const p of due) {
@@ -359,6 +392,30 @@ async function main() {
       if ((NOW - new Date(ig.at)) / 36e5 > LATE_HOURS) continue; // older posts aren't copied over
       try {
         const id = await postFacebook(p);
+        posted[key] = { status: "posted", at: new Date().toISOString(), platform_id: id };
+        log(`POSTED  ${key}  -> ${id}`);
+      } catch (e) {
+        const tries = (prev.tries || 0) + 1;
+        posted[key] = { status: tries >= MAX_TRIES ? "failed" : "retrying", tries, last_error: e.message, at: new Date().toISOString() };
+        console.error(`ERROR  ${key} (try ${tries} of ${MAX_TRIES}): ${e.message}`);
+        failures++;
+      }
+      save();
+    }
+  }
+  // LinkedIn page copies of Instagram posts.
+  if (LI_ON && !DRY) {
+    for (const p of queue) {
+      if (p.platform !== "instagram" || p.type === "reel" || p.linkedin === false) continue;
+      if (new Date(p.publish_at) < LI_FROM) continue;
+      const ig = posted[p.id];
+      if (ig?.status !== "posted") continue;
+      const key = `${p.id}-li`;
+      const prev = posted[key] || { tries: 0 };
+      if (["posted", "failed"].includes(prev.status)) continue;
+      if ((NOW - new Date(ig.at)) / 36e5 > LATE_HOURS) continue;
+      try {
+        const id = await crossPostLinkedIn(p);
         posted[key] = { status: "posted", at: new Date().toISOString(), platform_id: id };
         log(`POSTED  ${key}  -> ${id}`);
       } catch (e) {
