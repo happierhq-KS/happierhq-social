@@ -44,17 +44,19 @@ function validate(queue) {
     if (!["instagram", "linkedin"].includes(p.platform)) errs.push(`${tag}: platform must be instagram or linkedin`);
     if (!p.publish_at || isNaN(Date.parse(p.publish_at))) errs.push(`${tag}: publish_at must be a date like 2026-11-09T07:00:00-05:00`);
     if (!/[zZ]|[+-]\d\d:\d\d$/.test(p.publish_at || "")) errs.push(`${tag}: publish_at needs a time zone offset`);
-    if (typeof p.caption !== "string" || !p.caption.trim()) errs.push(`${tag}: caption is empty`);
+    // Stories have no caption on Instagram, so it's optional there.
+    if (p.type !== "story" && (typeof p.caption !== "string" || !p.caption.trim())) errs.push(`${tag}: caption is empty`);
     const media = Array.isArray(p.media) ? p.media : [];
     if (!media.length) errs.push(`${tag}: no media files`);
     for (const m of media) if (!isUrl(m) && !fs.existsSync(path.join(ROOT, m))) errs.push(`${tag}: file not found: ${m}`);
     const files = media.filter((m) => !isUrl(m)); // web links (like Drive images) skip the file-type checks
     const ok = {
-      instagram: ["image", "carousel", "reel"],
+      instagram: ["image", "carousel", "reel", "story"],
       linkedin: ["image", "document"],
     }[p.platform] || [];
     if (!ok.includes(p.type)) errs.push(`${tag}: type for ${p.platform} must be one of ${ok.join(", ")}`);
     if (p.platform === "instagram") {
+      if (p.type === "story" && files.some((m) => !/\.jpe?g$/i.test(m))) errs.push(`${tag}: story image must be .jpg`);
       if ((p.caption || "").length > 2200) errs.push(`${tag}: Instagram caption over 2200 characters`);
       if (p.type === "carousel" && (media.length < 2 || media.length > 10)) errs.push(`${tag}: carousel needs 2 to 10 files`);
       if (p.type !== "carousel" && media.length !== 1) errs.push(`${tag}: ${p.type} takes exactly 1 file`);
@@ -140,6 +142,9 @@ async function postInstagram(p) {
   let containerId;
   if (p.type === "image") {
     ({ json: { id: containerId } } = await http("POST", igUrl(`${uid}/media`, { image_url: publicUrl(p.media[0]), caption: p.caption })));
+  } else if (p.type === "story") {
+    // Image Stories only. The API can't add link stickers; add those by hand in the app if needed.
+    ({ json: { id: containerId } } = await http("POST", igUrl(`${uid}/media`, { image_url: publicUrl(p.media[0]), media_type: "STORIES" })));
   } else if (p.type === "reel") {
     const videoUrl = await reelVideoUrl(p);
     ({ json: { id: containerId } } = await http("POST", igUrl(`${uid}/media`, {
@@ -266,6 +271,11 @@ async function postFacebook(p) {
   const page = process.env.FB_PAGE_ID;
   const media = fbMedia(p);
   const caption = fbCaption(p.caption, p.type === "reel" || media.length === 1);
+  if (p.type === "story") {
+    const { json: photo } = await http("POST", fbUrl(`${page}/photos`, { url: publicUrl(p.media[0]), published: "false" }));
+    const { json } = await http("POST", fbUrl(`${page}/photo_stories`, { photo_id: photo.id }));
+    return json.post_id || json.id || photo.id;
+  }
   if (p.type === "reel") {
     const videoUrl = await reelVideoUrl(p);
     const { json: start } = await http("POST", fbUrl(`${page}/video_reels`, { upload_phase: "start" }));
@@ -290,7 +300,7 @@ async function postFacebook(p) {
 
 // ---------- linkedin page (cross-post of Instagram posts) ----------
 // Turned on once LINKEDIN_ACCESS_TOKEN and LINKEDIN_ORG_ID exist. Same caption fixes as Facebook.
-// Reels are skipped for now. Posts before LI_CROSSPOST_FROM are skipped because those weeks
+// Reels and Stories are skipped. Posts before LI_CROSSPOST_FROM are skipped because those weeks
 // were scheduled by hand in LinkedIn.
 const LI_ON = Boolean(process.env.LINKEDIN_ACCESS_TOKEN && liAuthor());
 const LI_FROM = new Date(env("LI_CROSSPOST_FROM", "2026-12-07T00:00:00-05:00"));
@@ -406,7 +416,7 @@ async function main() {
   // LinkedIn page copies of Instagram posts.
   if (LI_ON && !DRY) {
     for (const p of queue) {
-      if (p.platform !== "instagram" || p.type === "reel" || p.linkedin === false) continue;
+      if (p.platform !== "instagram" || ["reel", "story"].includes(p.type) || p.linkedin === false) continue;
       if (new Date(p.publish_at) < LI_FROM) continue;
       const ig = posted[p.id];
       if (ig?.status !== "posted") continue;
