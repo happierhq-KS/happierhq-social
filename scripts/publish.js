@@ -239,8 +239,15 @@ function fbUrl(p, params = {}) {
   return u.toString();
 }
 
+// Facebook has no "link in bio", so swap in the real link.
+const FB_LINK = env("FB_SITE_LINK", "https://happierhq.com/sheet-snacks");
+function fbCaption(text = "") {
+  return text.replace(/,?\s*link in bio\.?/gi, `: ${FB_LINK}`);
+}
+
 async function postFacebook(p) {
   const page = process.env.FB_PAGE_ID;
+  const caption = fbCaption(p.caption);
   if (p.type === "reel") {
     const videoUrl = await reelVideoUrl(p);
     const { json: start } = await http("POST", fbUrl(`${page}/video_reels`, { upload_phase: "start" }));
@@ -248,16 +255,18 @@ async function postFacebook(p) {
       headers: { Authorization: `OAuth ${process.env.FB_PAGE_TOKEN}`, file_url: videoUrl },
     });
     await http("POST", fbUrl(`${page}/video_reels`, {
-      upload_phase: "finish", video_id: start.video_id, video_state: "PUBLISHED", description: p.caption,
+      upload_phase: "finish", video_id: start.video_id, video_state: "PUBLISHED", description: caption,
     }));
     return start.video_id;
   }
   const ids = [];
-  for (const m of p.media) {
+  // Facebook shows every image side by side, which gives away the answer slide.
+  // Post only the question image.
+  for (const m of p.media.slice(0, 1)) {
     const { json } = await http("POST", fbUrl(`${page}/photos`, { url: publicUrl(m), published: "false" }));
     ids.push(json.id);
   }
-  const params = { message: p.caption };
+  const params = { message: caption };
   ids.forEach((id, i) => { params[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id }); });
   const { json } = await http("POST", fbUrl(`${page}/feed`, params));
   return json.id;
