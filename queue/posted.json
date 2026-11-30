@@ -35,10 +35,10 @@
     "platform_id": "18112282727287493"
   },
   "_insights": {
-    "generated_at": "2026-11-29T05:48:23.344Z",
+    "generated_at": "2026-11-30T01:56:23.963Z",
     "days": 21,
     "instagram_followers": 9,
-    "instagram_media_count": 10,
+    "instagram_media_count": 11,
     "facebook_enabled": false,
     "posts": [
       {
@@ -144,7 +144,23 @@
         "posted_at": "2026-11-28T14:51:37.606Z",
         "hook": "Saturday coffee, Saturday snack 🍪",
         "instagram": {
-          "views": 6,
+          "views": 7,
+          "reach": 2,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        }
+      },
+      {
+        "id": "2026-11-29-ig",
+        "card_id": "SS-1414",
+        "type": "carousel",
+        "posted_at": "2026-11-29T14:29:44.038Z",
+        "hook": "Slow Sunday, quick snack 🍪",
+        "instagram": {
+          "views": 4,
           "reach": 2,
           "likes": 0,
           "comments": 0,
