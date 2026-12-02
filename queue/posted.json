@@ -216,8 +216,8 @@
   },
   "2026-12-02-ig-fb": {
     "status": "retrying",
-    "tries": 1,
+    "tries": 2,
     "last_error": "POST https://graph.facebook.com/v24.0/110756302094032/photos -> 403: (#200) Unpublished posts must be posted to a page as the page itself.",
-    "at": "2026-12-02T12:33:33.693Z"
+    "at": "2026-12-02T15:00:54.450Z"
   }
 }
