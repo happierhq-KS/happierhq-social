@@ -215,9 +215,9 @@
     "platform_id": "18125590523470073"
   },
   "2026-12-02-ig-fb": {
-    "status": "retrying",
-    "tries": 2,
+    "status": "failed",
+    "tries": 3,
     "last_error": "POST https://graph.facebook.com/v24.0/110756302094032/photos -> 403: (#200) Unpublished posts must be posted to a page as the page itself.",
-    "at": "2026-12-02T15:00:54.450Z"
+    "at": "2026-12-02T17:15:47.682Z"
   }
 }
