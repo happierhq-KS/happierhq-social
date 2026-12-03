@@ -238,8 +238,8 @@
   },
   "2026-12-03-reel-fb": {
     "status": "retrying",
-    "tries": 1,
+    "tries": 2,
     "last_error": "POST https://graph.facebook.com/v24.0/110756302094032/video_reels -> 403: (#200) Subject does not have permission to post videos on this target",
-    "at": "2026-12-03T18:41:21.925Z"
+    "at": "2026-12-03T20:49:31.788Z"
   }
 }
