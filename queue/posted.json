@@ -225,21 +225,9 @@
     "at": "2026-12-03T14:03:50.563Z",
     "platform_id": "18096403802682216"
   },
-  "2026-12-03-ig-fb": {
-    "status": "failed",
-    "tries": 3,
-    "last_error": "POST https://graph.facebook.com/v24.0/110756302094032/photos -> 403: (#200) Unpublished posts must be posted to a page as the page itself.",
-    "at": "2026-12-03T18:41:21.405Z"
-  },
   "2026-12-03-reel": {
     "status": "posted",
     "at": "2026-12-03T18:41:21.063Z",
     "platform_id": "18118808405024374"
-  },
-  "2026-12-03-reel-fb": {
-    "status": "retrying",
-    "tries": 2,
-    "last_error": "POST https://graph.facebook.com/v24.0/110756302094032/video_reels -> 403: (#200) Subject does not have permission to post videos on this target",
-    "at": "2026-12-03T20:49:31.788Z"
   }
 }
