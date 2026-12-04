@@ -235,5 +235,16 @@
     "status": "posted",
     "at": "2026-12-03T21:19:17.959Z",
     "platform_id": "110756302094032_1014268571752558"
+  },
+  "2026-12-04-ig": {
+    "status": "posted",
+    "at": "2026-12-04T13:16:43.664Z",
+    "platform_id": "18123453394973869"
+  },
+  "2026-12-04-ig-fb": {
+    "status": "retrying",
+    "tries": 1,
+    "last_error": "POST https://graph.facebook.com/v24.0/110756302094032/photos -> 400: Error validating access token: Session has expired on Thursday, 03-Dec-26 14:00:00 PST. The current time is Friday, 04-Dec-26 05:16:43 PST.",
+    "at": "2026-12-04T13:16:43.818Z"
   }
 }
