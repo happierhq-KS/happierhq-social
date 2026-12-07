@@ -35,10 +35,10 @@
     "platform_id": "18112282727287493"
   },
   "_insights": {
-    "generated_at": "2026-12-06T05:55:47.342Z",
+    "generated_at": "2026-12-07T02:56:38.743Z",
     "days": 21,
     "instagram_followers": 9,
-    "instagram_media_count": 20,
+    "instagram_media_count": 21,
     "facebook_enabled": true,
     "posts": [
       {
@@ -304,6 +304,23 @@
           "saves": 0,
           "shares": 0,
           "total_interactions": 1
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-06-ig",
+        "card_id": "SS-0091",
+        "type": "carousel",
+        "posted_at": "2026-12-06T14:29:52.898Z",
+        "hook": "Percent format in Excel: what shows up? 🍪",
+        "instagram": {
+          "views": 11,
+          "reach": 2,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
         },
         "facebook": {}
       }
