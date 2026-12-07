@@ -1,0 +1,30 @@
+name: Daily snack reminder
+
+# Queues one push reminder a day. OneSignal delivers it at 8:00 AM in each
+# subscriber's own time zone. Players opt in with the "Remind me daily" button.
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Queue today's reminder
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: |
+          curl -sS --fail-with-body -X POST https://api.onesignal.com/notifications \
+            -H "Authorization: Key $ONESIGNAL_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "app_id": "8aaceb18-a423-468f-a4e0-28f7f0fabe81",
+              "target_channel": "push",
+              "included_segments": ["Total Subscriptions"],
+              "headings": {"en": "Sheet Snacks"},
+              "contents": {"en": "Your daily snack is ready 🍪 One card, one minute."},
+              "url": "https://happierhq.com/sheet-snacks/?mode=daily",
+              "delayed_option": "timezone",
+              "delivery_time_of_day": "8:00AM"
+            }'
