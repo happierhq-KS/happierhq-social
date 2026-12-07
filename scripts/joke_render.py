@@ -8,8 +8,11 @@ Usage:
     python3 joke_render.py joke.json out.jpg
 
 joke.json:
-    {"setup": "Them: How do you handle stress?", "punchline": "Me: Ctrl+Z."}
+    {"setup": "Them: How do you handle stress?", "punchline": "Me: Ctrl+Z.", "variant": 0}
     (punchline can be "" for one-liners)
+    variant (optional, 0 to 3) picks the background tint so the feed doesn't look
+    like the same post over and over: 0 soft gray (original), 1 sage, 2 warm cream,
+    3 cool blue-gray. Same layout, card, fonts and logo in every variant.
 
 Needs: playwright with chromium (pip install playwright --break-system-packages;
 python3 -m playwright install chromium) and Pillow. Fonts (Oswald, Josefin Slab) are
@@ -29,6 +32,14 @@ NAVY, GREEN = "#14445D", "#048F62"
 W, H = 1080, 1350
 CARD = dict(left=90, top=215, width=900, height=900)
 MIN_PX = 56
+
+# base, four soft glows, three-stop top-to-bottom gradient
+BACKGROUNDS = [
+    ("#dcdcdc", "#f4f4f4", "#c4c4c4", "#cfcfcf", "#f6f6f5", "#d6d6d6", "#e6e6e6", "#efefee"),  # 0 gray
+    ("#dbe3dc", "#f2f6f1", "#bfd0c3", "#cbd9ce", "#f4f7f2", "#d3ddd5", "#e3eae3", "#edf2ec"),  # 1 sage
+    ("#e6dfd2", "#f8f4ec", "#d6c9b0", "#ded3bf", "#faf6ef", "#e0d7c6", "#ece5d8", "#f3eee5"),  # 2 cream
+    ("#d9dee5", "#f2f4f7", "#bdc6d2", "#c9d1dc", "#f4f6f9", "#d2d8e0", "#e2e6ec", "#eceff3"),  # 3 blue-gray
+]
 
 
 def font_b64(name):
@@ -50,7 +61,8 @@ LOGO_SVG = f"""
 </svg>"""
 
 
-def page_html(setup, punchline, px):
+def page_html(setup, punchline, px, variant=0):
+    bg = BACKGROUNDS[int(variant) % len(BACKGROUNDS)]
     esc = lambda s: html.escape(s.strip())
     body = f'<p class="j">{esc(setup)}</p>'
     if punchline.strip():
@@ -60,14 +72,14 @@ def page_html(setup, punchline, px):
 @font-face {{ font-family: Osw; src: url(data:font/ttf;base64,{font_b64('Oswald.ttf')}); font-weight: 200 700; }}
 @font-face {{ font-family: JSlab; src: url(data:font/ttf;base64,{font_b64('JosefinSlab.ttf')}); font-weight: 100 700; }}
 html,body {{ margin:0; width:{W}px; height:{H}px; overflow:hidden; }}
-body {{ position:relative; background:#dcdcdc; }}
+body {{ position:relative; background:{bg[0]}; }}
 .bg {{ position:absolute; inset:-80px; filter: blur(60px);
   background:
-    radial-gradient(ellipse 520px 260px at 260px 120px, #f4f4f4 0%, transparent 70%),
-    radial-gradient(ellipse 600px 300px at 900px 260px, #c4c4c4 0%, transparent 70%),
-    radial-gradient(ellipse 560px 320px at 200px 900px, #cfcfcf 0%, transparent 70%),
-    radial-gradient(ellipse 600px 360px at 880px 1250px, #f6f6f5 0%, transparent 70%),
-    linear-gradient(180deg, #d6d6d6 0%, #e6e6e6 55%, #efefee 100%); }}
+    radial-gradient(ellipse 520px 260px at 260px 120px, {bg[1]} 0%, transparent 70%),
+    radial-gradient(ellipse 600px 300px at 900px 260px, {bg[2]} 0%, transparent 70%),
+    radial-gradient(ellipse 560px 320px at 200px 900px, {bg[3]} 0%, transparent 70%),
+    radial-gradient(ellipse 600px 360px at 880px 1250px, {bg[4]} 0%, transparent 70%),
+    linear-gradient(180deg, {bg[5]} 0%, {bg[6]} 55%, {bg[7]} 100%); }}
 .card {{ position:absolute; left:{c['left']}px; top:{c['top']}px; width:{c['width']}px; height:{c['height']}px;
   background:#fff; border-radius:44px; box-shadow: 0 18px 40px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.08);
   box-sizing:border-box; padding:70px 78px; display:flex; flex-direction:column; justify-content:center; }}
@@ -88,12 +100,13 @@ body {{ position:relative; background:#dcdcdc; }}
 async def render(joke, out):
     from playwright.async_api import async_playwright
     setup, punch = joke.get("setup", ""), joke.get("punchline", "")
+    variant = joke.get("variant", 0)
     async with async_playwright() as p:
         b = await p.chromium.launch()
         pg = await b.new_page(viewport={"width": W, "height": H})
         px, fits = 104, True
         while True:
-            await pg.set_content(page_html(setup, punch, px))
+            await pg.set_content(page_html(setup, punch, px, variant))
             await pg.evaluate("document.fonts.ready")
             ok = await pg.evaluate("""() => { const c = document.getElementById('card');
                 const t = document.getElementById('txt'); const cs = getComputedStyle(c);
@@ -111,7 +124,7 @@ async def render(joke, out):
         await b.close()
     from PIL import Image
     Image.open(png).convert("RGB").save(out, quality=92)
-    print(json.dumps({"out": out, "png": png, "font_px": px, "fits": fits}))
+    print(json.dumps({"out": out, "png": png, "font_px": px, "fits": fits, "variant": int(variant) % len(BACKGROUNDS)}))
 
 
 if __name__ == "__main__":
