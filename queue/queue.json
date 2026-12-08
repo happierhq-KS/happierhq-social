@@ -368,8 +368,9 @@
     "type": "story",
     "publish_at": "2026-12-08T19:00:00-05:00",
     "media": [
-      "https://i.etsystatic.com/45788529/r/il/f66ea5/9012204957/il_1080xN.9012204957_pj8f.jpg"
-    ]
+      "media/stories/2026-12-08-errdept-story.jpg"
+    ],
+    "source_image": "https://i.etsystatic.com/45788529/r/il/f66ea5/9012204957/il_1080xN.9012204957_pj8f.jpg"
   },
   {
     "id": "2026-12-09-errdept-story",
@@ -378,8 +379,9 @@
     "type": "story",
     "publish_at": "2026-12-09T19:00:00-05:00",
     "media": [
-      "https://i.etsystatic.com/45788529/r/il/ad257f/8980374742/il_1080xN.8980374742_ckpp.jpg"
-    ]
+      "media/stories/2026-12-09-errdept-story.jpg"
+    ],
+    "source_image": "https://i.etsystatic.com/45788529/r/il/ad257f/8980374742/il_1080xN.8980374742_ckpp.jpg"
   },
   {
     "id": "2026-12-10-errdept-story",
@@ -388,8 +390,9 @@
     "type": "story",
     "publish_at": "2026-12-10T19:00:00-05:00",
     "media": [
-      "https://i.etsystatic.com/45788529/r/il/c560e5/8980395984/il_1080xN.8980395984_6kty.jpg"
-    ]
+      "media/stories/2026-12-10-errdept-story.jpg"
+    ],
+    "source_image": "https://i.etsystatic.com/45788529/r/il/c560e5/8980395984/il_1080xN.8980395984_6kty.jpg"
   },
   {
     "id": "2026-12-07-errdept-story-fix",
@@ -398,7 +401,8 @@
     "type": "story",
     "publish_at": "2026-12-07T21:00:00-05:00",
     "media": [
-      "https://i.etsystatic.com/45788529/r/il/303c74/9028172473/il_1080xN.9028172473_ntlm.jpg"
-    ]
+      "media/stories/2026-12-07-errdept-story-fix.jpg"
+    ],
+    "source_image": "https://i.etsystatic.com/45788529/r/il/303c74/9028172473/il_1080xN.9028172473_ntlm.jpg"
   }
 ]
