@@ -6,6 +6,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { spawnSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const QUEUE = path.join(ROOT, "queue", "queue.json");
@@ -30,6 +31,34 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = (f, d) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : d);
 const log = (...a) => console.log(...a);
 const isUrl = (m) => /^https?:\/\//i.test(m || "");
+
+// ---------- story framing ----------
+// Etsy photos are square-ish and Instagram crops them to fill a 9:16 Story. scripts/frame_stories.py
+// puts the whole photo on a 1080x1920 card in media/stories/ and points the queue entry at it.
+// The new files are pushed so GitHub Pages can serve them. Never blocks posting.
+function frameStories() {
+  if (DRY || CHECK || TEST_REEL) return;
+  const run = (cmd, a) => spawnSync(cmd, a, { cwd: ROOT, encoding: "utf8" });
+  const py = run("bash", ["-c",
+    "python3 -c 'import PIL' 2>/dev/null || python3 -m pip install --quiet --user pillow 2>/dev/null || python3 -m pip install --quiet --break-system-packages pillow; python3 scripts/frame_stories.py"]);
+  if (py.stdout && py.stdout.trim()) log(py.stdout.trim());
+  if (py.status !== 0) return console.error(`STORY FRAMING  skipped: ${(py.stderr || "").trim().slice(-300)}`);
+  const st = run("git", ["status", "--porcelain", "media/stories", "queue/queue.json"]);
+  if (!st.stdout || !st.stdout.trim()) return;
+  const steps = [
+    ["config", "user.name", "happierhq-bot"],
+    ["config", "user.email", "happierhq-bot@users.noreply.github.com"],
+    ["add", "media/stories", "queue/queue.json"],
+    ["commit", "-m", "Frame Story images"],
+    ["pull", "--rebase"],
+    ["push"],
+  ];
+  for (const a of steps) {
+    const r = run("git", a);
+    if (r.status !== 0) return console.error(`STORY FRAMING  git ${a[0]} failed: ${(r.stderr || "").trim().slice(-300)}`);
+  }
+  log("STORY FRAMING  framed images pushed for GitHub Pages");
+}
 
 // ---------- validation ----------
 function validate(queue) {
@@ -115,14 +144,15 @@ async function igWaitReady(containerId, maxWaitMs) {
 
 // Reels: Drive links aren't a clean video link for Instagram, so mirror-reels.js copies the
 // video into media/reels/<id>.mp4 and GitHub Pages serves it. Wait until Pages has it live.
-async function waitForUrl(url, maxWaitMs) {
+// Framed Story images (media/stories/) wait the same way, checking for an image instead.
+async function waitForUrl(url, maxWaitMs, typeRe = /video|mp4/i) {
   const start = Date.now();
   while (true) {
     try {
       const r = await fetch(url, { method: "HEAD" });
-      if (r.ok && /video|mp4/i.test(r.headers.get("content-type") || "")) return;
+      if (r.ok && typeRe.test(r.headers.get("content-type") || "")) return;
     } catch { /* not up yet */ }
-    if (Date.now() - start > maxWaitMs) throw new Error(`video isn't live at ${url} yet (GitHub Pages may still be updating)`);
+    if (Date.now() - start > maxWaitMs) throw new Error(`file isn't live at ${url} yet (GitHub Pages may still be updating)`);
     await sleep(15_000);
   }
 }
@@ -137,6 +167,12 @@ async function reelVideoUrl(p) {
   return url;
 }
 
+async function storyImageUrl(p) {
+  const url = publicUrl(p.media[0]);
+  if (!isUrl(p.media[0])) await waitForUrl(url, Number(env("PAGES_WAIT_MS", "480000")), /image|jpe?g/i);
+  return url;
+}
+
 async function postInstagram(p) {
   const uid = process.env.IG_USER_ID;
   let containerId;
@@ -144,7 +180,8 @@ async function postInstagram(p) {
     ({ json: { id: containerId } } = await http("POST", igUrl(`${uid}/media`, { image_url: publicUrl(p.media[0]), caption: p.caption })));
   } else if (p.type === "story") {
     // Image Stories only. The API can't add link stickers; add those by hand in the app if needed.
-    ({ json: { id: containerId } } = await http("POST", igUrl(`${uid}/media`, { image_url: publicUrl(p.media[0]), media_type: "STORIES" })));
+    const imageUrl = await storyImageUrl(p);
+    ({ json: { id: containerId } } = await http("POST", igUrl(`${uid}/media`, { image_url: imageUrl, media_type: "STORIES" })));
   } else if (p.type === "reel") {
     const videoUrl = await reelVideoUrl(p);
     ({ json: { id: containerId } } = await http("POST", igUrl(`${uid}/media`, {
@@ -340,6 +377,7 @@ async function testReel() {
 
 // ---------- main ----------
 async function main() {
+  frameStories();
   const queue = readJson(QUEUE, []);
   const errs = validate(queue);
   if (errs.length) {
