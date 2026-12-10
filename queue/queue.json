@@ -331,25 +331,27 @@
   },
   {
     "id": "2026-12-10-joke",
-    "joke_id": "J-048",
     "platform": "instagram",
-    "type": "image",
+    "type": "reel",
     "publish_at": "2026-12-10T17:30:00-05:00",
     "caption": "Excel people know exactly why this one stings.\nSend this to whoever still won't switch to XLOOKUP.\n\n#accountinghumor #excelhumor #spreadsheets #officehumor #accountantlife",
+    "joke_id": "J-048",
     "media": [
-      "https://lh3.googleusercontent.com/d/1gk7f5zyoCb4mB9AGVubQpQl_m97uqgsE"
-    ]
+      "media/reels/2026-12-10-joke.mp4"
+    ],
+    "look": "f274904e07"
   },
   {
     "id": "2026-12-12-joke",
-    "joke_id": "J-092",
     "platform": "instagram",
-    "type": "image",
+    "type": "reel",
     "publish_at": "2026-12-12T17:30:00-05:00",
-    "caption": "A Saturday groaner for every auditor out there.\n\n#accountinghumor #excelhumor #accountantlife #cpa #financehumor",
+    "caption": "A Saturday groaner for every auditor out there.\nSend this to the auditor who still asks for one more invoice.\n\n#accountinghumor #excelhumor #accountantlife #cpa #financehumor",
+    "joke_id": "J-092",
     "media": [
-      "https://lh3.googleusercontent.com/d/1sYCGFk1qMz5mLRZnFb-podF_ASvxcx8r"
-    ]
+      "media/reels/2026-12-12-joke.mp4"
+    ],
+    "look": "714752889e"
   },
   {
     "id": "2026-12-07-errdept-story",
