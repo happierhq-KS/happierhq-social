@@ -224,7 +224,7 @@ def story_pages(card):
 
 
 def reel_pages(card):
-    q = page(960, '<div class="card">%s</div>' % card_body(card, False), right="You have 5 seconds", story=True)
+    q = page(960, '<div class="card">%s</div>' % card_body(card, False), right="You have 7 seconds", story=True)
     a = page(960, '<div class="card">%s</div>%s' % (card_body(card, True), feedback(card)), right="Answer", story=True)
     return [("reel_q", q), ("reel_a", a)]
 
@@ -264,8 +264,8 @@ def shoot(pages, outdir, prefix, H):
 
 
 def make_reel(q_png, a_png, out_mp4, key=0):
-    # 5 seconds to think, then the answer with a ding.
-    return stills_to_reel([(q_png, 5), (a_png, 4.5)], out_mp4, 5, key)
+    # 7 seconds to read and think, then the answer with a ding.
+    return stills_to_reel([(q_png, 7), (a_png, 4.5)], out_mp4, 7, key)
 
 
 def main():

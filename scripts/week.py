@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 NY = ZoneInfo("America/New_York")
-RENDER_VERSION = 1  # bump to re-render everything still waiting
+RENDER_VERSION = 2  # bump to re-render everything still waiting
 PLAN = [("joke", 0), ("reel", 1), ("carousel", 2), ("reel", 3), ("recap", 4), ("joke", 5), ("carousel", 6)]
 CARD_KEYS = ["card_id", "game_type", "prompt", "option_a", "option_b", "option_c", "answer", "explanation"]
 p_ = lambda *a: os.path.join(ROOT, *a)
@@ -115,6 +115,8 @@ def check(week):
             if "link in bio" in c.lower():
                 errs.append(f"{t}: jokes don't sell, drop 'link in bio'")
             continue
+        if p["kind"] == "reel" and re.search(r"\b(5|five)[ -]second", c, re.I):
+            errs.append(f"{t}: snack Reels give 7 seconds now, not 5")
         if tags and tags[0] != "#sheetsnacks":
             errs.append(f"{t}: first hashtag must be #sheetsnacks")
         if re.match(MOOD, first, re.I):

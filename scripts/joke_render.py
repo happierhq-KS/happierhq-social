@@ -5,7 +5,8 @@ Usage:
     python3 joke_render.py joke.json out.mp4    Reel, 1080x1920: setup, a beat, punchline with a ding
 
 joke.json: {"setup": "Them: How do you handle stress?", "punchline": "Me: Ctrl+Z.", "variant": 0}
-variant (0 to 3) is the background: 0 soft gray, 1 sage, 2 warm cream, 3 cool blue-gray.
+variant (0 to 6) is the background: 0 soft gray, 1 sage, 2 warm cream, 3 cool blue-gray,
+4 navy, 5 green, 6 gold.
 Prints a JSON line with "fits": false when the joke is too long for the card.
 """
 import html, json, os, sys
@@ -23,7 +24,17 @@ BACKGROUNDS = [
     ("#dbe3dc", "#f2f6f1", "#bfd0c3", "#cbd9ce", "#f4f7f2", "#d3ddd5", "#e3eae3", "#edf2ec"),  # 1 sage
     ("#e6dfd2", "#f8f4ec", "#d6c9b0", "#ded3bf", "#faf6ef", "#e0d7c6", "#ece5d8", "#f3eee5"),  # 2 cream
     ("#d9dee5", "#f2f4f7", "#bdc6d2", "#c9d1dc", "#f4f6f9", "#d2d8e0", "#e2e6ec", "#eceff3"),  # 3 blue-gray
+    # bold brand colors
+    ("#16233D", "#22365c", "#101a2e", "#131f36", "#1f3155", "#16233D", "#182743", "#16233D"),  # 4 navy
+    ("#1FA971", "#35c088", "#17935f", "#1a9c67", "#31bb83", "#1FA971", "#21ad74", "#1FA971"),  # 5 green
+    ("#E3A93B", "#f0bd5a", "#d2972a", "#d99f32", "#eeb950", "#E3A93B", "#e5ad42", "#E3A93B"),  # 6 gold
 ]
+DARK = {4, 5}  # white handle and logo on these
+
+
+def logo(dark):
+    s = LOGO_SVG
+    return s.replace(NAVY, "#fff").replace(GREEN, "#fff") if dark else s
 
 
 LOGO_SVG = f"""
@@ -40,7 +51,9 @@ LOGO_SVG = f"""
 def page_html(setup, punchline, px, variant=0, size=FEED, stage="all"):
     """stage: "setup" (punchline hidden), "beat" (three dots), "all"."""
     H, top = size
-    bg = BACKGROUNDS[int(variant) % len(BACKGROUNDS)]
+    v = int(variant) % len(BACKGROUNDS)
+    bg, dark = BACKGROUNDS[v], v in DARK
+    ink = "#fff" if dark else NAVY if v == 6 else "#7d7d7d"
     esc = lambda s: html.escape(s.strip())
     body = f'<p class="j">{esc(setup)}</p>'
     if punchline.strip():
@@ -67,13 +80,13 @@ body {{ position:relative; background:{bg[0]}; }}
 .hide {{ visibility:hidden; }}
 .dots {{ position:absolute; left:0; top:0; font-family:Osw; font-weight:700; font-size:{px}px; line-height:1.14; color:#b5b5b5; }}
 .handle {{ position:absolute; top:{top+948}px; width:100%; text-align:center;
-  font-family:Inter, sans-serif; font-weight:500; font-size:30px; color:#7d7d7d; }}
+  font-family:Inter, sans-serif; font-weight:500; font-size:30px; color:{ink}; }}
 .logo {{ position:absolute; {"right:38px; bottom:34px;" if size == FEED else f"left:435px; top:{top+1010}px;"} }}
 </style></head><body>
 <div class="bg"></div>
 <div class="card" id="card"><div id="txt">{body}</div></div>
 <div class="handle">{HANDLE}</div>
-<div class="logo">{LOGO_SVG}</div>
+<div class="logo">{logo(dark) if v != 6 else LOGO_SVG.replace(GREEN, NAVY)}</div>
 </body></html>"""
 
 
@@ -107,11 +120,11 @@ def render(joke, out, key=0):
             pg.screenshot(path=shots[-1])
         b.close()
     if reel:
-        read = lambda s: len(s.split()) * 0.28
-        t1 = round(max(2.0, 1.0 + read(setup)), 1)
+        read = lambda s: len(s.split()) * 0.35
+        t1 = round(max(3.2, 1.8 + read(setup)), 1)
         t3 = round(max(3.0, 2.0 + read(punch)), 1)
         if len(shots) == 3:
-            stills_to_reel([(shots[0], t1), (shots[1], 0.8), (shots[2], t3)], out, t1 + 0.8, key)
+            stills_to_reel([(shots[0], t1), (shots[1], 1.0), (shots[2], t3)], out, t1 + 1.0, key)
         else:
             stills_to_reel([(shots[0], t1 + 3)], out, 0.2, key)
     else:
