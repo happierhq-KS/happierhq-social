@@ -1,11 +1,11 @@
 """Happier HQ weekly social builder. One small file per week goes in, everything else is automatic.
 
-  python3 scripts/week.py prep CARDS.json JOKES.json 2026-12-14   picks cards, jokes and products, prints a short brief
+  python3 scripts/week.py prep CARDS.json 2026-12-14              picks cards and products, starts the week file, prints a short brief
   python3 scripts/week.py check   queue/weeks/2026-12-14.json     checks captions and answers
   python3 scripts/week.py preview queue/weeks/2026-12-14.json OUT renders everything plus one contact sheet (OUT/preview.jpg)
   python3 scripts/week.py build                                   run by the publisher: renders new posts into media/ and queues them
 
-CARDS.json / JOKES.json are the raw Google Sheets read results for Cards!A1:W and Jokes!A1:F.
+CARDS.json is the raw Google Sheets read result for Cards!A1:W.
 
 Week file: {"posts": [...], "stories": ["product key", ...]}
 Each post: {"date", "kind", "caption"} plus
@@ -291,7 +291,7 @@ def results(monday):
                              [g(x, "avg_watch_seconds") or "", dt.date.today().isoformat()] for x in last]}
 
 
-def prep(cards_file, jokes_file, monday):
+def prep(cards_file, monday):
     monday = day(monday)
     queue, posted = load(p_("queue", "queue.json"), []), load(p_("queue", "posted.json"), {})
     iso = lambda i: (monday + dt.timedelta(days=i)).isoformat()
@@ -317,8 +317,6 @@ def prep(cards_file, jokes_file, monday):
             spare[i] = ok[1]
         last = picks[i]["game_type"]
     slim = lambda c: {k: c[k] for k in CARD_KEYS}
-    jokes = rows(jokes_file)
-    free = [j for j in jokes if not j["Status"] and j["Setup"] and j["Punchline"]]
     recent = {q.get("product") for q in queue if q["type"] == "story" and q["publish_at"][:10] >= (monday - dt.timedelta(days=14)).isoformat()}
     md = monday.strftime("%m%d")
     season = "holiday" if "1101" <= md <= "1207" else "busy" if md > "1207" or md <= "0410" else "any"
@@ -348,7 +346,8 @@ def prep(cards_file, jokes_file, monday):
     print("CARDS"); [print(f" {iso(i)} {line(picks[i])}") for i in range(7)]
     print("SPARES"); [print(f" {iso(i)} {line(c)}") for i, c in spare.items()]
     print("CARD CELLS", json.dumps([[f"Cards!V{c['_row']}:W{c['_row']}", ["queued", "'" + iso(i)]] for i, c in picks.items() if iso(i) not in taken]))
-    print(f"JOKES ({len(free)} left)"); [print(f" {j['Joke ID']} row {j['_row']}: {j['Setup']} / {j['Punchline']}") for j in sorted(free, key=lambda j: hashlib.sha1((monday.isoformat() + j['Joke ID']).encode()).hexdigest())[:8]]
+    n = 3 + (monday - dt.date(2026, 12, 14)).days // 7 * 16 % 128  # a different 16 jokes each week
+    print(f"JOKES read Jokes!A{n}:D{n + 15} and pick 2 with a blank Status")
     print("STORIES", stories)
     print("RECENT CAPTIONS (don't reuse)"); [print(" -", u.replace("\n", " / ")) for u in used]
     print("RESULTS", json.dumps(results(monday), ensure_ascii=False))
@@ -357,7 +356,7 @@ def prep(cards_file, jokes_file, monday):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a[:1] == ["prep"] and len(a) == 4:
+    if a[:1] == ["prep"] and len(a) == 3:
         prep(*a[1:])
     elif a[:1] == ["check"] and len(a) == 2:
         print("\n".join(check(load_week(a[1]))) or "All captions pass")
