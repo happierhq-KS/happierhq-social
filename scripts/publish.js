@@ -32,6 +32,35 @@ const readJson = (f, d) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "ut
 const log = (...a) => console.log(...a);
 const isUrl = (m) => /^https?:\/\//i.test(m || "");
 
+// ---------- weekly build ----------
+// The Sunday batch saves one small text file (queue/weeks/<Monday>.json). scripts/week.py turns it into
+// finished Reels and images in media/, adds them to queue.json, and pushes them for GitHub Pages.
+// Skips itself when nothing is new. Never blocks posting.
+function buildWeek() {
+  if (DRY || CHECK || TEST_REEL) return;
+  const run = (cmd, a) => spawnSync(cmd, a, { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 26 });
+  if (!(run("python3", ["scripts/week.py", "needs-build"]).stdout || "").startsWith("yes")) return;
+  const pip = "playwright pillow numpy imageio-ffmpeg";
+  const r = run("bash", ["-c",
+    `python3 -c 'import playwright, PIL, numpy' 2>/dev/null || python3 -m pip install --quiet --user --break-system-packages ${pip} || python3 -m pip install --quiet --user ${pip}; python3 scripts/week.py build`]);
+  if (r.stdout && r.stdout.trim()) log(r.stdout.trim());
+  if (r.status !== 0) console.error(`WEEK BUILD  problem: ${(r.stderr || "").trim().slice(-600)}`);
+  const paths = ["media/reels", "media/feed", "queue/queue.json", "queue/built.json"].filter((p) => fs.existsSync(path.join(ROOT, p)));
+  if (!(run("git", ["status", "--porcelain", ...paths]).stdout || "").trim()) return;
+  for (const a of [
+    ["config", "user.name", "happierhq-bot"],
+    ["config", "user.email", "happierhq-bot@users.noreply.github.com"],
+    ["add", ...paths],
+    ["commit", "-m", "Build this week's posts"],
+    ["pull", "--rebase"],
+    ["push"],
+  ]) {
+    const g = run("git", a);
+    if (g.status !== 0) return console.error(`WEEK BUILD  git ${a[0]} failed: ${(g.stderr || "").trim().slice(-300)}`);
+  }
+  log("WEEK BUILD  done");
+}
+
 // ---------- story framing ----------
 // Etsy photos are square-ish and Instagram crops them to fill a 9:16 Story. scripts/frame_stories.py
 // puts the whole photo on a 1080x1920 card in media/stories/ and points the queue entry at it.
@@ -377,6 +406,7 @@ async function testReel() {
 
 // ---------- main ----------
 async function main() {
+  buildWeek();
   frameStories();
   const queue = readJson(QUEUE, []);
   const errs = validate(queue);

@@ -1,0 +1,372 @@
+"""Happier HQ weekly social builder. One small file per week goes in, everything else is automatic.
+
+  python3 scripts/week.py prep CARDS.json JOKES.json 2026-12-14   picks cards, jokes and products, prints a short brief
+  python3 scripts/week.py check   queue/weeks/2026-12-14.json     checks captions and answers
+  python3 scripts/week.py preview queue/weeks/2026-12-14.json OUT renders everything plus one contact sheet (OUT/preview.jpg)
+  python3 scripts/week.py build                                   run by the publisher: renders new posts into media/ and queues them
+
+CARDS.json / JOKES.json are the raw Google Sheets read results for Cards!A1:W and Jokes!A1:F.
+
+Week file: {"posts": [...], "stories": ["product key", ...]}
+Each post: {"date", "kind", "caption"} plus
+  joke      joke_id, setup, punchline                    Reel, 5:30 PM
+  reel      card {card_id, game_type, prompt, option_a, option_b, option_c, answer, explanation}   Reel, 12:00 PM
+  carousel  card                                         2 slides, 7:30 AM (9:00 AM weekends)
+  recap     cards [card or "date of a post above", ...], week_label   7:30 AM
+"pull": true on a post takes it out of the queue. Changing a post in the file re-renders it if it hasn't gone out.
+Stories go out 7:00 PM Monday onward, one per product key (queue/products.json).
+"""
+import datetime as dt, glob, hashlib, json, os, re, shutil, sys, tempfile
+from zoneinfo import ZoneInfo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+NY = ZoneInfo("America/New_York")
+RENDER_VERSION = 1  # bump to re-render everything still waiting
+PLAN = [("joke", 0), ("reel", 1), ("carousel", 2), ("reel", 3), ("recap", 4), ("joke", 5), ("carousel", 6)]
+CARD_KEYS = ["card_id", "game_type", "prompt", "option_a", "option_b", "option_c", "answer", "explanation"]
+p_ = lambda *a: os.path.join(ROOT, *a)
+
+
+def load(path, default=None):
+    if default is not None and not os.path.exists(path):
+        return default
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_week(path):
+    """Recap cards can be written as a date ("2026-12-15"), meaning that day's card from the same file."""
+    week = load(path)
+    by_date = {p["date"]: p["card"] for p in week["posts"] if p.get("card")}
+    for p in week["posts"]:
+        if p["kind"] == "recap":
+            p["cards"] = [by_date[c] if isinstance(c, str) else c for c in p["cards"]]
+    return week
+
+
+def day(s):
+    return dt.date.fromisoformat(s)
+
+
+def when(date, kind):
+    weekend = day(date).weekday() >= 5
+    h, m = {"joke": (17, 30), "reel": (12, 0), "story": (19, 0)}.get(kind, (9, 0) if weekend else (7, 30))
+    return dt.datetime.combine(day(date), dt.time(h, m), NY).isoformat()
+
+
+def post_id(p):
+    return p["date"] + {"joke": "-joke", "reel": "-reel"}.get(p["kind"], "-ig")
+
+
+def variant(date):
+    d = day(date)  # Monday and Saturday jokes step through the 4 backgrounds in turn
+    return (d.toordinal() // 7 * 2 + (d.weekday() > 2)) % 4
+
+
+# ---------- render ----------
+def render(p, out):
+    """Renders one post into folder `out`. Returns (media files in order, preview stills, fits)."""
+    import joke_render, ss_render
+    from PIL import Image
+    pid, key = post_id(p), day(p["date"]).toordinal() % 5 - 2
+    tmp = tempfile.mkdtemp()
+    if p["kind"] == "joke":
+        mp4 = os.path.join(out, pid + ".mp4")
+        r = joke_render.render({**p, "variant": p.get("variant", variant(p["date"]))}, os.path.join(tmp, "j.mp4"), key)
+        shutil.move(r["out"], mp4)
+        return [mp4], [r["shots"][0], r["shots"][-1]], r["fits"]
+    if p["kind"] == "reel":
+        fr = ss_render.shoot(ss_render.reel_pages(p["card"]), tmp, "", 960)
+        mp4 = ss_render.make_reel(fr[0]["path"], fr[1]["path"], os.path.join(out, pid + ".mp4"), key)
+        return [mp4], [f["path"] for f in fr], all(f["fits"] for f in fr)
+    pages = ss_render.recap_pages(p) if p["kind"] == "recap" else ss_render.feed_pages(p["card"])
+    fr, files = ss_render.shoot(pages, tmp, "", 675), []
+    for i, f in enumerate(fr, 1):
+        files.append(os.path.join(out, f"{pid}_{i}.jpg"))
+        Image.open(f["path"]).convert("RGB").save(files[-1], quality=90)
+    return files, [f["path"] for f in fr], all(f["fits"] for f in fr)
+
+
+# ---------- checks ----------
+BANNED = r"—|–|dive in|unlock|elevate|level up|game.?changer|here's the thing|not only|tag a friend|https?://|www\."
+MOOD = r"(mon|tues|wednes|thurs|fri|satur|sun)day\b|happy |hello|good morning|slow |halfway|midweek"
+
+
+def check(week):
+    errs, seen = [], set()
+    for p in week["posts"]:
+        if p.get("pull"):
+            continue
+        t, c = post_id(p), p.get("caption", "")
+        if t in seen:
+            errs.append(f"{t}: two posts with this id")
+        seen.add(t)
+        tags, first = re.findall(r"#\w+", c), c.split("\n")[0]
+        if len(tags) != 5:
+            errs.append(f"{t}: {len(tags)} hashtags, needs exactly 5")
+        if m := re.search(BANNED, c, re.I):
+            errs.append(f"{t}: caption has '{m.group(0)}'")
+        if len(c) > 2200 or not c.strip():
+            errs.append(f"{t}: caption empty or too long")
+        if p["kind"] == "joke":
+            if not (p.get("setup") and p.get("punchline")):
+                errs.append(f"{t}: joke Reels need a setup and a punchline")
+            if "link in bio" in c.lower():
+                errs.append(f"{t}: jokes don't sell, drop 'link in bio'")
+            continue
+        if tags and tags[0] != "#sheetsnacks":
+            errs.append(f"{t}: first hashtag must be #sheetsnacks")
+        if re.match(MOOD, first, re.I):
+            errs.append(f"{t}: line 1 opens with a day or mood, start with the search words")
+        if len(first) > 70:
+            errs.append(f"{t}: line 1 is {len(first)} characters, keep it under 70")
+        if "link in bio" not in c.lower():
+            errs.append(f"{t}: no 'link in bio' next step")
+        for k in p.get("cards") or [p.get("card") or {}]:
+            if k.get("answer") not in [k.get(o) for o in ("option_a", "option_b", "option_c")]:
+                errs.append(f"{t}: answer doesn't match an option ({k.get('card_id')})")
+    keys = {x["key"] for x in load(p_("queue", "products.json"))}
+    errs += [f"stories: unknown product '{k}'" for k in week.get("stories", []) if k not in keys]
+    return errs
+
+
+def preview(path, out):
+    from PIL import Image, ImageDraw, ImageFont
+    import render_tools
+    week, rows, bad = load_week(path), [], []
+    os.makedirs(out, exist_ok=True)
+    for p in sorted((x for x in week["posts"] if not x.get("pull")), key=lambda x: when(x["date"], x["kind"])):
+        _, stills, fits = render(p, out)
+        rows.append((p, stills))
+        if not fits:
+            bad.append(post_id(p))
+    render_tools.font_b64("Inter.ttf")
+    f = ImageFont.truetype(os.path.join(render_tools.CACHE, "Inter.ttf"), 22)
+    tw, gap, cells = 300, 16, [(p, s, i, len(st)) for p, st in rows for i, s in enumerate(st, 1)]
+    per, th = 5, 534
+    sheet = Image.new("RGB", (per * (tw + gap) + gap, -(-len(cells) // per) * (th + 44) + gap), "white")
+    d = ImageDraw.Draw(sheet)
+    for n, (p, s, i, total) in enumerate(cells):
+        x, y = gap + n % per * (tw + gap), gap + n // per * (th + 44)
+        im = Image.open(s).convert("RGB")
+        im.thumbnail((tw, th))
+        d.text((x, y), f"{day(p['date']):%a} {p['kind']} {i}/{total}", fill="#16233D", font=f)
+        sheet.paste(im, (x, y + 30))
+    sheet.save(os.path.join(out, "preview.jpg"), quality=85)
+    print(json.dumps({"preview": os.path.join(out, "preview.jpg"), "doesnt_fit": bad, "problems": check(week)}, ensure_ascii=False))
+
+
+# ---------- build (runs on GitHub) ----------
+def entries(week, products, queue, start):
+    for p in week["posts"]:
+        e = {"id": post_id(p), "platform": "instagram", "type": {"joke": "reel", "reel": "reel"}.get(p["kind"], "carousel"),
+             "publish_at": when(p["date"], p["kind"]), "caption": p.get("caption", "")}
+        if p["kind"] == "joke":
+            e["joke_id"] = p.get("joke_id", "")
+        else:
+            e["card_id"] = "RECAP" if p["kind"] == "recap" else p["card"].get("card_id", "")
+        yield e, p
+    for i, k in enumerate(week.get("stories", [])):
+        x, d = products[k], (start + dt.timedelta(days=i)).isoformat()
+        yield {"id": d + "-errdept-story", "product": x["name"], "listing_url": x["listing_url"], "platform": "instagram",
+               "type": "story", "publish_at": when(d, "story"), "media": [x["image"]]}, None
+
+
+def build():
+    qpath = p_("queue", "queue.json")
+    queue, posted = load(qpath, []), load(p_("queue", "posted.json"), {})
+    products = {x["key"]: x for x in load(p_("queue", "products.json"))}
+    now = dt.datetime.now(NY)
+    before = json.dumps(queue)
+    for path in sorted(glob.glob(p_("queue", "weeks", "*.json"))):
+        start = day(os.path.basename(path)[:10])
+        if start + dt.timedelta(days=8) < now.date():
+            continue
+        try:
+            week = load_week(path)
+            todo = list(entries(week, products, queue, start))
+        except Exception as e:
+            print(f"WEEK ERROR  {os.path.basename(path)}: {e!r}")
+            continue
+        for e, p in todo:
+            by_id = {q["id"]: i for i, q in enumerate(queue)}
+            old = queue[by_id[e["id"]]] if e["id"] in by_id else None
+            if posted.get(e["id"], {}).get("status") in ("posted", "failed", "skipped_late"):
+                continue
+            if p and p.get("pull"):
+                if old:
+                    queue.remove(old)
+                    print(f"PULLED  {e['id']}")
+                continue
+            if dt.datetime.fromisoformat(e["publish_at"]) + dt.timedelta(hours=12) < now:
+                continue
+            if p is None:
+                if not old or old.get("product") != e["product"]:
+                    queue = [q for q in queue if q["id"] != e["id"]] + [e]
+                    print(f"QUEUED  {e['id']}")
+                continue
+            look = hashlib.sha1(json.dumps([RENDER_VERSION, {k: v for k, v in p.items() if k != "caption"}], sort_keys=True).encode()).hexdigest()[:10]
+            if old and old.get("look") == look and all(os.path.exists(p_(m)) for m in old["media"]):
+                media = old["media"]
+            else:
+                try:
+                    folder = p_("media", "reels" if e["type"] == "reel" else "feed")
+                    os.makedirs(folder, exist_ok=True)
+                    files, _, fits = render(p, folder)
+                    media = [os.path.relpath(x, ROOT) for x in files]
+                    print(f"RENDERED  {e['id']}" + ("" if fits else "  (text is tight)"))
+                except Exception as err:
+                    print(f"RENDER ERROR  {e['id']}: {err!r}")
+                    continue  # tries again next run; whatever was queued before stays
+            e.update(media=media, look=look)
+            if old:
+                queue[by_id[e["id"]]] = e
+            else:
+                queue.append(e)
+    cut = now - dt.timedelta(days=30)
+    queue = [q for q in queue if q["id"].startswith("audit-room") or dt.datetime.fromisoformat(q["publish_at"]) > cut]
+    if json.dumps(queue) != before:
+        with open(qpath, "w", encoding="utf-8") as f:
+            f.write(json.dumps(queue, indent=2, ensure_ascii=False) + "\n")
+
+
+def needs_build():
+    """Quick check with no extra installs, so most publisher runs skip the setup."""
+    now = dt.datetime.now(NY)
+    for path in glob.glob(p_("queue", "weeks", "*.json")):
+        if day(os.path.basename(path)[:10]) + dt.timedelta(days=8) < now.date():
+            continue
+        sig = hashlib.sha1(open(path, "rb").read() + str(RENDER_VERSION).encode()).hexdigest()
+        mark = load(p_("queue", "built.json"), {})
+        if mark.get(os.path.basename(path)) != sig:
+            return True
+    return False
+
+
+def mark_built():
+    """Remember finished week files. A file with a post still missing isn't marked, so it retries."""
+    queue, posted = {q["id"] for q in load(p_("queue", "queue.json"), [])}, load(p_("queue", "posted.json"), {})
+    now, mark = dt.datetime.now(NY), {}
+    for path in glob.glob(p_("queue", "weeks", "*.json")):
+        try:
+            week = load(path)
+            late = lambda p: dt.datetime.fromisoformat(when(p["date"], p["kind"])) + dt.timedelta(hours=12) < now
+            if all(p.get("pull") or post_id(p) in queue or post_id(p) in posted or late(p) for p in week["posts"]):
+                mark[os.path.basename(path)] = hashlib.sha1(open(path, "rb").read() + str(RENDER_VERSION).encode()).hexdigest()
+        except Exception as e:
+            print(f"WEEK ERROR  {os.path.basename(path)}: {e!r}")
+    with open(p_("queue", "built.json"), "w") as f:
+        json.dump(mark, f, indent=2)
+
+
+# ---------- prep ----------
+def rows(path):
+    v = load(path)["values"]
+    return [{**dict(zip(v[0], r + [""] * (len(v[0]) - len(r)))), "_row": i} for i, r in enumerate(v[1:], 2)]
+
+
+def results(monday):
+    ins = load(p_("queue", "posted.json"), {}).get("_insights") or {}
+    posts = [x for x in ins.get("posts", []) if "-story" not in x["id"]]
+    if not posts:
+        return {"note": "No fresh results"}
+    kind = lambda x: "joke" if "-joke" in x["id"] else x["type"]
+    g = lambda x, k: (x.get("instagram") or {}).get(k) or 0
+    fmt = {}
+    for x in posts:
+        fmt.setdefault(kind(x), []).append(x)
+    lo = (monday - dt.timedelta(days=7)).isoformat()
+    last = [x for x in posts if lo <= x["id"][:10] < monday.isoformat()]
+    best = max(last, key=lambda x: (g(x, "views"), g(x, "shares")), default=None)
+    views = sum(g(x, "views") for x in last)
+    return {"pulled": ins.get("generated_at"), "followers": ins.get("instagram_followers"),
+            "avg_reach_by_format": {k: [round(sum(g(x, "reach") for x in v) / len(v), 1), f"{len(v)} posts"] for k, v in fmt.items()},
+            "best": best and [best["id"], best.get("hook", ""), g(best, "views"), g(best, "shares")],
+            "weekly_row": [lo, ins.get("instagram_followers"), len(last), views, round(views / max(1, len(last)), 1),
+                           sum(g(x, "saves") + g(x, "shares") for x in last), best["id"] if best else ""],
+            "results_rows": [[x["id"], x["id"][:10], x.get("card_id") or "", "", kind(x), x.get("hook", "")] +
+                             [g(x, k) for k in ("views", "reach", "likes", "comments", "saves", "shares")] +
+                             [g(x, "avg_watch_seconds") or "", dt.date.today().isoformat()] for x in last]}
+
+
+def prep(cards_file, jokes_file, monday):
+    monday = day(monday)
+    queue, posted = load(p_("queue", "queue.json"), []), load(p_("queue", "posted.json"), {})
+    iso = lambda i: (monday + dt.timedelta(days=i)).isoformat()
+    cards = rows(cards_file)
+    taken = {c["posted_on"].lstrip("'"): c for c in cards if c["posted_on"]}
+    pool = [c for c in cards if c["status"] == "live" and not c["social_status"] and c["game_type"] not in ("Term Bank", "Fill the Vibe")
+            and c["explanation"] and c["answer"] and c["answer"] in (c["option_a"], c["option_b"], c["option_c"])]
+    rank = lambda c: hashlib.sha1((monday.isoformat() + c["card_id"]).encode()).hexdigest()
+    pool.sort(key=rank)
+    short = lambda c: len(c["prompt"]) <= 95 and max(len(c[o]) for o in ("option_a", "option_b", "option_c")) <= 34
+    want = {0: ("12", None), 1: ("12", "Reviewer"), 2: ("3", None), 3: ("12", None), 4: ("12", None), 5: ("3", "Reviewer"), 6: ("1", None)}
+    picks, spare, last = {}, {}, ""
+    for i in range(7):
+        if iso(i) in taken:
+            picks[i] = taken[iso(i)]
+        else:
+            lv, deck = want[i]
+            types = {c["game_type"] for c in picks.values()}
+            ok = [c for c in pool if c["difficulty"] in lv and c["game_type"] != last and (not deck or c["deck"] == deck)
+                  and (i not in (1, 3) or short(c)) and c not in picks.values()]
+            ok.sort(key=lambda c: c["game_type"] in types)
+            picks[i] = ok[0]
+            spare[i] = ok[1]
+        last = picks[i]["game_type"]
+    slim = lambda c: {k: c[k] for k in CARD_KEYS}
+    jokes = rows(jokes_file)
+    free = [j for j in jokes if not j["Status"] and j["Setup"] and j["Punchline"]]
+    recent = {q.get("product") for q in queue if q["type"] == "story" and q["publish_at"][:10] >= (monday - dt.timedelta(days=14)).isoformat()}
+    md = monday.strftime("%m%d")
+    season = "holiday" if "1101" <= md <= "1207" else "busy" if md > "1207" or md <= "0410" else "any"
+    prods = [x for x in load(p_("queue", "products.json")) if x["season"] in (season, "any")]
+    prods.sort(key=lambda x: (x["name"] in recent, x["season"] != season, hashlib.sha1((monday.isoformat() + x["key"]).encode()).hexdigest()))
+    stories = []
+    for x in prods[:4]:
+        stories.insert(0 if len(stories) % 2 else len(stories), x["key"])
+    label = f"{monday:%b} {monday.day} to {monday + dt.timedelta(days=3):%b} {(monday + dt.timedelta(days=3)).day}"
+    posts = []
+    for kind, i in PLAN:
+        x = {"date": iso(i), "kind": kind}
+        if kind == "recap":
+            x.update(week_label=label, cards=[slim(picks[0]), iso(1), iso(2), iso(3)])
+        elif kind == "joke":
+            x.update(joke_id="PICK", setup="", punchline="")
+        else:
+            x["card"] = slim(picks[i])
+        posts.append({**x, "caption": ""})
+    out = p_("queue", "weeks", monday.isoformat() + ".json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write('{"posts": [\n' + ",\n".join(json.dumps(x, ensure_ascii=False) for x in posts) + '\n],\n"stories": ' + json.dumps(stories) + "}\n")
+    used = [q["caption"].split("\n\n")[0] for q in sorted(queue, key=lambda q: q["publish_at"]) if q.get("caption")][-9:]
+    line = lambda c: " | ".join([c["card_id"], c["game_type"], "L" + c["difficulty"], c["prompt"], "/".join(filter(None, (c["option_a"], c["option_b"], c["option_c"]))), "ANS " + c["answer"], c["explanation"]])
+    print("WEEK FILE", out)
+    print("CARDS"); [print(f" {iso(i)} {line(picks[i])}") for i in range(7)]
+    print("SPARES"); [print(f" {iso(i)} {line(c)}") for i, c in spare.items()]
+    print("CARD CELLS", json.dumps([[f"Cards!V{c['_row']}:W{c['_row']}", ["queued", "'" + iso(i)]] for i, c in picks.items() if iso(i) not in taken]))
+    print(f"JOKES ({len(free)} left)"); [print(f" {j['Joke ID']} row {j['_row']}: {j['Setup']} / {j['Punchline']}") for j in sorted(free, key=lambda j: hashlib.sha1((monday.isoformat() + j['Joke ID']).encode()).hexdigest())[:8]]
+    print("STORIES", stories)
+    print("RECENT CAPTIONS (don't reuse)"); [print(" -", u.replace("\n", " / ")) for u in used]
+    print("RESULTS", json.dumps(results(monday), ensure_ascii=False))
+    print("PROBLEMS", json.dumps({k: v.get("last_error") for k, v in posted.items() if k[0] != "_" and v.get("status") in ("failed", "retrying") and k[:10] >= (monday - dt.timedelta(days=8)).isoformat()}))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[:1] == ["prep"] and len(a) == 4:
+        prep(*a[1:])
+    elif a[:1] == ["check"] and len(a) == 2:
+        print("\n".join(check(load_week(a[1]))) or "All captions pass")
+    elif a[:1] == ["preview"] and len(a) == 3:
+        preview(*a[1:])
+    elif a == ["needs-build"]:
+        print("yes" if needs_build() else "no")
+    elif a == ["build"]:
+        build()
+        mark_built()
+    else:
+        sys.exit(__doc__)

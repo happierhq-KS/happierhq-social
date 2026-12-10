@@ -1,6 +1,7 @@
 """Original background track for Sheet Snacks reels (no licensing needed).
 Soft electric-piano chords, light kick/hat, and a ding at the reveal.
-Usage: python3 make_track.py OUT.wav [seconds] [reveal_seconds]
+Usage: python3 make_track.py OUT.wav [seconds] [reveal_seconds] [key]
+key (-3 to 3) shifts the pitch so back-to-back reels don't sound identical.
 """
 import sys, wave
 import numpy as np
@@ -9,6 +10,7 @@ SR = 44100
 out = sys.argv[1]
 dur = float(sys.argv[2]) if len(sys.argv) > 2 else 9.6
 reveal = float(sys.argv[3]) if len(sys.argv) > 3 else 5.0
+key = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 n = int(SR * dur)
 t = np.arange(n) / SR
 mix = np.zeros(n)
@@ -23,7 +25,7 @@ def note(freq, start, length, vol):
     mix[s:e] += vol * env * tone
 
 def hz(m):
-    return 440 * 2 ** ((m - 69) / 12)
+    return 440 * 2 ** ((m + key - 69) / 12)
 
 bpm = 92
 beat = 60 / bpm
