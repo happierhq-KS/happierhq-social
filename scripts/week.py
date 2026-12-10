@@ -61,8 +61,7 @@ def post_id(p):
 
 
 def variant(date):
-    d = day(date)  # Monday and Saturday jokes step through the 4 backgrounds in turn
-    return (d.toordinal() // 7 * 2 + (d.weekday() > 2)) % 4
+    return 3  # blue-gray for every joke Reel (Kristin, Dec 10, 2026)
 
 
 # ---------- render ----------
