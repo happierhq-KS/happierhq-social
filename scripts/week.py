@@ -24,9 +24,9 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 NY = ZoneInfo("America/New_York")
 RENDER_VERSION = 2  # bump to re-render everything still waiting
-# 13 posts a week (Kristin, Dec 10, 2026): a snack Reel every day, 4 joke Reels, hard-card carousels Thu and Sat.
-PLAN = [("reel", 0), ("joke", 0), ("reel", 1), ("reel", 2), ("joke", 2), ("carousel", 3), ("reel", 3),
-        ("reel", 4), ("joke", 4), ("carousel", 5), ("reel", 5), ("reel", 6), ("joke", 6)]
+# 16 posts a week (Kristin, Dec 10, 2026): a snack Reel and a joke Reel every day, hard-card carousels Thu and Sat.
+PLAN = [("reel", 0), ("joke", 0), ("reel", 1), ("joke", 1), ("reel", 2), ("joke", 2), ("carousel", 3), ("reel", 3), ("joke", 3),
+        ("reel", 4), ("joke", 4), ("carousel", 5), ("reel", 5), ("joke", 5), ("reel", 6), ("joke", 6)]
 REEL_WARN = 28  # warn when fewer than 4 weeks of Reel-ready cards are left
 CARD_KEYS = ["card_id", "game_type", "prompt", "option_a", "option_b", "option_c", "answer", "explanation"]
 p_ = lambda *a: os.path.join(ROOT, *a)
@@ -371,8 +371,8 @@ def prep(cards_file, monday):
     cells += [[f"Cards!V{c['_row']}:W{c['_row']}", ["queued", ""]] for c in reels.values()]
     print("CARD CELLS", json.dumps(cells))
     print("REEL CARDS LEFT", reel_left, "(LOW: tell Kristin)" if reel_left < REEL_WARN else "")
-    n = 2 + (monday - dt.date(2026, 12, 14)).days // 7 * 24 % 144  # a different 24 jokes each week
-    print(f"JOKES read Jokes!A{n}:D{n + 23} and pick 4 with a blank Status (if fewer than 4, read Jokes!A{n + 24 if n < 122 else 2}:D{n + 47 if n < 122 else 25} too)")
+    n = 2 + (monday - dt.date(2026, 12, 14)).days // 7 * 30 % 150  # a different 30 jokes each week
+    print(f"JOKES read Jokes!A{n}:D{n + 29} and pick 7 with a blank Status (if fewer than 7, read Jokes!A{n + 30 if n < 122 else 2}:D{n + 59 if n < 122 else 31} too)")
     print("STORIES", stories)
     print("RECENT CAPTIONS (don't reuse)"); [print(" -", u.replace("\n", " / ")) for u in used]
     print("RESULTS", json.dumps(results(monday), ensure_ascii=False))
