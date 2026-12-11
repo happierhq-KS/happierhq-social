@@ -10,7 +10,7 @@ CARDS.json is the raw Google Sheets read result for Cards!A1:W.
 Week file: {"posts": [...], "stories": ["product key", ...]}
 Each post: {"date", "kind", "caption"} plus
   joke      joke_id, setup, punchline                    Reel, 5:30 PM
-  reel      card {card_id, game_type, prompt, option_a, option_b, option_c, answer, explanation}   Reel, 12:00 PM
+  reel      card (short, easy; no date in the Card Bank) {card_id, game_type, prompt, option_a, option_b, option_c, answer, explanation}   Reel, 12:00 PM
   carousel  card                                         2 slides, 7:30 AM (9:00 AM weekends)
   recap     cards [card or "date of a post above", ...], week_label   7:30 AM
 "pull": true on a post takes it out of the queue. Changing a post in the file re-renders it if it hasn't gone out.
@@ -24,7 +24,10 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 NY = ZoneInfo("America/New_York")
 RENDER_VERSION = 2  # bump to re-render everything still waiting
-PLAN = [("joke", 0), ("reel", 1), ("carousel", 2), ("reel", 3), ("recap", 4), ("joke", 5), ("carousel", 6)]
+# 13 posts a week (Kristin, Dec 10, 2026): a snack Reel every day, 4 joke Reels, hard-card carousels Thu and Sat.
+PLAN = [("reel", 0), ("joke", 0), ("reel", 1), ("reel", 2), ("joke", 2), ("carousel", 3), ("reel", 3),
+        ("reel", 4), ("joke", 4), ("carousel", 5), ("reel", 5), ("reel", 6), ("joke", 6)]
+REEL_WARN = 28  # warn when fewer than 4 weeks of Reel-ready cards are left
 CARD_KEYS = ["card_id", "game_type", "prompt", "option_a", "option_b", "option_c", "answer", "explanation"]
 p_ = lambda *a: os.path.join(ROOT, *a)
 
@@ -303,7 +306,8 @@ def prep(cards_file, monday):
     rank = lambda c: hashlib.sha1((monday.isoformat() + c["card_id"]).encode()).hexdigest()
     pool.sort(key=rank)
     short = lambda c: len(c["prompt"]) <= 95 and max(len(c[o]) for o in ("option_a", "option_b", "option_c")) <= 34
-    want = {0: ("12", None), 1: ("12", "Reviewer"), 2: ("3", None), 3: ("12", None), 4: ("12", None), 5: ("3", "Reviewer"), 6: ("1", None)}
+    # Daily cards: one per date, shown on the website as that day's challenge. Thu and Sat are hard and post as carousels.
+    want = {0: ("12", None), 1: ("12", "Reviewer"), 2: ("12", None), 3: ("3", None), 4: ("12", None), 5: ("3", "Reviewer"), 6: ("1", None)}
     picks, spare, last = {}, {}, ""
     for i in range(7):
         if iso(i) in taken:
@@ -312,11 +316,24 @@ def prep(cards_file, monday):
             lv, deck = want[i]
             types = {c["game_type"] for c in picks.values()}
             ok = [c for c in pool if c["difficulty"] in lv and c["game_type"] != last and (not deck or c["deck"] == deck)
-                  and (i not in (1, 3) or short(c)) and c not in picks.values()]
+                  and c not in picks.values()]
             ok.sort(key=lambda c: c["game_type"] in types)
             picks[i] = ok[0]
             spare[i] = ok[1]
         last = picks[i]["game_type"]
+    # Reel cards: a separate short, easy card every day (no date, so they never replace the website's daily card).
+    reels, rspare, last = {}, {}, ""
+    used = list(picks.values())
+    reel_pool = [c for c in pool if c["difficulty"] in "12" and short(c) and c not in used]
+    for i in range(7):
+        types = {c["game_type"] for c in reels.values()}
+        deck = "Reviewer" if i in (2, 5) else None
+        ok = [c for c in reel_pool if c["game_type"] != last and c not in reels.values() and (not deck or c["deck"] == deck)]
+        ok = ok or [c for c in reel_pool if c["game_type"] != last and c not in reels.values()]
+        ok.sort(key=lambda c: c["game_type"] in types)
+        reels[i], rspare[i] = ok[0], ok[1]
+        last = reels[i]["game_type"]
+    reel_left = len(reel_pool) - 7
     slim = lambda c: {k: c[k] for k in CARD_KEYS}
     recent = {q.get("product") for q in queue if q["type"] == "story" and q["publish_at"][:10] >= (monday - dt.timedelta(days=14)).isoformat()}
     md = monday.strftime("%m%d")
@@ -334,6 +351,8 @@ def prep(cards_file, monday):
             x.update(week_label=label, cards=[slim(picks[0]), iso(1), iso(2), iso(3)])
         elif kind == "joke":
             x.update(joke_id="PICK", setup="", punchline="")
+        elif kind == "reel":
+            x["card"] = slim(reels[i])
         else:
             x["card"] = slim(picks[i])
         posts.append({**x, "caption": ""})
@@ -341,14 +360,19 @@ def prep(cards_file, monday):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write('{"posts": [\n' + ",\n".join(json.dumps(x, ensure_ascii=False) for x in posts) + '\n],\n"stories": ' + json.dumps(stories) + "}\n")
-    used = [q["caption"].split("\n\n")[0] for q in sorted(queue, key=lambda q: q["publish_at"]) if q.get("caption")][-9:]
+    used = [q["caption"].split("\n\n")[0] for q in sorted(queue, key=lambda q: q["publish_at"]) if q.get("caption")][-15:]
     line = lambda c: " | ".join([c["card_id"], c["game_type"], "L" + c["difficulty"], c["prompt"], "/".join(filter(None, (c["option_a"], c["option_b"], c["option_c"]))), "ANS " + c["answer"], c["explanation"]])
     print("WEEK FILE", out)
-    print("CARDS"); [print(f" {iso(i)} {line(picks[i])}") for i in range(7)]
-    print("SPARES"); [print(f" {iso(i)} {line(c)}") for i, c in spare.items()]
-    print("CARD CELLS", json.dumps([[f"Cards!V{c['_row']}:W{c['_row']}", ["queued", "'" + iso(i)]] for i, c in picks.items() if iso(i) not in taken]))
-    n = 3 + (monday - dt.date(2026, 12, 14)).days // 7 * 16 % 128  # a different 16 jokes each week
-    print(f"JOKES read Jokes!A{n}:D{n + 15} and pick 2 with a blank Status")
+    print("DAILY CARDS (website; Thu and Sat are also the carousels)"); [print(f" {iso(i)} {line(picks[i])}") for i in range(7)]
+    print("DAILY SPARES"); [print(f" {iso(i)} {line(c)}") for i, c in spare.items()]
+    print("REEL CARDS"); [print(f" {iso(i)} {line(reels[i])}") for i in range(7)]
+    print("REEL SPARES"); [print(f" {iso(i)} {line(c)}") for i, c in rspare.items()]
+    cells = [[f"Cards!V{c['_row']}:W{c['_row']}", ["queued", "'" + iso(i)]] for i, c in picks.items() if iso(i) not in taken]
+    cells += [[f"Cards!V{c['_row']}:W{c['_row']}", ["queued", ""]] for c in reels.values()]
+    print("CARD CELLS", json.dumps(cells))
+    print("REEL CARDS LEFT", reel_left, "(LOW: tell Kristin)" if reel_left < REEL_WARN else "")
+    n = 2 + (monday - dt.date(2026, 12, 14)).days // 7 * 24 % 144  # a different 24 jokes each week
+    print(f"JOKES read Jokes!A{n}:D{n + 23} and pick 4 with a blank Status (if fewer than 4, read Jokes!A{n + 24 if n < 122 else 2}:D{n + 47 if n < 122 else 25} too)")
     print("STORIES", stories)
     print("RECENT CAPTIONS (don't reuse)"); [print(" -", u.replace("\n", " / ")) for u in used]
     print("RESULTS", json.dumps(results(monday), ensure_ascii=False))
