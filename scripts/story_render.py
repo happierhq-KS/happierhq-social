@@ -140,7 +140,7 @@ def question(card, scene, n=None, reveal=False):
     if reveal:
         why = scene.get("why") or card.get("explanation") or ""
         return lbl + f'<div class="opts">{o}</div><div class="card why"><b>{esc(ans)}.</b> {esc(why)}</div>'
-    return lbl + q + f'<div class="opts">{o}</div><div class="cta"><span>Comment A, B or C</span><div class="count">{n}</div></div>'
+    return lbl + q + f'<div class="opts">{o}</div><div class="cta"><span>Comment {" or ".join("ABC"[:len(opts)]) if len(opts) < 3 else "A, B or C"}</span><div class="count">{n}</div></div>'
 
 
 END = (FACE.format(s=220) + '<div class="h1" style="font-size:80px">Play today\'s<br>Sheet Snack</div>'
