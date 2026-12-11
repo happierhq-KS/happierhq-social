@@ -11,6 +11,7 @@ Week file: {"posts": [...], "stories": ["product key", ...]}
 Each post: {"date", "kind", "caption"} plus
   joke      joke_id, setup, punchline                    Reel, 5:30 PM
   reel      card (short, easy; no date in the Card Bank) {card_id, game_type, prompt, option_a, option_b, option_c, answer, explanation}   Reel, 12:00 PM
+            Tue, Thu and Sat reels also get a "scene" (a short work moment before the question; format in scripts/story_render.py)
   carousel  card                                         2 slides, 7:30 AM (9:00 AM weekends)
   recap     cards [card or "date of a post above", ...], week_label   7:30 AM
 "pull": true on a post takes it out of the queue. Changing a post in the file re-renders it if it hasn't gone out.
@@ -24,6 +25,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 NY = ZoneInfo("America/New_York")
 RENDER_VERSION = 2  # bump to re-render everything still waiting
+SCENE_DAYS = (1, 3, 5)  # story Reels replace the plain snack Reel Tue, Thu, Sat (Kristin, Dec 10, 2026)
 # 16 posts a week (Kristin, Dec 10, 2026): a snack Reel and a joke Reel every day, hard-card carousels Thu and Sat.
 PLAN = [("reel", 0), ("joke", 0), ("reel", 1), ("joke", 1), ("reel", 2), ("joke", 2), ("carousel", 3), ("reel", 3), ("joke", 3),
         ("reel", 4), ("joke", 4), ("carousel", 5), ("reel", 5), ("joke", 5), ("reel", 6), ("joke", 6)]
@@ -80,9 +82,11 @@ def render(p, out):
         shutil.move(r["out"], mp4)
         return [mp4], [r["shots"][0], r["shots"][-1]], r["fits"]
     if p["kind"] == "reel":
-        fr = ss_render.shoot(ss_render.reel_pages(p["card"]), tmp, "", 960)
-        mp4 = ss_render.make_reel(fr[0]["path"], fr[1]["path"], os.path.join(out, pid + ".mp4"), key)
-        return [mp4], [f["path"] for f in fr], all(f["fits"] for f in fr)
+        import story_render  # light blue look with comment countdown (Dec 10, 2026)
+        mp4 = os.path.join(out, pid + ".mp4")
+        r = story_render.render({"card": p["card"], "scene": p.get("scene") or {}}, os.path.join(tmp, "r.mp4"), key)
+        shutil.move(r["out"], mp4)
+        return [mp4], r["shots"], r["fits"]
     pages = ss_render.recap_pages(p) if p["kind"] == "recap" else ss_render.feed_pages(p["card"])
     fr, files = ss_render.shoot(pages, tmp, "", 675), []
     for i, f in enumerate(fr, 1):
@@ -118,10 +122,14 @@ def check(week):
             if "link in bio" in c.lower():
                 errs.append(f"{t}: jokes don't sell, drop 'link in bio'")
             continue
-        if p["kind"] == "reel" and re.search(r"\b(5|five)[ -]second", c, re.I):
-            errs.append(f"{t}: snack Reels give 7 seconds now, not 5")
-        if tags and tags[0] != "#sheetsnacks":
-            errs.append(f"{t}: first hashtag must be #sheetsnacks")
+        if p["kind"] == "reel" and re.search(r"\b(\d+|five|seven)[ -]seconds?\b", c, re.I):
+            errs.append(f"{t}: don't promise a number of seconds in the caption")
+        if p["kind"] == "reel" and "scene" in p:
+            sc = p["scene"] or {}
+            if not (sc.get("time") and sc.get("line") and sc.get("beats")):
+                errs.append(f"{t}: story Reel needs a scene with time, line and beats")
+        if any(x.lower() in ("#sheetsnacks", "#happierhq") for x in tags):
+            errs.append(f"{t}: brand hashtags waste a slot, use 5 niche ones")
         if re.match(MOOD, first, re.I):
             errs.append(f"{t}: line 1 opens with a day or mood, start with the search words")
         if len(first) > 70:
@@ -353,6 +361,8 @@ def prep(cards_file, monday):
             x.update(joke_id="PICK", setup="", punchline="")
         elif kind == "reel":
             x["card"] = slim(reels[i])
+            if i in SCENE_DAYS:
+                x["scene"] = {}
         else:
             x["card"] = slim(picks[i])
         posts.append({**x, "caption": ""})
