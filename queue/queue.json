@@ -406,5 +406,65 @@
       "media/stories/2026-12-07-errdept-story-fix.jpg"
     ],
     "source_image": "https://i.etsystatic.com/45788529/r/il/303c74/9028172473/il_1080xN.9028172473_ntlm.jpg"
+  },
+  {
+    "id": "2026-12-11-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-11T12:00:00-05:00",
+    "caption": "AI stockroom count: can you spot the mistake?\n4 shelves, 6 boxes each, and the AI says 20.\nWould you sign off on it? Comment A, B or C before the reveal.\nSend this to whoever double-checks the AI's math on your team.\n\nFree daily Sheet Snacks game, link in bio.\n\n#accounting #spreadsheets #accountantlife #financeteam #brainteaser",
+    "card_id": "SS-9132",
+    "media": [
+      "media/reels/2026-12-11-reel.mp4"
+    ],
+    "look": "e8004e1075"
+  },
+  {
+    "id": "2026-12-11-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-11T17:30:00-05:00",
+    "caption": "Every controller has said this out loud at least once.\nSend this to whoever reopened the books last month.\n\n#accountinghumor #excelhumor #accountantlife #cpa #financehumor",
+    "joke_id": "J-126",
+    "media": [
+      "media/reels/2026-12-11-joke.mp4"
+    ],
+    "look": "20b9b9eb67"
+  },
+  {
+    "id": "2026-12-12-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-12T12:00:00-05:00",
+    "caption": "Sales by rep report: what do you ask first?\nYour manager wants last quarter's sales by rep. One question saves you a redo.\nComment A, B or C before the answer shows.\nSend this to the analyst who always gets the vague requests.\n\nPlay today's free challenge, link in bio.\n\n#accountantlife #spreadsheets #accounting #financeprofessionals #financeteam",
+    "card_id": "SS-1530",
+    "media": [
+      "media/reels/2026-12-12-reel.mp4"
+    ],
+    "look": "470a943ff2"
+  },
+  {
+    "id": "2026-12-13-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-13T12:00:00-05:00",
+    "caption": "Excel CEILING vs ROUNDUP: round up to a full pallet\nThe order is 130 units and a pallet holds 40. Which formula lands on 160?\nComment A or B before the answer pops up.\nSend this to whoever builds the purchase orders.\n\nMore quick ones in the free daily game, link in bio.\n\n#accountantlife #exceltips #excelformulas #spreadsheets #bookkeeping",
+    "card_id": "SS-0647",
+    "media": [
+      "media/reels/2026-12-13-reel.mp4"
+    ],
+    "look": "ec4fa23e52"
+  },
+  {
+    "id": "2026-12-13-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-13T17:30:00-05:00",
+    "caption": "Error handling, but make it personal.\nSend this to the friend who wraps every formula in IFERROR.\n\n#accountinghumor #excelhumor #spreadsheets #officehumor #accountingmemes",
+    "joke_id": "J-075",
+    "media": [
+      "media/reels/2026-12-13-joke.mp4"
+    ],
+    "look": "d4600ef38c"
   }
 ]
