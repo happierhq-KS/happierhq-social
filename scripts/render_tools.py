@@ -11,6 +11,7 @@ FONTS = {
     "CourierPrime.ttf": GF + "courierprime/CourierPrime-Regular.ttf",
 }
 _b64 = {}
+STYLE = None  # music style for the next Reel; week.py sets it per post so songs rotate
 
 
 def font_b64(name):
@@ -48,7 +49,7 @@ def stills_to_reel(stills, out, reveal, key=0):
     """stills = [(png, seconds), ...]. Hard cuts, original music, ding at `reveal` seconds."""
     total = sum(s for _, s in stills)
     wav = out + ".wav"
-    subprocess.run([sys.executable, os.path.join(HERE, "make_track.py"), wav, str(total), str(reveal), str(key)], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "make_track.py"), wav, str(total), str(reveal), str(key), STYLE or "auto"], check=True)
     cmd = [ffmpeg(), "-y", "-loglevel", "error"]
     for png, sec in stills:
         cmd += ["-loop", "1", "-framerate", "30", "-t", str(sec), "-i", png]
