@@ -14,6 +14,7 @@ Each post: {"date", "kind", "caption"} plus
             Tue, Thu and Sat reels also get a "scene" (a short work moment before the question; format in scripts/story_render.py)
   carousel  card                                         2 slides, 7:30 AM (9:00 AM weekends)
   recap     cards [card or "date of a post above", ...], week_label   7:30 AM
+Any post can also set "music" to one of make_track.py's styles; otherwise songs rotate.
 "pull": true on a post takes it out of the queue. Changing a post in the file re-renders it if it hasn't gone out.
 Stories go out 7:00 PM Monday onward, one per product key (queue/products.json).
 """
@@ -24,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 NY = ZoneInfo("America/New_York")
-RENDER_VERSION = 2  # bump to re-render everything still waiting
+RENDER_VERSION = 3  # bump to re-render everything still waiting
 SCENE_DAYS = (1, 3, 5)  # story Reels replace the plain snack Reel Tue, Thu, Sat (Kristin, Dec 10, 2026)
 # 16 posts a week (Kristin, Dec 10, 2026): a snack Reel and a joke Reel every day, hard-card carousels Thu and Sat.
 PLAN = [("reel", 0), ("joke", 0), ("reel", 1), ("joke", 1), ("reel", 2), ("joke", 2), ("carousel", 3), ("reel", 3), ("joke", 3),
@@ -65,6 +66,15 @@ def post_id(p):
     return p["date"] + {"joke": "-joke", "reel": "-reel"}.get(p["kind"], "-ig")
 
 
+# Original tracks, rotated so back-to-back Reels never share a song (Kristin, Dec 10, 2026).
+MUSIC = ["whistle", "soul", "bubble", "jazzhop", "chop", "bounce", "retro", "disco"]
+
+
+def music(p):
+    i = day(p["date"]).toordinal() * 2 + (1 if p["kind"] == "joke" else 0)
+    return MUSIC[i % len(MUSIC)]
+
+
 def variant(date):
     return 3  # blue-gray for every joke Reel (Kristin, Dec 10, 2026)
 
@@ -72,8 +82,9 @@ def variant(date):
 # ---------- render ----------
 def render(p, out):
     """Renders one post into folder `out`. Returns (media files in order, preview stills, fits)."""
-    import joke_render, ss_render
+    import joke_render, ss_render, render_tools
     from PIL import Image
+    render_tools.STYLE = p.get("music") or music(p)
     pid, key = post_id(p), day(p["date"]).toordinal() % 5 - 2
     tmp = tempfile.mkdtemp()
     if p["kind"] == "joke":
