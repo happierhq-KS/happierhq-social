@@ -1,7 +1,7 @@
 """Sheet Snacks Reels in the light blue Happier HQ look (Dec 10, 2026).
 
 Two shapes, same renderer:
-  plain  question with a 5-second "Comment A, B or C" countdown, the answer, then the end card
+  plain  question with a "Comment A, B or C" countdown, the answer, then the end card
   scene  a short work moment first (time stamp, then 1 or 2 beats of messages, tables or statements), then the same question
 
 Usage: python3 story_render.py post.json out.mp4      post = {"card": {...}, "scene": {...} or absent}
@@ -9,7 +9,7 @@ Usage: python3 story_render.py post.json out.mp4      post = {"card": {...}, "sc
 scene = {
   "time": "MON · 8:52 AM",                         gold chip
   "line": "The software renewal just hit your inbox.",  big opening line
-  "beats": [ [block, ...], [block, ...] ],          1 or 2 beats, each shown ~2 to 3 seconds
+  "beats": [ [block, ...], [block, ...] ],          1 or 2 beats; every screen is timed by its word count
   "ask": "optional shorter question text",           replaces the card prompt on screen
   "why": "optional explanation"                      replaces the card explanation on screen
 }
@@ -147,19 +147,47 @@ END = (FACE.format(s=220) + '<div class="h1" style="font-size:80px">Play today\'
        f'<div class="h2" style="font-size:48px;color:{GREEN}">Free · link in bio</div><div style="font-size:36px;opacity:.7">happierhq.com</div>')
 
 
+WPS = 0.33  # seconds per word on screen; Kristin couldn't read the first version (Dec 10, 2026)
+
+
+def words(*texts):
+    return sum(len(str(t).split()) for t in texts if t)
+
+
+def hold(n_words, base, lo, hi):
+    return round(min(hi, max(lo, base + n_words * WPS)), 2)
+
+
+def block_words(b):
+    if "msg" in b:
+        return words(b["msg"], b.get("who"))
+    if "rows" in b:
+        return words(b.get("title"), *[c for r in b["rows"] for c in r])
+    if "table" in b:
+        return words(*[c for r in b["table"] for c in r])
+    return words(b.get("say"))
+
+
 def frames(post):
-    """[(html, seconds, is_reveal)]"""
+    """[(html, seconds, is_reveal)]. Each screen stays up long enough to read."""
     card, scene = post["card"], post.get("scene") or {}
     pill, out = card.get("game_type", "Sheet Snacks"), []
     if scene:
-        out.append((page(f'<div class="time">{esc(scene["time"])}</div><div class="h1">{esc(scene["line"])}</div>', pill), 2.6, False))
-        beats = scene.get("beats") or []
-        for i, bt in enumerate(beats):
-            out.append((page("".join(block(b) for b in bt), pill), 3.0 if i == len(beats) - 1 else 2.2, False))
-    for n in ((4, 3, 2, 1) if scene else (5, 4, 3, 2, 1)):
-        out.append((page(question(card, scene, n), pill), 1.2, False))
-    out.append((page(question(card, scene, reveal=True), pill), 4.5, True))
-    out.append((page(END, pill, end=True), 2.2, False))
+        out.append((page(f'<div class="time">{esc(scene["time"])}</div><div class="h1">{esc(scene["line"])}</div>', pill),
+                    hold(words(scene["time"], scene["line"]), 1.8, 3.5, 6), False))
+        seen = []
+        for bt in scene.get("beats") or []:
+            new = [b for b in bt if b not in seen]
+            out.append((page("".join(block(b) for b in bt), pill), hold(sum(block_words(b) for b in new), 1.8, 3.5, 9), False))
+            seen += bt
+    opts = [card.get(k) for k in ("option_a", "option_b", "option_c")]
+    q_words = words(scene.get("ask") or card.get("prompt"), *opts) + (0 if scene.get("ask") else 4)
+    total = hold(q_words, 3.0, 7, 12)  # time to read the question and options, shown as a 5-step countdown
+    for n in (5, 4, 3, 2, 1):
+        out.append((page(question(card, scene, n), pill), round(total / 5, 2), False))
+    why = scene.get("why") or card.get("explanation")
+    out.append((page(question(card, scene, reveal=True), pill), hold(words(card.get("answer"), why), 2.5, 5, 9), True))
+    out.append((page(END, pill, end=True), 2.5, False))
     return out
 
 
@@ -178,7 +206,7 @@ def render(post, out, key=0):
         b.close()
     reveal = sum(s for _, s, r in fr[: next(i for i, f in enumerate(fr) if f[2])])
     stills_to_reel([(shots[i], fr[i][1]) for i in range(len(fr))], out, reveal, key)
-    first_q = len(fr) - (6 if post.get("scene") else 7)
+    first_q = len(fr) - 7
     keep = ([shots[0]] if post.get("scene") else []) + [shots[first_q], shots[-2]]
     return {"out": out, "shots": keep, "fits": bool(fits)}
 
