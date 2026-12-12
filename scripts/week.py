@@ -14,6 +14,8 @@ Each post: {"date", "kind", "caption"} plus
             Tue, Thu and Sat reels also get a "scene" (a short work moment before the question; format in scripts/story_render.py)
   carousel  card                                         2 slides, 7:30 AM (9:00 AM weekends)
   recap     cards [card or "date of a post above", ...], week_label   7:30 AM
+  shop      product (key in queue/products.json), scene {time, line, beats, reveal?}   Error Department Reel, 8:00 PM
+            prep fills these from queue/shop_scenes.json (scene + caption per product), so they need no writing
 Any post can also set "music" to one of make_track.py's styles; otherwise songs rotate.
 "pull": true on a post takes it out of the queue. Changing a post in the file re-renders it if it hasn't gone out.
 Stories go out 7:00 PM Monday onward, one per product key (queue/products.json).
@@ -30,6 +32,8 @@ SCENE_DAYS = (1, 3, 5)  # story Reels replace the plain snack Reel Tue, Thu, Sat
 # 16 posts a week (Kristin, Dec 10, 2026): a snack Reel and a joke Reel every day, hard-card carousels Thu and Sat.
 PLAN = [("reel", 0), ("joke", 0), ("reel", 1), ("joke", 1), ("reel", 2), ("joke", 2), ("carousel", 3), ("reel", 3), ("joke", 3),
         ("reel", 4), ("joke", 4), ("carousel", 5), ("reel", 5), ("joke", 5), ("reel", 6), ("joke", 6)]
+# Error Department shop Reels (Kristin, Dec 12, 2026: Reels reach new people, Stories don't). Mon, Wed and Fri, 8:00 PM.
+SHOP_DAYS = (0, 2, 4)
 REEL_WARN = 28  # warn when fewer than 4 weeks of Reel-ready cards are left
 CARD_KEYS = ["card_id", "game_type", "prompt", "option_a", "option_b", "option_c", "answer", "explanation"]
 p_ = lambda *a: os.path.join(ROOT, *a)
@@ -58,12 +62,12 @@ def day(s):
 
 def when(date, kind):
     weekend = day(date).weekday() >= 5
-    h, m = {"joke": (17, 30), "reel": (12, 0), "story": (19, 0)}.get(kind, (9, 0) if weekend else (7, 30))
+    h, m = {"joke": (17, 30), "reel": (12, 0), "story": (19, 0), "shop": (20, 0)}.get(kind, (9, 0) if weekend else (7, 30))
     return dt.datetime.combine(day(date), dt.time(h, m), NY).isoformat()
 
 
 def post_id(p):
-    return p["date"] + {"joke": "-joke", "reel": "-reel"}.get(p["kind"], "-ig")
+    return p["date"] + {"joke": "-joke", "reel": "-reel", "shop": "-shop"}.get(p["kind"], "-ig")
 
 
 # Original tracks, rotated so back-to-back Reels never share a song (Kristin, Dec 10, 2026).
@@ -71,7 +75,7 @@ MUSIC = ["whistle", "soul", "bubble", "jazzhop", "chop", "bounce", "retro", "dis
 
 
 def music(p):
-    i = day(p["date"]).toordinal() * 2 + (1 if p["kind"] == "joke" else 0)
+    i = day(p["date"]).toordinal() * 2 + {"joke": 1, "shop": 3}.get(p["kind"], 0)
     return MUSIC[i % len(MUSIC)]
 
 
@@ -92,6 +96,13 @@ def render(p, out):
         r = joke_render.render({**p, "variant": p.get("variant", variant(p["date"]))}, os.path.join(tmp, "j.mp4"), key)
         shutil.move(r["out"], mp4)
         return [mp4], [r["shots"][0], r["shots"][-1]], r["fits"]
+    if p["kind"] == "shop":
+        import errdept_render
+        prod = {x["key"]: x for x in load(p_("queue", "products.json"))}[p["product"]]
+        mp4 = os.path.join(out, pid + ".mp4")
+        r = errdept_render.render({"product": prod, "scene": p["scene"]}, os.path.join(tmp, "s.mp4"), key)
+        shutil.move(r["out"], mp4)
+        return [mp4], r["shots"], r["fits"]
     if p["kind"] == "reel":
         import story_render  # light blue look with comment countdown (Dec 10, 2026)
         mp4 = os.path.join(out, pid + ".mp4")
@@ -135,6 +146,13 @@ def check(week):
             continue
         if p["kind"] == "reel" and re.search(r"\b(\d+|five|seven)[ -]seconds?\b", c, re.I):
             errs.append(f"{t}: don't promise a number of seconds in the caption")
+        if p["kind"] == "shop":
+            keys = {x["key"] for x in load(p_("queue", "products.json"))}
+            sc = p.get("scene") or {}
+            if p.get("product") not in keys:
+                errs.append(f"{t}: unknown product '{p.get('product')}'")
+            if not (sc.get("time") and sc.get("line") and sc.get("beats")):
+                errs.append(f"{t}: shop Reel needs a scene with time, line and beats")
         if p["kind"] == "reel" and "scene" in p:
             sc = p["scene"] or {}
             if not (sc.get("time") and sc.get("line") and sc.get("beats")):
@@ -184,10 +202,12 @@ def preview(path, out):
 # ---------- build (runs on GitHub) ----------
 def entries(week, products, queue, start):
     for p in week["posts"]:
-        e = {"id": post_id(p), "platform": "instagram", "type": {"joke": "reel", "reel": "reel"}.get(p["kind"], "carousel"),
+        e = {"id": post_id(p), "platform": "instagram", "type": {"joke": "reel", "reel": "reel", "shop": "reel"}.get(p["kind"], "carousel"),
              "publish_at": when(p["date"], p["kind"]), "caption": p.get("caption", "")}
         if p["kind"] == "joke":
             e["joke_id"] = p.get("joke_id", "")
+        elif p["kind"] == "shop":
+            e["product"] = p["product"]
         else:
             e["card_id"] = "RECAP" if p["kind"] == "recap" else p["card"].get("card_id", "")
         yield e, p
@@ -377,6 +397,15 @@ def prep(cards_file, monday):
         else:
             x["card"] = slim(picks[i])
         posts.append({**x, "caption": ""})
+    # Shop Reels: products not in this week's Stories, least recently used as a shop Reel first (21 days), picked from the ready-made scenes.
+    scenes = load(p_("queue", "shop_scenes.json"), {})
+    recent_shop = {q.get("product") for q in queue if q["id"].endswith("-shop") and q["publish_at"][:10] >= (monday - dt.timedelta(days=21)).isoformat()}
+    shop_pool = [x["key"] for x in prods if x["key"] in scenes and x["key"] not in stories]
+    shop_pool.sort(key=lambda k: k in recent_shop)
+    for n, i in enumerate(SHOP_DAYS):
+        if n < len(shop_pool):
+            k = shop_pool[n]
+            posts.append({"date": iso(i), "kind": "shop", "product": k, "scene": scenes[k]["scene"], "caption": scenes[k]["caption"]})
     out = p_("queue", "weeks", monday.isoformat() + ".json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
@@ -395,6 +424,7 @@ def prep(cards_file, monday):
     n = 2 + (monday - dt.date(2026, 12, 14)).days // 7 * 30 % 150  # a different 30 jokes each week
     print(f"JOKES read Jokes!A{n}:D{n + 29} and pick 7 with a blank Status (if fewer than 7, read Jokes!A{n + 30 if n < 122 else 2}:D{n + 59 if n < 122 else 31} too)")
     print("STORIES", stories)
+    print("SHOP REELS (Error Department, pre-filled from queue/shop_scenes.json; leave as is unless Kristin changes them)", [(p["date"], p["product"]) for p in posts if p["kind"] == "shop"])
     print("RECENT CAPTIONS (don't reuse)"); [print(" -", u.replace("\n", " / ")) for u in used]
     print("RESULTS", json.dumps(results(monday), ensure_ascii=False))
     print("PROBLEMS", json.dumps({k: v.get("last_error") for k, v in posted.items() if k[0] != "_" and v.get("status") in ("failed", "retrying") and k[:10] >= (monday - dt.timedelta(days=8)).isoformat()}))
