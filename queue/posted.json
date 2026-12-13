@@ -35,10 +35,10 @@
     "platform_id": "18112282727287493"
   },
   "_insights": {
-    "generated_at": "2026-12-07T02:56:38.743Z",
+    "generated_at": "2026-12-13T05:10:40.763Z",
     "days": 21,
-    "instagram_followers": 9,
-    "instagram_media_count": 21,
+    "instagram_followers": 10,
+    "instagram_media_count": 35,
     "facebook_enabled": true,
     "posts": [
       {
@@ -269,7 +269,7 @@
           "saves": 0,
           "shares": 0,
           "total_interactions": 1,
-          "avg_watch_seconds": 3.6
+          "avg_watch_seconds": 3.4
         },
         "facebook": {}
       },
@@ -297,8 +297,8 @@
         "posted_at": "2026-12-05T14:25:56.862Z",
         "hook": "SUMIF ranges that don't line up: Excel tip 🍪",
         "instagram": {
-          "views": 3,
-          "reach": 2,
+          "views": 9,
+          "reach": 3,
           "likes": 1,
           "comments": 0,
           "saves": 0,
@@ -314,13 +314,303 @@
         "posted_at": "2026-12-06T14:29:52.898Z",
         "hook": "Percent format in Excel: what shows up? 🍪",
         "instagram": {
-          "views": 11,
+          "views": 14,
+          "reach": 3,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-07-ig",
+        "card_id": "SS-0606",
+        "type": "carousel",
+        "posted_at": "2026-12-07T12:34:14.716Z",
+        "hook": "VLOOKUP vs XLOOKUP for an exact match 🍪",
+        "instagram": {
+          "views": 3,
           "reach": 2,
           "likes": 0,
           "comments": 0,
           "saves": 0,
           "shares": 0,
           "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-07-joke",
+        "card_id": "",
+        "type": "image",
+        "posted_at": "2026-12-07T22:46:37.309Z",
+        "hook": "The only kind of balance month end allows.",
+        "instagram": {
+          "views": 52,
+          "reach": 33,
+          "likes": 2,
+          "comments": 0,
+          "saves": 0,
+          "shares": 1,
+          "total_interactions": 3
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-07-errdept-story",
+        "card_id": "",
+        "type": "story",
+        "posted_at": "2026-12-08T01:04:24.156Z",
+        "hook": "",
+        "instagram": {},
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-07-errdept-story-fix",
+        "card_id": "",
+        "type": "story",
+        "posted_at": "2026-12-08T02:29:35.231Z",
+        "hook": "",
+        "instagram": {},
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-08-ig",
+        "card_id": "SS-1614",
+        "type": "carousel",
+        "posted_at": "2026-12-08T13:36:33.726Z",
+        "hook": "Top customers report: what to ask first 🍪",
+        "instagram": {
+          "views": 3,
+          "reach": 2,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-08-reel",
+        "card_id": "SS-1692",
+        "type": "reel",
+        "posted_at": "2026-12-08T17:14:15.247Z",
+        "hook": "Software cost sense check: is $3,600 a month right?",
+        "instagram": {
+          "views": 5,
+          "reach": 5,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 6.5
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-08-errdept-story",
+        "card_id": "",
+        "type": "story",
+        "posted_at": "2026-12-09T00:43:13.119Z",
+        "hook": "",
+        "instagram": {},
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-09-ig",
+        "card_id": "SS-1392",
+        "type": "carousel",
+        "posted_at": "2026-12-09T12:40:45.269Z",
+        "hook": "Bank reconciliation: the mystery $35 charge 🍪",
+        "instagram": {
+          "views": 6,
+          "reach": 3,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-09-errdept-story",
+        "card_id": "",
+        "type": "story",
+        "posted_at": "2026-12-10T00:24:05.481Z",
+        "hook": "",
+        "instagram": {},
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-10-ig",
+        "card_id": "SS-0432",
+        "type": "carousel",
+        "posted_at": "2026-12-10T14:07:32.578Z",
+        "hook": "Excel scientific notation ate my product code 🍪",
+        "instagram": {
+          "views": 4,
+          "reach": 3,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-10-reel",
+        "card_id": "SS-1611",
+        "type": "reel",
+        "posted_at": "2026-12-10T17:23:29.356Z",
+        "hook": "Price list check before it goes live: what first?",
+        "instagram": {
+          "views": 9,
+          "reach": 8,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "avg_watch_seconds": 2.7
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-10-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-10T19:13:58.971Z",
+        "hook": "Excel people know exactly why this one stings.",
+        "instagram": {
+          "views": 108,
+          "reach": 89,
+          "likes": 3,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 3,
+          "avg_watch_seconds": 2.8
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-10-errdept-story",
+        "card_id": "",
+        "type": "story",
+        "posted_at": "2026-12-11T00:28:18.184Z",
+        "hook": "",
+        "instagram": {},
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-11-ig",
+        "card_id": "RECAP",
+        "type": "carousel",
+        "posted_at": "2026-12-11T13:03:22.038Z",
+        "hook": "Excel and accounting quiz: this week's recap 🍪",
+        "instagram": {
+          "views": 7,
+          "reach": 2,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-11-reel",
+        "card_id": "SS-9132",
+        "type": "reel",
+        "posted_at": "2026-12-11T18:09:57.276Z",
+        "hook": "AI stockroom count: can you spot the mistake?",
+        "instagram": {
+          "views": 52,
+          "reach": 45,
+          "likes": 2,
+          "comments": 3,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 5,
+          "avg_watch_seconds": 4.1
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-11-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-11T23:24:46.089Z",
+        "hook": "Every controller has said this out loud at least once.",
+        "instagram": {
+          "views": 134,
+          "reach": 117,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 2.5
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-12-ig",
+        "card_id": "SS-1604",
+        "type": "carousel",
+        "posted_at": "2026-12-12T14:06:57.766Z",
+        "hook": "Average per store: spot the error in this summary 🍪",
+        "instagram": {
+          "views": 1,
+          "reach": 1,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-12-reel",
+        "card_id": "SS-1530",
+        "type": "reel",
+        "posted_at": "2026-12-12T17:44:53.074Z",
+        "hook": "Sales by rep report: what do you ask first?",
+        "instagram": {
+          "views": 13,
+          "reach": 12,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 9
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-12-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-12T22:37:42.211Z",
+        "hook": "A Saturday groaner for every auditor out there.",
+        "instagram": {
+          "views": 172,
+          "reach": 153,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "avg_watch_seconds": 2.1
         },
         "facebook": {}
       }
