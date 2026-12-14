@@ -35,28 +35,12 @@
     "platform_id": "18112282727287493"
   },
   "_insights": {
-    "generated_at": "2026-12-13T05:10:40.763Z",
+    "generated_at": "2026-12-14T02:23:35.620Z",
     "days": 21,
     "instagram_followers": 10,
-    "instagram_media_count": 35,
+    "instagram_media_count": 38,
     "facebook_enabled": true,
     "posts": [
-      {
-        "id": "2026-11-22-sunday-scaries-test",
-        "card_id": "",
-        "type": "carousel",
-        "posted_at": "2026-11-23T00:00:12.077Z",
-        "hook": "Sunday scaries check 🍪",
-        "instagram": {
-          "views": 7,
-          "reach": 3,
-          "likes": 0,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 0
-        }
-      },
       {
         "id": "2026-11-23-ig",
         "card_id": "SS-0632",
@@ -585,14 +569,14 @@
         "posted_at": "2026-12-12T17:44:53.074Z",
         "hook": "Sales by rep report: what do you ask first?",
         "instagram": {
-          "views": 13,
-          "reach": 12,
+          "views": 23,
+          "reach": 22,
           "likes": 0,
           "comments": 0,
           "saves": 0,
           "shares": 0,
           "total_interactions": 0,
-          "avg_watch_seconds": 9
+          "avg_watch_seconds": 6
         },
         "facebook": {}
       },
@@ -611,6 +595,59 @@
           "shares": 0,
           "total_interactions": 1,
           "avg_watch_seconds": 2.1
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-13-ig",
+        "card_id": "SS-0711",
+        "type": "carousel",
+        "posted_at": "2026-12-13T14:53:43.238Z",
+        "hook": "Excel decimal formatting: true or false? 🍪",
+        "instagram": {
+          "views": 3,
+          "reach": 3,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-13-reel",
+        "card_id": "SS-0647",
+        "type": "reel",
+        "posted_at": "2026-12-13T17:25:23.740Z",
+        "hook": "Excel CEILING vs ROUNDUP: round up to a full pallet",
+        "instagram": {
+          "views": 13,
+          "reach": 12,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 2.7
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-13-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-13T23:08:17.699Z",
+        "hook": "Error handling, but make it personal.",
+        "instagram": {
+          "views": 124,
+          "reach": 110,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 2,
+          "avg_watch_seconds": 1.6
         },
         "facebook": {}
       }
