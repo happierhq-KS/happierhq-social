@@ -466,5 +466,232 @@
       "media/reels/2026-12-13-joke.mp4"
     ],
     "look": "fc72a27183"
+  },
+  {
+    "id": "2026-12-15-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-15T12:00:00-05:00",
+    "caption": "Cubic feet vs cubic yards: concrete estimate check\nThe garage slab quote says 133 cubic yards of concrete.\nRight, too high or too low? Comment A, B or C first.\nSend this to whoever approves the contractor bids.\n\nFree daily Sheet Snacks game, link in bio.\n\n#exceltips #bookkeeping #accountantlife #financeprofessionals #brainteaser",
+    "card_id": "SS-2406",
+    "media": [
+      "media/reels/2026-12-15-reel.mp4"
+    ],
+    "look": "0767920cd2"
+  },
+  {
+    "id": "2026-12-15-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-15T17:30:00-05:00",
+    "caption": "Eyeballing is how the $0.03 variance becomes a two hour hunt.\nSend this to the coworker who ties out to the penny.\n\n#accountinghumor #excelhumor #accountantlife #cpa #officehumor",
+    "joke_id": "J-040",
+    "media": [
+      "media/reels/2026-12-15-joke.mp4"
+    ],
+    "look": "7b0082e2b2"
+  },
+  {
+    "id": "2026-12-16-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-16T12:00:00-05:00",
+    "caption": "Vague report request: what do you ask first?\n\"Send the client a count of our active users.\" That's the whole email.\nComment A, B or C before the answer pops up.\nSend this to the analyst who gets the one-line requests.\n\nFree weekly snack pack email, link in bio.\n\n#spreadsheets #financeteam #financeprofessionals #exceltips #brainteaser",
+    "card_id": "SS-1658",
+    "media": [
+      "media/reels/2026-12-16-reel.mp4"
+    ],
+    "look": "4ddeb6513b"
+  },
+  {
+    "id": "2026-12-16-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-16T17:30:00-05:00",
+    "caption": "Somebody deleted a column and now nobody's friends anymore.\nSend this to whoever deletes columns on shared files.\n\n#accountinghumor #excelhumor #spreadsheets #officehumor #accountingmemes",
+    "joke_id": "J-010",
+    "media": [
+      "media/reels/2026-12-16-joke.mp4"
+    ],
+    "look": "7fcef903dc"
+  },
+  {
+    "id": "2026-12-17-ig",
+    "platform": "instagram",
+    "type": "carousel",
+    "publish_at": "2026-12-17T07:30:00-05:00",
+    "caption": "Number pattern puzzle: 6, 15, 35, 77 🍪\nThursday, so this one has a little bite.\nThere's a rule hiding in there and it isn't adding.\nGuess before you swipe.\nSend this to the coworker who loves a hard one.\n\nFree daily Sheet Snacks game, link in bio.\n\n#brainteaser #spreadsheets #exceltips #accountantlife #financeteam",
+    "card_id": "SS-1474",
+    "media": [
+      "media/feed/2026-12-17-ig_1.jpg",
+      "media/feed/2026-12-17-ig_2.jpg"
+    ],
+    "look": "609aa092ce"
+  },
+  {
+    "id": "2026-12-17-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-17T12:00:00-05:00",
+    "caption": "Time pattern puzzle: back to back meetings\nSomeone booked your whole lunch hour in 15 minute chunks.\nWhat's the next slot? Comment A, B or C before it shows.\nSend this to whoever keeps booking the 12:00.\n\nFree daily Sheet Snacks game, link in bio.\n\n#brainteaser #spreadsheets #financeteam #accountantlife #exceltips",
+    "card_id": "SS-0248",
+    "media": [
+      "media/reels/2026-12-17-reel.mp4"
+    ],
+    "look": "d128a65b81"
+  },
+  {
+    "id": "2026-12-17-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-17T17:30:00-05:00",
+    "caption": "The expense report will outlive us all.\nSend this to whoever is still chasing receipts from October.\n\n#accountinghumor #excelhumor #bookkeeping #accountantlife #financehumor",
+    "joke_id": "J-043",
+    "media": [
+      "media/reels/2026-12-17-joke.mp4"
+    ],
+    "look": "2dd9f05cce"
+  },
+  {
+    "id": "2026-12-18-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-18T12:00:00-05:00",
+    "caption": "Compound interest in Excel: which formula is right?\n$10,000 at 5% for 3 years, compounded yearly. Two formulas, two answers.\nComment A or B before the reveal.\nSend this to whoever builds the loan schedules.\n\nFree daily Sheet Snacks game, link in bio.\n\n#excelformulas #exceltips #accounting #financeprofessionals #cpa",
+    "card_id": "SS-1241",
+    "media": [
+      "media/reels/2026-12-18-reel.mp4"
+    ],
+    "look": "03ab50ae8f"
+  },
+  {
+    "id": "2026-12-18-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-18T17:30:00-05:00",
+    "caption": "Accounting format solves everything, emotionally speaking.\nSend this to the friend who formats every negative in red.\n\n#accountinghumor #excelhumor #spreadsheets #cpa #accountingmemes",
+    "joke_id": "J-021",
+    "media": [
+      "media/reels/2026-12-18-joke.mp4"
+    ],
+    "look": "a5990d1824"
+  },
+  {
+    "id": "2026-12-19-ig",
+    "platform": "instagram",
+    "type": "carousel",
+    "publish_at": "2026-12-19T09:00:00-05:00",
+    "caption": "Average order value sense check: is $412 right? 🍪\nSaturday, coffee first, numbers second.\nA tiny neighborhood bookstore says the average order last month was $412.\nRight, too high or too low? Guess before you swipe.\n\nFree daily Sheet Snacks game, link in bio.\n\n#bookkeeping #accounting #financeprofessionals #spreadsheets #brainteaser",
+    "card_id": "SS-2239",
+    "media": [
+      "media/feed/2026-12-19-ig_1.jpg",
+      "media/feed/2026-12-19-ig_2.jpg"
+    ],
+    "look": "9153717366"
+  },
+  {
+    "id": "2026-12-19-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-19T12:00:00-05:00",
+    "caption": "Rename an Excel tab: do your formulas break?\nSomebody cleaned up the workbook on Friday at 4:52.\nComment A, B or C before the answer shows.\nSend this to whoever renames tabs without telling anyone.\n\nFree daily Sheet Snacks game, link in bio.\n\n#exceltips #excelformulas #spreadsheets #monthendclose #financeteam",
+    "card_id": "SS-9070",
+    "media": [
+      "media/reels/2026-12-19-reel.mp4"
+    ],
+    "look": "ca78efe11b"
+  },
+  {
+    "id": "2026-12-19-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-19T17:30:00-05:00",
+    "caption": "It looked like a formula. It was not a formula.\nSend this to whoever finds the typed-over totals on your team.\n\n#accountinghumor #excelhumor #spreadsheets #accountantlife #officehumor",
+    "joke_id": "J-005",
+    "media": [
+      "media/reels/2026-12-19-joke.mp4"
+    ],
+    "look": "4f55f0cdcc"
+  },
+  {
+    "id": "2026-12-20-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-20T12:00:00-05:00",
+    "caption": "Excel sheet names with spaces: fix the formula\n=Sales 2026!B2 and Excel just won't have it.\nComment A, B or C before the fix shows up.\nSend this to whoever names every tab with a space.\n\nFree weekly snack pack email, link in bio.\n\n#exceltips #excelformulas #spreadsheets #googlesheets #accountantlife",
+    "card_id": "SS-0136",
+    "media": [
+      "media/reels/2026-12-20-reel.mp4"
+    ],
+    "look": "a3a92b04d0"
+  },
+  {
+    "id": "2026-12-20-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-20T17:30:00-05:00",
+    "caption": "Day 1 of close and the bank rec is already giving attitude.\nSend this to whoever is on day 6 of a 5 day close.\n\n#accountinghumor #excelhumor #accountantlife #bookkeeping #financehumor",
+    "joke_id": "J-037",
+    "media": [
+      "media/reels/2026-12-20-joke.mp4"
+    ],
+    "look": "be798427ca"
+  },
+  {
+    "id": "2026-12-16-shop",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-16T20:00:00-05:00",
+    "caption": "Who merged these cells mug for Excel people\n\nYou just wanted to sort one column. Someone had other plans. A mug for everyone who has unmerged a whole sheet by hand.\n\nFree shipping. Shop link in bio.\n\n#exceljokes #accountinghumor #officegifts #accountantgifts #spreadsheets",
+    "product": "merged-mug",
+    "media": [
+      "media/reels/2026-12-16-shop.mp4"
+    ],
+    "look": "59996bc0fd"
+  },
+  {
+    "id": "2026-12-18-shop",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-18T20:00:00-05:00",
+    "caption": "FINAL final v7 mug for anyone who names files like this\n\nWe all have a folder like this. Now you can have a mug like it too.\n\nFree shipping. Shop link in bio.\n\n#accountantgifts #exceljokes #officehumor #accountantlife #cpa",
+    "product": "final-mug",
+    "media": [
+      "media/reels/2026-12-18-shop.mp4"
+    ],
+    "look": "67b7f9b05e"
+  },
+  {
+    "id": "2026-12-15-errdept-story",
+    "product": "IFERROR Monday Coffee mug",
+    "listing_url": "https://www.etsy.com/listing/4629824110",
+    "platform": "instagram",
+    "type": "story",
+    "publish_at": "2026-12-15T19:00:00-05:00",
+    "media": [
+      "https://i.etsystatic.com/45788529/r/il/258ec6/8980383914/il_1080xN.8980383914_cwqc.jpg"
+    ]
+  },
+  {
+    "id": "2026-12-16-errdept-story",
+    "product": "Reconciliation Plug mug",
+    "listing_url": "https://www.etsy.com/listing/4629824358",
+    "platform": "instagram",
+    "type": "story",
+    "publish_at": "2026-12-16T19:00:00-05:00",
+    "media": [
+      "https://i.etsystatic.com/45788529/r/il/4f7c61/8980379614/il_1080xN.8980379614_sxlz.jpg"
+    ]
+  },
+  {
+    "id": "2026-12-17-errdept-story",
+    "product": "Month End Close Wine mug",
+    "listing_url": "https://www.etsy.com/listing/4629814019",
+    "platform": "instagram",
+    "type": "story",
+    "publish_at": "2026-12-17T19:00:00-05:00",
+    "media": [
+      "https://i.etsystatic.com/45788529/r/il/519ff2/8980381852/il_1080xN.8980381852_ju2w.jpg"
+    ]
   }
 ]
