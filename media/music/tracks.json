@@ -1,0 +1,119 @@
+{
+ "alexguz-funk-food": {
+  "file": "media/music/alexguz-funk-food.mp3",
+  "bpm": 80.7,
+  "length": 130.9,
+  "hits": [
+   18.808,
+   30.813,
+   48.808,
+   66.804,
+   84.822,
+   102.818
+  ]
+ },
+ "alexguz-jazz-upbeat": {
+  "file": "media/music/alexguz-jazz-upbeat.mp3",
+  "bpm": 103.4,
+  "length": 104.3,
+  "hits": [
+   18.901,
+   27.98,
+   41.773,
+   62.253,
+   73.77,
+   82.826
+  ]
+ },
+ "berrydeep-funk-jazz-groove": {
+  "file": "media/music/berrydeep-funk-jazz-groove.mp3",
+  "bpm": 103.4,
+  "length": 128.5,
+  "hits": [
+   11.865,
+   37.222,
+   46.51,
+   71.866,
+   81.154,
+   99.544
+  ]
+ },
+ "berrydeep-funky-jazzy-retro-upbeat": {
+  "file": "media/music/berrydeep-funky-jazzy-retro-upbeat.mp3",
+  "bpm": 161.5,
+  "length": 101.6,
+  "hits": [
+   11.076,
+   23.081,
+   33.576,
+   45.581,
+   57.562,
+   69.567
+  ]
+ },
+ "damhall-five-fingers": {
+  "file": "media/music/damhall-five-fingers.mp3",
+  "bpm": 89.1,
+  "length": 132.4,
+  "hits": [
+   32.74,
+   46.092,
+   75.395,
+   88.747,
+   99.428,
+   110.411
+  ]
+ },
+ "hitslab-upbeat-happy-jazz": {
+  "file": "media/music/hitslab-upbeat-happy-jazz.mp3",
+  "bpm": 103.4,
+  "length": 98.4,
+  "hits": [
+   16.161,
+   30.209,
+   39.59,
+   53.615,
+   67.686,
+   79.389
+  ]
+ },
+ "poradovskyi-soul-soulful-music": {
+  "file": "media/music/poradovskyi-soul-soulful-music.mp3",
+  "bpm": 95.7,
+  "length": 125.2,
+  "hits": [
+   27.701,
+   47.717,
+   57.725,
+   67.709,
+   82.709,
+   92.694
+  ]
+ },
+ "studiokolomna-soul-music": {
+  "file": "media/music/studiokolomna-soul-music.mp3",
+  "bpm": 161.5,
+  "length": 158.0,
+  "hits": [
+   12.562,
+   23.197,
+   71.819,
+   85.473,
+   108.298,
+   117.377
+  ]
+ },
+ "the_mountain-groove-soul": {
+  "file": "media/music/the_mountain-groove-soul.mp3",
+  "bpm": 103.4,
+  "length": 111.5,
+  "hits": [
+   8.057,
+   17.206,
+   35.48,
+   62.903,
+   72.052,
+   90.349
+  ]
+ }
+}
