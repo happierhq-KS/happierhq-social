@@ -1,4 +1,9 @@
-"""Original background music for Happier HQ Reels (no licensing needed).
+"""Background music for Happier HQ Reels.
+
+Style "name@n" uses a recorded song from media/music/tracks.json (Pixabay, free for commercial
+use, no credit needed), cut so a strong beat lands on the reveal. Other styles are the old
+synth tracks, kept as a fallback.
+
 
 Usage: python3 make_track.py OUT.wav [seconds] [reveal_seconds] [key] [style]
 key (-3 to 3) shifts the pitch. style picks one of STYLES; leave it out (or "auto") and the
@@ -414,6 +419,35 @@ def build(style, dur, reveal, key):
     return mix
 
 
+def real_track(out, dur, reveal, spec):
+    """Recorded song from media/music (Kristin, Dec 15, 2026). spec is "name@n": n picks which beat hit.
+    The clip is cut so a strong downbeat lands exactly on the reveal, with a soft ding on top."""
+    import json, os, subprocess
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    name, _, n = spec.partition("@")
+    t = json.load(open(os.path.join(root, "media", "music", "tracks.json")))[name]
+    hits = [h for h in t["hits"] if h - reveal >= 0.5 and h - reveal + dur <= t["length"] - 1]
+    if not hits:
+        hits = [max(reveal + 0.5, min(t["length"] - dur - 1, 20.0))]
+    hit = hits[int(n or 0) % len(hits)]
+    start = hit - reveal
+    from render_tools import ffmpeg
+    raw = subprocess.run([ffmpeg(), "-loglevel", "error", "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i",
+                          os.path.join(root, t["file"]), "-f", "s16le", "-ac", "2", "-ar", str(SR), "-"],
+                         check=True, capture_output=True).stdout
+    mix = np.frombuffer(raw, np.int16).reshape(-1, 2).astype(float) / 32767
+    n_all = int(dur * SR)
+    mix = np.pad(mix, ((0, max(0, n_all - len(mix))), (0, 0)))[:n_all]
+    mix *= 0.75 / (np.max(np.abs(mix)) + 1e-9)
+    tt = np.arange(int(1.2 * SR)) / SR
+    ding = (0.09 * np.sin(2 * np.pi * 2093 * tt) + 0.04 * np.sin(2 * np.pi * 3136 * tt)) * np.exp(-tt * 4)
+    s0 = int(reveal * SR)
+    e0 = min(n_all, s0 + len(ding))
+    if s0 < n_all:
+        mix[s0:e0] += ding[: e0 - s0, None]
+    return mix
+
+
 def main():
     a = sys.argv[1:]
     out = a[0]
@@ -421,6 +455,18 @@ def main():
     reveal = float(a[2]) if len(a) > 2 else 5.0
     key = int(a[3]) if len(a) > 3 else 0
     style = a[4] if len(a) > 4 else "auto"
+    if "@" in style:
+        mix = real_track(out, dur, reveal, style)
+        fade = int(0.8 * SR)
+        mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
+        mix[: int(0.25 * SR)] *= np.linspace(0, 1, int(0.25 * SR))[:, None]
+        data = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
+        with wave.open(out, "wb") as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes(data.tobytes())
+        return
     if style not in STYLES:
         style = ROTATE[key % len(ROTATE)]
     mix = build(style, dur, reveal, key)

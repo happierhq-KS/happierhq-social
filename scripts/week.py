@@ -16,7 +16,7 @@ Each post: {"date", "kind", "caption"} plus
   recap     cards [card or "date of a post above", ...], week_label   7:30 AM
   shop      product (key in queue/products.json), scene {time, line, beats, reveal?}   Error Department Reel, 8:00 PM
             prep fills these from queue/shop_scenes.json (scene + caption per product), so they need no writing
-Any post can also set "music" to one of make_track.py's styles; otherwise songs rotate.
+Any post can also set "music" ("song-key@n" from media/music/tracks.json, or an old synth style); otherwise songs rotate.
 "pull": true on a post takes it out of the queue. Changing a post in the file re-renders it if it hasn't gone out.
 Stories go out 7:00 PM Monday onward, one per product key (queue/products.json).
 """
@@ -27,11 +27,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 NY = ZoneInfo("America/New_York")
-RENDER_VERSION = 3  # bump to re-render everything still waiting
+RENDER_VERSION = 4  # bump to re-render everything still waiting
 SCENE_DAYS = (1, 3, 5)  # story Reels replace the plain snack Reel Tue, Thu, Sat (Kristin, Dec 10, 2026)
 # 16 posts a week (Kristin, Dec 10, 2026): a snack Reel and a joke Reel every day, hard-card carousels Thu and Sat.
 PLAN = [("reel", 0), ("joke", 0), ("reel", 1), ("joke", 1), ("reel", 2), ("joke", 2), ("carousel", 3), ("reel", 3), ("joke", 3),
-        ("reel", 4), ("joke", 4), ("carousel", 5), ("reel", 5), ("joke", 5), ("reel", 6), ("joke", 6)]
+        ("reel", 4), ("joke", 4), ("carousel", 5), ("reel", 5), ("joke", 5), ("reel", 6), ("joke", 6),
+        # Weekend Sheet Snacks Stories (Kristin, Dec 15, 2026): the day's snack at 10 AM, the answer at 6 PM, Sat and Sun.
+        ("snackq", 5), ("snacka", 5), ("snackq", 6), ("snacka", 6)]
+STORY_KINDS = {"snackq", "snacka"}
 # Error Department shop Reels (Kristin, Dec 12, 2026: Reels reach new people, Stories don't). Mon, Wed and Fri, 8:00 PM.
 SHOP_DAYS = (0, 2, 4)
 REEL_WARN = 28  # warn when fewer than 4 weeks of Reel-ready cards are left
@@ -62,21 +65,39 @@ def day(s):
 
 def when(date, kind):
     weekend = day(date).weekday() >= 5
-    h, m = {"joke": (17, 30), "reel": (12, 0), "story": (19, 0), "shop": (20, 0)}.get(kind, (9, 0) if weekend else (7, 30))
+    h, m = {"joke": (17, 30), "reel": (12, 0), "story": (19, 0), "shop": (20, 0), "snackq": (10, 0), "snacka": (18, 0)}.get(kind, (9, 0) if weekend else (7, 30))
     return dt.datetime.combine(day(date), dt.time(h, m), NY).isoformat()
 
 
 def post_id(p):
-    return p["date"] + {"joke": "-joke", "reel": "-reel", "shop": "-shop"}.get(p["kind"], "-ig")
+    return p["date"] + {"joke": "-joke", "reel": "-reel", "shop": "-shop", "snackq": "-snack-story-q",
+                        "snacka": "-snack-story-a"}.get(p["kind"], "-ig")
 
 
-# Original tracks, rotated so back-to-back Reels never share a song (Kristin, Dec 10, 2026).
-MUSIC = ["whistle", "soul", "bubble", "jazzhop", "chop", "bounce", "retro", "disco"]
+# Recorded songs matched to the post (Kristin, Dec 15, 2026): playful for jokes, smooth for snack
+# questions, retro funk for Error Department. Never the same song twice in a row, and the clip changes too.
+MOODS = {
+    "joke": ["alexguz-funk-food", "berrydeep-funky-jazzy-retro-upbeat", "hitslab-upbeat-happy-jazz", "damhall-five-fingers", "alexguz-jazz-upbeat"],
+    "reel": ["studiokolomna-soul-music", "the_mountain-groove-soul", "poradovskyi-soul-soulful-music", "berrydeep-funk-jazz-groove", "alexguz-jazz-upbeat"],
+    "shop": ["damhall-five-fingers", "alexguz-funk-food", "the_mountain-groove-soul", "berrydeep-funky-jazzy-retro-upbeat", "berrydeep-funk-jazz-groove"],
+}
+SLOTS = ["reel", "joke", "shop"]  # the order Reels go out each day: noon, 5:30 PM, 8:00 PM
+
+
+def _base(o, kind):
+    pool = MOODS[kind]
+    return pool[(o * 2 + SLOTS.index(kind)) % len(pool)]
 
 
 def music(p):
-    i = day(p["date"]).toordinal() * 2 + {"joke": 1, "shop": 3}.get(p["kind"], 0)
-    return MUSIC[i % len(MUSIC)]
+    kind = p["kind"] if p["kind"] in MOODS else "reel"
+    o = day(p["date"]).toordinal()
+    i = SLOTS.index(kind)
+    avoid = {_base(o, k) for k in SLOTS[:i]} | {_base(o - 1, k) for k in SLOTS[i:]} | {_base(o - 1, kind)}
+    pool = MOODS[kind]
+    start = pool.index(_base(o, kind))
+    pick = next((pool[(start + j) % len(pool)] for j in range(len(pool)) if pool[(start + j) % len(pool)] not in avoid), pool[start])
+    return f"{pick}@{o % 6}"
 
 
 def variant(date):
@@ -95,7 +116,7 @@ def render(p, out):
         mp4 = os.path.join(out, pid + ".mp4")
         r = joke_render.render({**p, "variant": p.get("variant", variant(p["date"]))}, os.path.join(tmp, "j.mp4"), key)
         shutil.move(r["out"], mp4)
-        return [mp4], [r["shots"][0], r["shots"][-1]], r["fits"]
+        return [mp4], [r["shots"][0], r["shots"][-2]], r["fits"]
     if p["kind"] == "shop":
         import errdept_render
         prod = {x["key"]: x for x in load(p_("queue", "products.json"))}[p["product"]]
@@ -109,6 +130,12 @@ def render(p, out):
         r = story_render.render({"card": p["card"], "scene": p.get("scene") or {}}, os.path.join(tmp, "r.mp4"), key)
         shutil.move(r["out"], mp4)
         return [mp4], r["shots"], r["fits"]
+    if p["kind"] in STORY_KINDS:
+        jpg = os.path.join(out, pid + ".jpg")
+        pg = ss_render.weekend_story_page(p["card"], answer=p["kind"] == "snacka")
+        fr = ss_render.shoot([pg], tmp, "", 960)
+        Image.open(fr[0]["path"]).convert("RGB").save(jpg, quality=90)
+        return [jpg], [fr[0]["path"]], fr[0]["fits"]
     pages = ss_render.recap_pages(p) if p["kind"] == "recap" else ss_render.feed_pages(p["card"])
     fr, files = ss_render.shoot(pages, tmp, "", 675), []
     for i, f in enumerate(fr, 1):
@@ -128,6 +155,8 @@ def check(week):
         if p.get("pull"):
             continue
         t, c = post_id(p), p.get("caption", "")
+        if p["kind"] in STORY_KINDS:
+            continue  # Stories have no caption
         if t in seen:
             errs.append(f"{t}: two posts with this id")
         seen.add(t)
@@ -202,7 +231,8 @@ def preview(path, out):
 # ---------- build (runs on GitHub) ----------
 def entries(week, products, queue, start):
     for p in week["posts"]:
-        e = {"id": post_id(p), "platform": "instagram", "type": {"joke": "reel", "reel": "reel", "shop": "reel"}.get(p["kind"], "carousel"),
+        e = {"id": post_id(p), "platform": "instagram",
+             "type": {"joke": "reel", "reel": "reel", "shop": "reel", "snackq": "story", "snacka": "story"}.get(p["kind"], "carousel"),
              "publish_at": when(p["date"], p["kind"]), "caption": p.get("caption", "")}
         if p["kind"] == "joke":
             e["joke_id"] = p.get("joke_id", "")
@@ -255,7 +285,7 @@ def build():
                 media = old["media"]
             else:
                 try:
-                    folder = p_("media", "reels" if e["type"] == "reel" else "feed")
+                    folder = p_("media", {"reel": "reels", "story": "stories"}.get(e["type"], "feed"))
                     os.makedirs(folder, exist_ok=True)
                     files, _, fits = render(p, folder)
                     media = [os.path.relpath(x, ROOT) for x in files]
@@ -268,6 +298,9 @@ def build():
                 queue[by_id[e["id"]]] = e
             else:
                 queue.append(e)
+    # Error Department is Reels only (Kristin, Dec 15, 2026): drop product Stories that haven't gone out.
+    queue = [q for q in queue if not (q["id"].endswith("-errdept-story") and q["publish_at"][:10] >= "2026-12-16"
+                                      and posted.get(q["id"], {}).get("status") != "posted")]
     cut = now - dt.timedelta(days=30)
     queue = [q for q in queue if q["id"].startswith("audit-room") or dt.datetime.fromisoformat(q["publish_at"]) > cut]
     if json.dumps(queue) != before:
@@ -379,9 +412,7 @@ def prep(cards_file, monday):
     season = "holiday" if "1101" <= md <= "1207" else "busy" if md > "1207" or md <= "0410" else "any"
     prods = [x for x in load(p_("queue", "products.json")) if x["season"] in (season, "any")]
     prods.sort(key=lambda x: (x["name"] in recent, x["season"] != season, hashlib.sha1((monday.isoformat() + x["key"]).encode()).hexdigest()))
-    stories = []
-    for x in prods[:4]:
-        stories.insert(0 if len(stories) % 2 else len(stories), x["key"])
+    stories = []  # Error Department is Reels only now, no product Stories (Kristin, Dec 15, 2026)
     label = f"{monday:%b} {monday.day} to {monday + dt.timedelta(days=3):%b} {(monday + dt.timedelta(days=3)).day}"
     posts = []
     for kind, i in PLAN:
@@ -390,6 +421,10 @@ def prep(cards_file, monday):
             x.update(week_label=label, cards=[slim(picks[0]), iso(1), iso(2), iso(3)])
         elif kind == "joke":
             x.update(joke_id="PICK", setup="", punchline="")
+        elif kind in STORY_KINDS:
+            x["card"] = slim(picks[i])
+            posts.append(x)
+            continue
         elif kind == "reel":
             x["card"] = slim(reels[i])
             if i in SCENE_DAYS:

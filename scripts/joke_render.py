@@ -56,7 +56,10 @@ def page_html(setup, punchline, px, variant=0, size=FEED, stage="all"):
     ink = "#fff" if dark else NAVY if v == 6 else "#7d7d7d"
     esc = lambda s: html.escape(s.strip())
     body = f'<p class="j">{esc(setup)}</p>'
-    if punchline.strip():
+    if stage == "outro":  # end card: the follow and game nudge (Kristin, Dec 15, 2026)
+        body = ('<p class="j" style="font-size:88px">Follow for a daily accounting joke</p>'
+                '<p class="sub">Then play today&#39;s Sheet Snack.<br>Link in bio.</p>')
+    elif punchline.strip():
         dots = '<span class="dots">. . .</span>' if stage == "beat" else ""
         hide = "" if stage == "all" else " hide"
         body += f'<div class="gap">{dots}<p class="j{hide}">{esc(punchline)}</p></div>'
@@ -78,6 +81,7 @@ body {{ position:relative; background:{bg[0]}; }}
   font-size:{px}px; line-height:1.14; letter-spacing:0.5px; }}
 .gap {{ margin-top:{int(px*0.95)}px; position:relative; }}
 .hide {{ visibility:hidden; }}
+.sub {{ margin:56px 0 0; font-family:Inter, sans-serif; font-weight:600; font-size:50px; line-height:1.3; color:#1FA971; }}
 .dots {{ position:absolute; left:0; top:0; font-family:Osw; font-weight:700; font-size:{px}px; line-height:1.14; color:#b5b5b5; }}
 .handle {{ position:absolute; top:{top+948}px; width:100%; text-align:center;
   font-family:Inter, sans-serif; font-weight:500; font-size:30px; color:{ink}; }}
@@ -114,7 +118,7 @@ def render(joke, out, key=0):
         while not (fits := pg.evaluate(FITS)) and px > MIN_PX:
             px -= 4
             show(px, "all")
-        for s in stages:
+        for s in stages + (["outro"] if reel else []):
             show(px, s)
             shots.append(f"{base}_{s}.png")
             pg.screenshot(path=shots[-1])
@@ -123,10 +127,10 @@ def render(joke, out, key=0):
         read = lambda s: len(s.split()) * 0.35
         t1 = round(max(3.2, 1.8 + read(setup)), 1)
         t3 = round(max(3.0, 2.0 + read(punch)), 1)
-        if len(shots) == 3:
-            stills_to_reel([(shots[0], t1), (shots[1], 1.0), (shots[2], t3)], out, t1 + 1.0, key)
+        if len(shots) == 4:
+            stills_to_reel([(shots[0], t1), (shots[1], 1.0), (shots[2], t3), (shots[3], 2.6)], out, t1 + 1.0, key)
         else:
-            stills_to_reel([(shots[0], t1 + 3)], out, 0.2, key)
+            stills_to_reel([(shots[0], t1 + 3), (shots[1], 2.6)], out, 0.2, key)
     else:
         from PIL import Image
         Image.open(shots[0]).convert("RGB").save(out, quality=92)

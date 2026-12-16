@@ -223,6 +223,15 @@ def story_pages(card):
     return [("story_quiz", q), ("story_answer", a)]
 
 
+def weekend_story_page(card, answer=False):
+    """Weekend Sheet Snacks Story: the question in the morning, the answer at night (Dec 15, 2026)."""
+    if answer:
+        return ("wk_answer", page(960, '<div class="card">%s</div>%s' % (card_body(card, True), feedback(card)),
+                                   left="Today's snack", right="The answer", story=True))
+    return ("wk_question", page(960, '<div class="card">%s</div><div style="margin-top:22px;background:#1FA971;color:#fff;border-radius:22px;padding:22px;text-align:center;font-weight:700;font-size:22px;line-height:1.35">Answer drops at 6 PM.<br>Play more free at happierhq.com</div>'
+                                % card_body(card, False), left="Weekend snack", right="Take a guess", story=True))
+
+
 def reel_pages(card):
     q = page(960, '<div class="card">%s</div>' % card_body(card, False), right="You have 7 seconds", story=True)
     a = page(960, '<div class="card">%s</div>%s' % (card_body(card, True), feedback(card)), right="Answer", story=True)
