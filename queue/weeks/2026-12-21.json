@@ -1,0 +1,497 @@
+{
+  "posts": [
+    {
+      "date": "2026-12-21",
+      "kind": "reel",
+      "card": {
+        "card_id": "SS-0665",
+        "game_type": "Which Formula Wins?",
+        "prompt": "Report totals that should update with the data",
+        "option_a": "=SUMIFS(...) pointing at the data",
+        "option_b": "Copy and paste values",
+        "option_c": "",
+        "answer": "=SUMIFS(...) pointing at the data",
+        "explanation": "Pasted values go stale."
+      },
+      "caption": "SUMIFS or pasted values: which report stays right?\nMonday report, and last month's totals were pasted in as values.\nComment A or B before the answer shows.\nSend this to whoever still pastes values into the monthly report.\n\nLink in bio for the free daily game.\n\n#exceltips #excelformulas #sumifs #spreadsheets #accountantlife"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "joke",
+      "joke_id": "J-041",
+      "setup": "Them: It's just a quick question.",
+      "punchline": "Me: Opens 14 tabs.",
+      "caption": "The quick question is never quick and neither is the answer.\nSend this to the coworker whose quick questions come with attachments.\n\n#accountinghumor #excelhumor #officehumor #spreadsheets #accountantlife"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "reel",
+      "card": {
+        "card_id": "SS-0310",
+        "game_type": "Formula Match",
+        "prompt": "Count how many cells in a column aren't blank",
+        "option_a": "COUNT",
+        "option_b": "COUNTBLANK",
+        "option_c": "COUNTA",
+        "answer": "COUNTA",
+        "explanation": "COUNTA counts anything that isn't empty."
+      },
+      "scene": {
+        "time": "TUE · 9:14 AM",
+        "line": "The survey export just landed in your inbox.",
+        "beats": [
+          [
+            {
+              "msg": "How many people actually answered?",
+              "who": "Your boss",
+              "at": "9:14 AM",
+              "initials": "JP"
+            },
+            {
+              "table": [
+                [
+                  "Name",
+                  "Answer"
+                ],
+                [
+                  "Ana",
+                  "Yes"
+                ],
+                [
+                  "Ben",
+                  ""
+                ],
+                [
+                  "Cy",
+                  "No"
+                ],
+                [
+                  "Dee",
+                  ""
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "table": [
+                [
+                  "Name",
+                  "Answer"
+                ],
+                [
+                  "Ana",
+                  "Yes"
+                ],
+                [
+                  "Ben",
+                  ""
+                ],
+                [
+                  "Cy",
+                  "No"
+                ],
+                [
+                  "Dee",
+                  ""
+                ]
+              ],
+              "flag": 2
+            },
+            {
+              "say": "Some rows are empty. You still need a count."
+            }
+          ]
+        ],
+        "ask": "Which formula counts the filled cells?"
+      },
+      "caption": "COUNTA vs COUNT: how to count cells that aren't blank\nThe survey export has 400 rows and a lot of gaps.\nComment A, B or C before the answer shows.\nSend this to whoever counts survey responses by hand.\n\nLink in bio for the free daily game.\n\n#exceltips #excelformulas #counta #spreadsheets #googlesheets"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "joke",
+      "joke_id": "J-084",
+      "setup": "Why did the accountant cross the road?",
+      "punchline": "To bore the people on the other side.",
+      "caption": "Small talk is just journal entries with worse timing.\nSend this to the one at every party who explains depreciation.\n\n#accountinghumor #excelhumor #accountantlife #cpa #bookkeeping"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "reel",
+      "card": {
+        "card_id": "SS-9121",
+        "game_type": "Looks Fine?",
+        "prompt": "An AI built this staff list: Ana | 34 / Ben | -2 / Cy | 41 (ages). What's wrong?",
+        "option_a": "Ben's age can't be negative",
+        "option_b": "Ages should be sorted",
+        "option_c": "Nothing, ship it",
+        "answer": "Ben's age can't be negative",
+        "explanation": "Nobody is minus two years old. Something went wrong with Ben's row."
+      },
+      "caption": "Check AI output for bad data before you send it\nThree people, three ages, and one of them is minus 2.\nComment A, B or C before the answer shows.\nSend this to whoever pastes AI tables straight into a report.\n\nLink in bio for the free weekly snack pack email.\n\n#brainteaser #spreadsheets #financeprofessionals #accountantlife #exceltips"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "joke",
+      "joke_id": "J-044",
+      "setup": "Them: Is the file ready?",
+      "punchline": "Me: It's 98% formulas and 2% prayer.",
+      "caption": "Every file I've ever sent had a little faith in it.\nSend this to whoever asks if it's ready every ten minutes.\n\n#accountinghumor #excelhumor #spreadsheets #officehumor #financehumor"
+    },
+    {
+      "date": "2026-12-24",
+      "kind": "carousel",
+      "card": {
+        "card_id": "SS-2372",
+        "game_type": "What's Missing",
+        "prompt": "You ask an AI to merge two customer lists exported from different systems into one. Many customers are in both, with different phone numbers.",
+        "option_a": "Should names be in bold?",
+        "option_b": "Which record wins when they disagree?",
+        "option_c": "Should the list be alphabetical?",
+        "answer": "Which record wins when they disagree?",
+        "explanation": "Without a rule for which source is newer or trusted, the AI will just pick one. You could end up keeping every old phone number."
+      },
+      "caption": "AI merge duplicate customers: what do you ask first? 🍪\nTwo exports, same customers, different phone numbers. Someone has to win.\nGuess before you swipe.\nSend this to whoever owns the customer list.\n\nLink in bio for the free daily game.\n\n#brainteaser #spreadsheets #financeprofessionals #accountantlife #exceltips"
+    },
+    {
+      "date": "2026-12-24",
+      "kind": "reel",
+      "card": {
+        "card_id": "SS-0129",
+        "game_type": "Fix the Formula",
+        "prompt": "=A2/B2 shows #DIV/0! when B2 is blank",
+        "option_a": "=IF(B2=0,0,A2/B2)",
+        "option_b": "=A2/B2+0",
+        "option_c": "=SUM(A2/B2)",
+        "answer": "=IF(B2=0,0,A2/B2)",
+        "explanation": "Check for zero first so the division never runs on a blank."
+      },
+      "scene": {
+        "time": "THU · 4:41 PM",
+        "line": "The per-unit column is all errors again.",
+        "beats": [
+          [
+            {
+              "msg": "Why is column C full of errors?",
+              "who": "Your boss",
+              "at": "4:41 PM",
+              "initials": "JP"
+            },
+            {
+              "table": [
+                [
+                  "Sales (A)",
+                  "Units (B)",
+                  "A/B"
+                ],
+                [
+                  "300",
+                  "12",
+                  "25"
+                ],
+                [
+                  "180",
+                  "",
+                  "#DIV/0!"
+                ],
+                [
+                  "90",
+                  "6",
+                  "15"
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "table": [
+                [
+                  "Sales (A)",
+                  "Units (B)",
+                  "A/B"
+                ],
+                [
+                  "300",
+                  "12",
+                  "25"
+                ],
+                [
+                  "180",
+                  "",
+                  "#DIV/0!"
+                ],
+                [
+                  "90",
+                  "6",
+                  "15"
+                ]
+              ],
+              "flag": 2
+            },
+            {
+              "say": "One blank cell and the report looks broken."
+            }
+          ]
+        ],
+        "ask": "Which formula stops the #DIV/0!?"
+      },
+      "caption": "Fix the divide by zero error with IF: which formula?\nColumn B has a few blanks and your whole ratio column is errors.\nComment A, B or C before the answer shows.\nSend this to whoever's report is covered in division errors.\n\nLink in bio for the free daily game.\n\n#excelformulas #exceltips #spreadsheets #accountantlife #financeteam"
+    },
+    {
+      "date": "2026-12-24",
+      "kind": "joke",
+      "joke_id": "J-069",
+      "setup": "I named my dog VLOOKUP.",
+      "punchline": "He can't find anything on his left.",
+      "caption": "Good boy, just don't ask him to look back.\nSend this to whoever still uses VLOOKUP in 2026.\n\n#accountinghumor #excelhumor #spreadsheets #accountantlife #officehumor"
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "reel",
+      "card": {
+        "card_id": "SS-0294",
+        "game_type": "Spot the Pattern",
+        "prompt": "2, 1, 4, 3, 6, 5, ?",
+        "option_a": "8",
+        "option_b": "7",
+        "option_c": "6",
+        "answer": "8",
+        "explanation": "Pairs of numbers, each flipped."
+      },
+      "caption": "Next number in the sequence: 2, 1, 4, 3, 6, 5\nIt's Christmas and there's still a number puzzle on your feed.\nComment A, B or C before the answer shows.\nSend this to whoever is secretly working today.\n\nLink in bio for the free daily game.\n\n#brainteaser #spreadsheets #financeprofessionals #accountantlife #accounting"
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "joke",
+      "joke_id": "J-038",
+      "setup": "Them: What are your weekend plans?",
+      "punchline": "Me: Reconciling with my feelings. And the bank.",
+      "caption": "The bank rec doesn't know it's a holiday.\nSend this to whoever is reconciling over Christmas.\n\n#accountinghumor #excelhumor #accountantlife #bookkeeping #financehumor"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "carousel",
+      "card": {
+        "card_id": "SS-1520",
+        "game_type": "Looks Fine?",
+        "prompt": "An AI built this summary: Workshop signups / Mon 40 | Tue 50 | Wed no workshop | Thu 30 / Average per workshop: 30. What's wrong?",
+        "option_a": "Should be a total, not an average",
+        "option_b": "It counts Wednesday as zero",
+        "option_c": "Nothing, ship it",
+        "answer": "It counts Wednesday as zero",
+        "explanation": "120 signups over 3 workshops is 40 each. Dividing by 4 counted Wednesday, when nothing happened."
+      },
+      "caption": "Average per workshop looks off: spot the error 🍪\nSignups for the week, and the average says 30. Something's up.\nGuess before you swipe.\nSend this to whoever builds the weekly signup report.\n\nLink in bio for the free daily game.\n\n#exceltips #spreadsheets #accountantlife #brainteaser #financeprofessionals"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "reel",
+      "card": {
+        "card_id": "SS-1656",
+        "game_type": "What's Missing",
+        "prompt": "\"Make me a chart of our sales growth this year.\" What do you ask first?",
+        "option_a": "Line chart or bar chart?",
+        "option_b": "Growth vs last month or last year?",
+        "option_c": "Which colors should it use?",
+        "answer": "Growth vs last month or last year?",
+        "explanation": "Month over month and year over year can tell opposite stories in a seasonal business. Pick the comparison first and the chart type is easy."
+      },
+      "scene": {
+        "time": "SAT · 10:20 AM",
+        "line": "The founder just pinged you about a chart.",
+        "beats": [
+          [
+            {
+              "msg": "Make me a chart of our sales growth this year.",
+              "who": "The founder",
+              "at": "10:20 AM",
+              "initials": "MK"
+            }
+          ],
+          [
+            {
+              "msg": "Make me a chart of our sales growth this year.",
+              "who": "The founder",
+              "at": "10:20 AM",
+              "initials": "MK"
+            },
+            {
+              "say": "You have the data. You don't have the question."
+            }
+          ]
+        ],
+        "ask": "What do you ask first?"
+      },
+      "caption": "Chart request: what do you ask before you build it?\n\"Make me a chart of our sales growth this year.\" Where do you start?\nComment A, B or C before the answer shows.\nSend this to whoever gets one-line chart requests.\n\nLink in bio for the free daily game.\n\n#exceltips #spreadsheets #financeprofessionals #financeteam #accountantlife"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "joke",
+      "joke_id": "J-087",
+      "setup": "What do accountants say on a first date?",
+      "punchline": "\"So are we matching, or just reconciling?\"",
+      "caption": "Honestly a fair opener.\nSend this to your friend in AP who keeps getting set up.\n\n#accountinghumor #excelhumor #accountantlife #cpa #financehumor"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "reel",
+      "card": {
+        "card_id": "SS-9209",
+        "game_type": "Tap the Missing Piece",
+        "prompt": "PRODUCT(2,3,4) → [ ? ]",
+        "option_a": "9",
+        "option_b": "24",
+        "option_c": "234",
+        "answer": "24",
+        "explanation": "PRODUCT multiplies them: 2 times 3 times 4 is 24."
+      },
+      "caption": "PRODUCT function in Excel: what does it return?\nPRODUCT(2,3,4), no calculator. Easy Sunday one.\nComment A, B or C before the answer shows.\nSend this to whoever multiplies by hand inside a spreadsheet.\n\nLink in bio for the free weekly snack pack email.\n\n#excelformulas #exceltips #spreadsheets #accountantlife #brainteaser"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "joke",
+      "joke_id": "J-039",
+      "setup": "Them: Do you ever relax?",
+      "punchline": "Me: I turned off gridlines once.",
+      "caption": "Turning them off is my idea of rebellion.\nSend this to whoever hides gridlines before every screenshot.\n\n#accountinghumor #excelhumor #spreadsheets #accountantlife #officehumor"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "snackq",
+      "card": {
+        "card_id": "SS-1520",
+        "game_type": "Looks Fine?",
+        "prompt": "An AI built this summary: Workshop signups / Mon 40 | Tue 50 | Wed no workshop | Thu 30 / Average per workshop: 30. What's wrong?",
+        "option_a": "Should be a total, not an average",
+        "option_b": "It counts Wednesday as zero",
+        "option_c": "Nothing, ship it",
+        "answer": "It counts Wednesday as zero",
+        "explanation": "120 signups over 3 workshops is 40 each. Dividing by 4 counted Wednesday, when nothing happened."
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "snacka",
+      "card": {
+        "card_id": "SS-1520",
+        "game_type": "Looks Fine?",
+        "prompt": "An AI built this summary: Workshop signups / Mon 40 | Tue 50 | Wed no workshop | Thu 30 / Average per workshop: 30. What's wrong?",
+        "option_a": "Should be a total, not an average",
+        "option_b": "It counts Wednesday as zero",
+        "option_c": "Nothing, ship it",
+        "answer": "It counts Wednesday as zero",
+        "explanation": "120 signups over 3 workshops is 40 each. Dividing by 4 counted Wednesday, when nothing happened."
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "snackq",
+      "card": {
+        "card_id": "SS-9291",
+        "game_type": "Close the Books",
+        "prompt": "A customer pays cash for a sale today. Credit [ ? ]",
+        "option_a": "Cash",
+        "option_b": "Revenue",
+        "option_c": "Accounts Payable",
+        "answer": "Revenue",
+        "explanation": "Cash goes up with a debit and revenue goes up with a credit."
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "snacka",
+      "card": {
+        "card_id": "SS-9291",
+        "game_type": "Close the Books",
+        "prompt": "A customer pays cash for a sale today. Credit [ ? ]",
+        "option_a": "Cash",
+        "option_b": "Revenue",
+        "option_c": "Accounts Payable",
+        "answer": "Revenue",
+        "explanation": "Cash goes up with a debit and revenue goes up with a credit."
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "shop",
+      "product": "close-mug",
+      "scene": {
+        "time": "BD 5 · 6:30 PM",
+        "line": "Close is done. Finally.",
+        "beats": [
+          [
+            {
+              "msg": "Great work team! Quick favor, can we see a flux by entity before tomorrow?",
+              "who": "CFO",
+              "at": "6:31 PM",
+              "initials": "CF"
+            },
+            {
+              "say": "It's not coffee in there."
+            }
+          ]
+        ]
+      },
+      "caption": "Month end close wine mug for accountants\n\nFor the cup after close. What's in it is between you and the general ledger.\n\nFree shipping. Shop link in bio.\n\n#monthendclose #accountantgifts #accountinghumor #cpa #accountantlife"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "shop",
+      "product": "plug-mug",
+      "scene": {
+        "time": "THU · 11:47 PM",
+        "line": "Day 4 of close. It still doesn't tie.",
+        "beats": [
+          [
+            {
+              "rows": [
+                [
+                  "Bank balance",
+                  "$84,210.55"
+                ],
+                [
+                  "Book balance",
+                  "$84,194.30"
+                ],
+                [
+                  "Difference",
+                  "$16.25"
+                ]
+              ],
+              "title": "Bank rec",
+              "flag": 2
+            },
+            {
+              "say": "Nobody say the word plug."
+            }
+          ]
+        ]
+      },
+      "caption": "Reconciliation plug mug for month end close\n\nWe don't plug. We investigate. Until 11:47 PM, anyway.\n\nFree shipping. Shop link in bio.\n\n#monthendclose #accountinghumor #accountantgifts #accountantlife #bookkeeping"
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "shop",
+      "product": "pbc-mug",
+      "scene": {
+        "time": "MON · 8:05 AM",
+        "line": "Audit fieldwork starts today.",
+        "beats": [
+          [
+            {
+              "msg": "Quick one, can you resend the PBC list items? We're missing a few.",
+              "who": "Audit senior",
+              "at": "8:05 AM",
+              "initials": "AS"
+            },
+            {
+              "say": "A few = 43."
+            }
+          ]
+        ]
+      },
+      "caption": "PBC list mug for accountants surviving audit season\n\nThe list that never gets shorter. Make it at least come with coffee.\n\nFree shipping. Shop link in bio.\n\n#auditseason #accountinghumor #accountantgifts #cpa #busyseason"
+    }
+  ],
+  "stories": []
+}
