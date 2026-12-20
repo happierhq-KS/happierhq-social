@@ -720,5 +720,283 @@
       "media/stories/2026-12-20-snack-story-a.jpg"
     ],
     "look": "c0e9b9e6cd"
+  },
+  {
+    "id": "2026-12-21-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-21T12:00:00-05:00",
+    "caption": "SUMIFS or pasted values: which report stays right?\nMonday report, and last month's totals were pasted in as values.\nComment A or B before the answer shows.\nSend this to whoever still pastes values into the monthly report.\n\nLink in bio for the free daily game.\n\n#exceltips #excelformulas #sumifs #spreadsheets #accountantlife",
+    "card_id": "SS-0665",
+    "media": [
+      "media/reels/2026-12-21-reel.mp4"
+    ],
+    "look": "4fd1a09d76"
+  },
+  {
+    "id": "2026-12-21-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-21T17:30:00-05:00",
+    "caption": "The quick question is never quick and neither is the answer.\nSend this to the coworker whose quick questions come with attachments.\n\n#accountinghumor #excelhumor #officehumor #spreadsheets #accountantlife",
+    "joke_id": "J-041",
+    "media": [
+      "media/reels/2026-12-21-joke.mp4"
+    ],
+    "look": "82f73abc6b"
+  },
+  {
+    "id": "2026-12-22-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-22T12:00:00-05:00",
+    "caption": "COUNTA vs COUNT: how to count cells that aren't blank\nThe survey export has 400 rows and a lot of gaps.\nComment A, B or C before the answer shows.\nSend this to whoever counts survey responses by hand.\n\nLink in bio for the free daily game.\n\n#exceltips #excelformulas #counta #spreadsheets #googlesheets",
+    "card_id": "SS-0310",
+    "media": [
+      "media/reels/2026-12-22-reel.mp4"
+    ],
+    "look": "20fe219982"
+  },
+  {
+    "id": "2026-12-22-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-22T17:30:00-05:00",
+    "caption": "Small talk is just journal entries with worse timing.\nSend this to the one at every party who explains depreciation.\n\n#accountinghumor #excelhumor #accountantlife #cpa #bookkeeping",
+    "joke_id": "J-084",
+    "media": [
+      "media/reels/2026-12-22-joke.mp4"
+    ],
+    "look": "0e28b18603"
+  },
+  {
+    "id": "2026-12-23-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-23T12:00:00-05:00",
+    "caption": "Check AI output for bad data before you send it\nThree people, three ages, and one of them is minus 2.\nComment A, B or C before the answer shows.\nSend this to whoever pastes AI tables straight into a report.\n\nLink in bio for the free weekly snack pack email.\n\n#brainteaser #spreadsheets #financeprofessionals #accountantlife #exceltips",
+    "card_id": "SS-9121",
+    "media": [
+      "media/reels/2026-12-23-reel.mp4"
+    ],
+    "look": "88cd39ae8e"
+  },
+  {
+    "id": "2026-12-23-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-23T17:30:00-05:00",
+    "caption": "Every file I've ever sent had a little faith in it.\nSend this to whoever asks if it's ready every ten minutes.\n\n#accountinghumor #excelhumor #spreadsheets #officehumor #financehumor",
+    "joke_id": "J-044",
+    "media": [
+      "media/reels/2026-12-23-joke.mp4"
+    ],
+    "look": "926f0cf1c8"
+  },
+  {
+    "id": "2026-12-24-ig",
+    "platform": "instagram",
+    "type": "carousel",
+    "publish_at": "2026-12-24T07:30:00-05:00",
+    "caption": "AI merge duplicate customers: what do you ask first? 🍪\nTwo exports, same customers, different phone numbers. Someone has to win.\nGuess before you swipe.\nSend this to whoever owns the customer list.\n\nLink in bio for the free daily game.\n\n#brainteaser #spreadsheets #financeprofessionals #accountantlife #exceltips",
+    "card_id": "SS-2372",
+    "media": [
+      "media/feed/2026-12-24-ig_1.jpg",
+      "media/feed/2026-12-24-ig_2.jpg"
+    ],
+    "look": "110267a3c2"
+  },
+  {
+    "id": "2026-12-24-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-24T12:00:00-05:00",
+    "caption": "Fix the divide by zero error with IF: which formula?\nColumn B has a few blanks and your whole ratio column is errors.\nComment A, B or C before the answer shows.\nSend this to whoever's report is covered in division errors.\n\nLink in bio for the free daily game.\n\n#excelformulas #exceltips #spreadsheets #accountantlife #financeteam",
+    "card_id": "SS-0129",
+    "media": [
+      "media/reels/2026-12-24-reel.mp4"
+    ],
+    "look": "9324d970bf"
+  },
+  {
+    "id": "2026-12-24-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-24T17:30:00-05:00",
+    "caption": "Good boy, just don't ask him to look back.\nSend this to whoever still uses VLOOKUP in 2026.\n\n#accountinghumor #excelhumor #spreadsheets #accountantlife #officehumor",
+    "joke_id": "J-069",
+    "media": [
+      "media/reels/2026-12-24-joke.mp4"
+    ],
+    "look": "9ddcb56f8e"
+  },
+  {
+    "id": "2026-12-25-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-25T12:00:00-05:00",
+    "caption": "Next number in the sequence: 2, 1, 4, 3, 6, 5\nIt's Christmas and there's still a number puzzle on your feed.\nComment A, B or C before the answer shows.\nSend this to whoever is secretly working today.\n\nLink in bio for the free daily game.\n\n#brainteaser #spreadsheets #financeprofessionals #accountantlife #accounting",
+    "card_id": "SS-0294",
+    "media": [
+      "media/reels/2026-12-25-reel.mp4"
+    ],
+    "look": "1e7fa0dfe5"
+  },
+  {
+    "id": "2026-12-25-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-25T17:30:00-05:00",
+    "caption": "The bank rec doesn't know it's a holiday.\nSend this to whoever is reconciling over Christmas.\n\n#accountinghumor #excelhumor #accountantlife #bookkeeping #financehumor",
+    "joke_id": "J-038",
+    "media": [
+      "media/reels/2026-12-25-joke.mp4"
+    ],
+    "look": "113b7dab26"
+  },
+  {
+    "id": "2026-12-26-ig",
+    "platform": "instagram",
+    "type": "carousel",
+    "publish_at": "2026-12-26T09:00:00-05:00",
+    "caption": "Average per workshop looks off: spot the error 🍪\nSignups for the week, and the average says 30. Something's up.\nGuess before you swipe.\nSend this to whoever builds the weekly signup report.\n\nLink in bio for the free daily game.\n\n#exceltips #spreadsheets #accountantlife #brainteaser #financeprofessionals",
+    "card_id": "SS-1520",
+    "media": [
+      "media/feed/2026-12-26-ig_1.jpg",
+      "media/feed/2026-12-26-ig_2.jpg"
+    ],
+    "look": "544e1daf19"
+  },
+  {
+    "id": "2026-12-26-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-26T12:00:00-05:00",
+    "caption": "Chart request: what do you ask before you build it?\n\"Make me a chart of our sales growth this year.\" Where do you start?\nComment A, B or C before the answer shows.\nSend this to whoever gets one-line chart requests.\n\nLink in bio for the free daily game.\n\n#exceltips #spreadsheets #financeprofessionals #financeteam #accountantlife",
+    "card_id": "SS-1656",
+    "media": [
+      "media/reels/2026-12-26-reel.mp4"
+    ],
+    "look": "b9168d73d5"
+  },
+  {
+    "id": "2026-12-26-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-26T17:30:00-05:00",
+    "caption": "Honestly a fair opener.\nSend this to your friend in AP who keeps getting set up.\n\n#accountinghumor #excelhumor #accountantlife #cpa #financehumor",
+    "joke_id": "J-087",
+    "media": [
+      "media/reels/2026-12-26-joke.mp4"
+    ],
+    "look": "3bc4ebbdff"
+  },
+  {
+    "id": "2026-12-27-reel",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-27T12:00:00-05:00",
+    "caption": "PRODUCT function in Excel: what does it return?\nPRODUCT(2,3,4), no calculator. Easy Sunday one.\nComment A, B or C before the answer shows.\nSend this to whoever multiplies by hand inside a spreadsheet.\n\nLink in bio for the free weekly snack pack email.\n\n#excelformulas #exceltips #spreadsheets #accountantlife #brainteaser",
+    "card_id": "SS-9209",
+    "media": [
+      "media/reels/2026-12-27-reel.mp4"
+    ],
+    "look": "463e626120"
+  },
+  {
+    "id": "2026-12-27-joke",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-27T17:30:00-05:00",
+    "caption": "Turning them off is my idea of rebellion.\nSend this to whoever hides gridlines before every screenshot.\n\n#accountinghumor #excelhumor #spreadsheets #accountantlife #officehumor",
+    "joke_id": "J-039",
+    "media": [
+      "media/reels/2026-12-27-joke.mp4"
+    ],
+    "look": "048ec72102"
+  },
+  {
+    "id": "2026-12-26-snack-story-q",
+    "platform": "instagram",
+    "type": "story",
+    "publish_at": "2026-12-26T10:00:00-05:00",
+    "caption": "",
+    "card_id": "SS-1520",
+    "media": [
+      "media/stories/2026-12-26-snack-story-q.jpg"
+    ],
+    "look": "8e74b4f423"
+  },
+  {
+    "id": "2026-12-26-snack-story-a",
+    "platform": "instagram",
+    "type": "story",
+    "publish_at": "2026-12-26T18:00:00-05:00",
+    "caption": "",
+    "card_id": "SS-1520",
+    "media": [
+      "media/stories/2026-12-26-snack-story-a.jpg"
+    ],
+    "look": "994ed66eed"
+  },
+  {
+    "id": "2026-12-27-snack-story-q",
+    "platform": "instagram",
+    "type": "story",
+    "publish_at": "2026-12-27T10:00:00-05:00",
+    "caption": "",
+    "card_id": "SS-9291",
+    "media": [
+      "media/stories/2026-12-27-snack-story-q.jpg"
+    ],
+    "look": "d40ac3ebf6"
+  },
+  {
+    "id": "2026-12-27-snack-story-a",
+    "platform": "instagram",
+    "type": "story",
+    "publish_at": "2026-12-27T18:00:00-05:00",
+    "caption": "",
+    "card_id": "SS-9291",
+    "media": [
+      "media/stories/2026-12-27-snack-story-a.jpg"
+    ],
+    "look": "3a99b16a14"
+  },
+  {
+    "id": "2026-12-21-shop",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-21T20:00:00-05:00",
+    "caption": "Month end close wine mug for accountants\n\nFor the cup after close. What's in it is between you and the general ledger.\n\nFree shipping. Shop link in bio.\n\n#monthendclose #accountantgifts #accountinghumor #cpa #accountantlife",
+    "product": "close-mug",
+    "media": [
+      "media/reels/2026-12-21-shop.mp4"
+    ],
+    "look": "a9c5930300"
+  },
+  {
+    "id": "2026-12-23-shop",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-23T20:00:00-05:00",
+    "caption": "Reconciliation plug mug for month end close\n\nWe don't plug. We investigate. Until 11:47 PM, anyway.\n\nFree shipping. Shop link in bio.\n\n#monthendclose #accountinghumor #accountantgifts #accountantlife #bookkeeping",
+    "product": "plug-mug",
+    "media": [
+      "media/reels/2026-12-23-shop.mp4"
+    ],
+    "look": "d9c7c00180"
+  },
+  {
+    "id": "2026-12-25-shop",
+    "platform": "instagram",
+    "type": "reel",
+    "publish_at": "2026-12-25T20:00:00-05:00",
+    "caption": "PBC list mug for accountants surviving audit season\n\nThe list that never gets shorter. Make it at least come with coffee.\n\nFree shipping. Shop link in bio.\n\n#auditseason #accountinghumor #accountantgifts #cpa #busyseason",
+    "product": "pbc-mug",
+    "media": [
+      "media/reels/2026-12-25-shop.mp4"
+    ],
+    "look": "0788fa173d"
   }
 ]
