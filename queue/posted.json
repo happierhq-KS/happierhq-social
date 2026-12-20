@@ -35,108 +35,12 @@
     "platform_id": "18112282727287493"
   },
   "_insights": {
-    "generated_at": "2026-12-14T02:23:35.620Z",
+    "generated_at": "2026-12-20T05:18:07.620Z",
     "days": 21,
     "instagram_followers": 10,
-    "instagram_media_count": 38,
+    "instagram_media_count": 52,
     "facebook_enabled": true,
     "posts": [
-      {
-        "id": "2026-11-23-ig",
-        "card_id": "SS-0632",
-        "type": "carousel",
-        "posted_at": "2026-11-23T12:47:51.598Z",
-        "hook": "Monday brain, meet Monday snack 🍪",
-        "instagram": {
-          "views": 11,
-          "reach": 3,
-          "likes": 0,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 0
-        }
-      },
-      {
-        "id": "2026-11-24-ig",
-        "card_id": "SS-0150",
-        "type": "carousel",
-        "posted_at": "2026-11-24T12:48:30.915Z",
-        "hook": "Tuesday snack, fresh off the spreadsheet 🍪",
-        "instagram": {
-          "views": 7,
-          "reach": 3,
-          "likes": 1,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 1
-        }
-      },
-      {
-        "id": "2026-11-25-ig",
-        "card_id": "SS-0215",
-        "type": "carousel",
-        "posted_at": "2026-11-25T13:52:15.818Z",
-        "hook": "Halfway to Friday 🍪",
-        "instagram": {
-          "views": 10,
-          "reach": 3,
-          "likes": 0,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 0
-        }
-      },
-      {
-        "id": "2026-11-26-ig",
-        "card_id": "SS-0799",
-        "type": "carousel",
-        "posted_at": "2026-11-26T13:51:19.089Z",
-        "hook": "Happy Thanksgiving from the spreadsheet corner 🍪",
-        "instagram": {
-          "views": 3,
-          "reach": 2,
-          "likes": 0,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 0
-        }
-      },
-      {
-        "id": "2026-11-27-ig",
-        "card_id": "RECAP",
-        "type": "carousel",
-        "posted_at": "2026-11-27T12:46:57.256Z",
-        "hook": "Long weekend leftovers 🍪",
-        "instagram": {
-          "views": 7,
-          "reach": 3,
-          "likes": 0,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 0
-        }
-      },
-      {
-        "id": "2026-11-28-ig",
-        "card_id": "SS-0461",
-        "type": "carousel",
-        "posted_at": "2026-11-28T14:51:37.606Z",
-        "hook": "Saturday coffee, Saturday snack 🍪",
-        "instagram": {
-          "views": 7,
-          "reach": 2,
-          "likes": 0,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 0
-        }
-      },
       {
         "id": "2026-11-29-ig",
         "card_id": "SS-1414",
@@ -391,7 +295,7 @@
           "saves": 0,
           "shares": 0,
           "total_interactions": 0,
-          "avg_watch_seconds": 6.5
+          "avg_watch_seconds": 5.9
         },
         "facebook": {}
       },
@@ -534,8 +438,8 @@
         "posted_at": "2026-12-11T23:24:46.089Z",
         "hook": "Every controller has said this out loud at least once.",
         "instagram": {
-          "views": 134,
-          "reach": 117,
+          "views": 135,
+          "reach": 118,
           "likes": 0,
           "comments": 0,
           "saves": 0,
@@ -552,8 +456,8 @@
         "posted_at": "2026-12-12T14:06:57.766Z",
         "hook": "Average per store: spot the error in this summary 🍪",
         "instagram": {
-          "views": 1,
-          "reach": 1,
+          "views": 2,
+          "reach": 2,
           "likes": 0,
           "comments": 0,
           "saves": 0,
@@ -576,7 +480,7 @@
           "saves": 0,
           "shares": 0,
           "total_interactions": 0,
-          "avg_watch_seconds": 6
+          "avg_watch_seconds": 6.2
         },
         "facebook": {}
       },
@@ -605,7 +509,7 @@
         "posted_at": "2026-12-13T14:53:43.238Z",
         "hook": "Excel decimal formatting: true or false? 🍪",
         "instagram": {
-          "views": 3,
+          "views": 4,
           "reach": 3,
           "likes": 0,
           "comments": 0,
@@ -622,14 +526,14 @@
         "posted_at": "2026-12-13T17:25:23.740Z",
         "hook": "Excel CEILING vs ROUNDUP: round up to a full pallet",
         "instagram": {
-          "views": 13,
-          "reach": 12,
+          "views": 108,
+          "reach": 94,
           "likes": 0,
           "comments": 0,
           "saves": 0,
           "shares": 0,
           "total_interactions": 0,
-          "avg_watch_seconds": 2.7
+          "avg_watch_seconds": 1.9
         },
         "facebook": {}
       },
@@ -640,14 +544,301 @@
         "posted_at": "2026-12-13T23:08:17.699Z",
         "hook": "Error handling, but make it personal.",
         "instagram": {
-          "views": 124,
-          "reach": 110,
+          "views": 128,
+          "reach": 114,
           "likes": 1,
           "comments": 0,
           "saves": 0,
           "shares": 0,
           "total_interactions": 2,
+          "avg_watch_seconds": 1.9
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-15-reel",
+        "card_id": "SS-2406",
+        "type": "reel",
+        "posted_at": "2026-12-15T17:07:19.114Z",
+        "hook": "Cubic feet vs cubic yards: concrete estimate check",
+        "instagram": {
+          "views": 6,
+          "reach": 5,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 6.2
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-15-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-15T22:48:31.845Z",
+        "hook": "Eyeballing is how the $0.03 variance becomes a two hour hunt.",
+        "instagram": {
+          "views": 102,
+          "reach": 93,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
           "avg_watch_seconds": 1.6
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-15-errdept-story",
+        "card_id": "",
+        "type": "story",
+        "posted_at": "2026-12-16T00:11:42.002Z",
+        "hook": "",
+        "instagram": {},
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-16-reel",
+        "card_id": "SS-1658",
+        "type": "reel",
+        "posted_at": "2026-12-16T17:30:49.159Z",
+        "hook": "Vague report request: what do you ask first?",
+        "instagram": {
+          "views": 36,
+          "reach": 36,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 1.9
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-16-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-16T22:49:31.215Z",
+        "hook": "Somebody deleted a column and now nobody's friends anymore.",
+        "instagram": {
+          "views": 57,
+          "reach": 50,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "avg_watch_seconds": 3.2
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-16-shop",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-17T01:16:54.903Z",
+        "hook": "Who merged these cells mug for Excel people",
+        "instagram": {
+          "views": 89,
+          "reach": 76,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "avg_watch_seconds": 1.7
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-17-ig",
+        "card_id": "SS-1474",
+        "type": "carousel",
+        "posted_at": "2026-12-17T12:44:38.098Z",
+        "hook": "Number pattern puzzle: 6, 15, 35, 77 🍪",
+        "instagram": {
+          "views": 8,
+          "reach": 3,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-17-reel",
+        "card_id": "SS-0248",
+        "type": "reel",
+        "posted_at": "2026-12-17T17:34:09.437Z",
+        "hook": "Time pattern puzzle: back to back meetings",
+        "instagram": {
+          "views": 37,
+          "reach": 30,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "avg_watch_seconds": 4.3
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-17-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-17T23:01:27.080Z",
+        "hook": "The expense report will outlive us all.",
+        "instagram": {
+          "views": 79,
+          "reach": 86,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "avg_watch_seconds": 1
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-18-reel",
+        "card_id": "SS-1241",
+        "type": "reel",
+        "posted_at": "2026-12-18T17:33:07.853Z",
+        "hook": "Compound interest in Excel: which formula is right?",
+        "instagram": {
+          "views": 75,
+          "reach": 65,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 1.7
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-18-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-18T22:53:09.030Z",
+        "hook": "Accounting format solves everything, emotionally speaking.",
+        "instagram": {
+          "views": 139,
+          "reach": 131,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "avg_watch_seconds": 1.2
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-18-shop",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-19T01:50:07.275Z",
+        "hook": "FINAL final v7 mug for anyone who names files like this",
+        "instagram": {
+          "views": 29,
+          "reach": 27,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 1.7
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-19-ig",
+        "card_id": "SS-2239",
+        "type": "carousel",
+        "posted_at": "2026-12-19T14:14:22.083Z",
+        "hook": "Average order value sense check: is $412 right? 🍪",
+        "instagram": {
+          "views": 5,
+          "reach": 2,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-19-snack-story-q",
+        "card_id": "SS-2239",
+        "type": "story",
+        "posted_at": "2026-12-19T15:28:49.965Z",
+        "hook": "",
+        "instagram": {
+          "views": 3,
+          "reach": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-19-reel",
+        "card_id": "SS-9070",
+        "type": "reel",
+        "posted_at": "2026-12-19T17:27:28.448Z",
+        "hook": "Rename an Excel tab: do your formulas break?",
+        "instagram": {
+          "views": 87,
+          "reach": 79,
+          "likes": 2,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 2,
+          "avg_watch_seconds": 1.8
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-19-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-19T22:58:29.324Z",
+        "hook": "It looked like a formula. It was not a formula.",
+        "instagram": {
+          "views": 105,
+          "reach": 93,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 1.5
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-19-snack-story-a",
+        "card_id": "SS-2239",
+        "type": "story",
+        "posted_at": "2026-12-19T23:28:01.406Z",
+        "hook": "",
+        "instagram": {
+          "views": 1,
+          "reach": 0,
+          "shares": 0,
+          "total_interactions": 0
         },
         "facebook": {}
       }
