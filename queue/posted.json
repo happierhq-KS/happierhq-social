@@ -35,28 +35,12 @@
     "platform_id": "18112282727287493"
   },
   "_insights": {
-    "generated_at": "2026-12-20T05:18:07.620Z",
+    "generated_at": "2026-12-21T01:43:56.762Z",
     "days": 21,
     "instagram_followers": 10,
-    "instagram_media_count": 52,
+    "instagram_media_count": 54,
     "facebook_enabled": true,
     "posts": [
-      {
-        "id": "2026-11-29-ig",
-        "card_id": "SS-1414",
-        "type": "carousel",
-        "posted_at": "2026-11-29T14:29:44.038Z",
-        "hook": "Slow Sunday, quick snack 🍪",
-        "instagram": {
-          "views": 6,
-          "reach": 2,
-          "likes": 0,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 0
-        }
-      },
       {
         "id": "2026-11-30-ig",
         "card_id": "SS-1518",
@@ -643,8 +627,8 @@
         "posted_at": "2026-12-17T01:16:54.903Z",
         "hook": "Who merged these cells mug for Excel people",
         "instagram": {
-          "views": 89,
-          "reach": 76,
+          "views": 90,
+          "reach": 77,
           "likes": 1,
           "comments": 0,
           "saves": 0,
@@ -714,14 +698,14 @@
         "posted_at": "2026-12-18T17:33:07.853Z",
         "hook": "Compound interest in Excel: which formula is right?",
         "instagram": {
-          "views": 75,
-          "reach": 65,
+          "views": 77,
+          "reach": 67,
           "likes": 0,
           "comments": 0,
           "saves": 0,
           "shares": 0,
           "total_interactions": 0,
-          "avg_watch_seconds": 1.7
+          "avg_watch_seconds": 2.1
         },
         "facebook": {}
       },
@@ -784,12 +768,7 @@
         "type": "story",
         "posted_at": "2026-12-19T15:28:49.965Z",
         "hook": "",
-        "instagram": {
-          "views": 3,
-          "reach": 0,
-          "shares": 0,
-          "total_interactions": 0
-        },
+        "instagram": {},
         "facebook": {}
       },
       {
@@ -799,14 +778,14 @@
         "posted_at": "2026-12-19T17:27:28.448Z",
         "hook": "Rename an Excel tab: do your formulas break?",
         "instagram": {
-          "views": 87,
-          "reach": 79,
+          "views": 99,
+          "reach": 91,
           "likes": 2,
           "comments": 0,
           "saves": 0,
           "shares": 0,
           "total_interactions": 2,
-          "avg_watch_seconds": 1.8
+          "avg_watch_seconds": 1.7
         },
         "facebook": {}
       },
@@ -817,14 +796,14 @@
         "posted_at": "2026-12-19T22:58:29.324Z",
         "hook": "It looked like a formula. It was not a formula.",
         "instagram": {
-          "views": 105,
-          "reach": 93,
+          "views": 150,
+          "reach": 139,
           "likes": 0,
           "comments": 0,
           "saves": 0,
           "shares": 0,
           "total_interactions": 0,
-          "avg_watch_seconds": 1.5
+          "avg_watch_seconds": 1.3
         },
         "facebook": {}
       },
@@ -833,6 +812,65 @@
         "card_id": "SS-2239",
         "type": "story",
         "posted_at": "2026-12-19T23:28:01.406Z",
+        "hook": "",
+        "instagram": {},
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-20-snack-story-q",
+        "card_id": "SS-0136",
+        "type": "story",
+        "posted_at": "2026-12-20T15:36:55.629Z",
+        "hook": "",
+        "instagram": {
+          "views": 1,
+          "reach": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-20-reel",
+        "card_id": "SS-0136",
+        "type": "reel",
+        "posted_at": "2026-12-20T17:36:24.468Z",
+        "hook": "Excel sheet names with spaces: fix the formula",
+        "instagram": {
+          "views": 119,
+          "reach": 109,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 1
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-20-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-20T22:42:43.493Z",
+        "hook": "Day 1 of close and the bank rec is already giving attitude.",
+        "instagram": {
+          "views": 21,
+          "reach": 17,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 1.2
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-20-snack-story-a",
+        "card_id": "SS-0136",
+        "type": "story",
+        "posted_at": "2026-12-20T23:22:08.651Z",
         "hook": "",
         "instagram": {
           "views": 1,
