@@ -2,7 +2,7 @@
 
 Usage:
     python3 joke_render.py joke.json out.jpg    feed image, 1080x1350
-    python3 joke_render.py joke.json out.mp4    Reel, 1080x1920: setup, a beat, punchline with a ding
+    python3 joke_render.py joke.json out.mp4    Reel, 1080x1920: setup, then a fast punchline with a ding
 
 joke.json: {"setup": "Them: How do you handle stress?", "punchline": "Me: Ctrl+Z.", "variant": 0}
 variant (0 to 6) is the background: 0 soft gray, 1 sage, 2 warm cream, 3 cool blue-gray,
@@ -49,20 +49,19 @@ LOGO_SVG = f"""
 
 
 def page_html(setup, punchline, px, variant=0, size=FEED, stage="all"):
-    """stage: "setup" (punchline hidden), "beat" (three dots), "all"."""
+    """stage: "setup" (punchline hidden) or "all"."""
     H, top = size
     v = int(variant) % len(BACKGROUNDS)
     bg, dark = BACKGROUNDS[v], v in DARK
     ink = "#fff" if dark else NAVY if v == 6 else "#7d7d7d"
     esc = lambda s: html.escape(s.strip())
     body = f'<p class="j">{esc(setup)}</p>'
-    if stage == "outro":  # end card: the follow and game nudge (Kristin, Dec 15, 2026)
-        body = ('<p class="j" style="font-size:88px">Follow for a daily accounting joke</p>'
-                '<p class="sub">Then play today&#39;s Sheet Snack.<br>Link in bio.</p>')
-    elif punchline.strip():
-        dots = '<span class="dots">. . .</span>' if stage == "beat" else ""
+    if punchline.strip():
         hide = "" if stage == "all" else " hide"
-        body += f'<div class="gap">{dots}<p class="j{hide}">{esc(punchline)}</p></div>'
+        body += f'<div class="gap"><p class="j{hide}">{esc(punchline)}</p></div>'
+    # Follow and play line from the first frame; it replaced the end card nobody reached (Kristin, Dec 21, 2026)
+    nudge = "" if size == FEED else ('<div class="nudge"><b>Follow for a daily accounting joke</b>'
+                                     '<span>Free Excel game, link in bio</span></div>')
     return f"""<!DOCTYPE html><html><head><style>
 {face("Osw", "Oswald.ttf", "200 700")}{face("JSlab", "JosefinSlab.ttf", "100 700")}{face("Inter", "Inter.ttf")}
 html,body {{ margin:0; width:{W}px; height:{H}px; overflow:hidden; }}
@@ -81,13 +80,15 @@ body {{ position:relative; background:{bg[0]}; }}
   font-size:{px}px; line-height:1.14; letter-spacing:0.5px; }}
 .gap {{ margin-top:{int(px*0.95)}px; position:relative; }}
 .hide {{ visibility:hidden; }}
-.sub {{ margin:56px 0 0; font-family:Inter, sans-serif; font-weight:600; font-size:50px; line-height:1.3; color:#1FA971; }}
-.dots {{ position:absolute; left:0; top:0; font-family:Osw; font-weight:700; font-size:{px}px; line-height:1.14; color:#b5b5b5; }}
+.nudge {{ position:absolute; left:90px; width:900px; top:{top-176}px; text-align:center; font-family:Inter, sans-serif; }}
+.nudge b {{ display:inline-block; background:#16233D; color:#fff; font-weight:700; font-size:42px; padding:16px 34px; border-radius:16px; }}
+.nudge span {{ display:block; margin-top:14px; font-weight:600; font-size:34px; color:{"#fff" if dark else "#16233D"}; }}
 .handle {{ position:absolute; top:{top+948}px; width:100%; text-align:center;
   font-family:Inter, sans-serif; font-weight:500; font-size:30px; color:{ink}; }}
 .logo {{ position:absolute; {"right:38px; bottom:34px;" if size == FEED else f"left:435px; top:{top+1010}px;"} }}
 </style></head><body>
 <div class="bg"></div>
+{nudge}
 <div class="card" id="card"><div id="txt">{body}</div></div>
 <div class="handle">{HANDLE}</div>
 <div class="logo">{logo(dark) if v != 6 else LOGO_SVG.replace(GREEN, NAVY)}</div>
@@ -105,7 +106,7 @@ def render(joke, out, key=0):
     setup, punch, variant = joke["setup"], joke.get("punchline") or "", joke.get("variant", 0)
     reel = out.endswith(".mp4")
     size = REEL if reel else FEED
-    stages = ["setup", "beat", "all"] if reel and punch.strip() else ["all"]
+    stages = ["setup", "all"] if reel and punch.strip() else ["all"]
     base, shots = out.rsplit(".", 1)[0], []
     with sync_playwright() as p:
         b = launch(p)
@@ -118,19 +119,21 @@ def render(joke, out, key=0):
         while not (fits := pg.evaluate(FITS)) and px > MIN_PX:
             px -= 4
             show(px, "all")
-        for s in stages + (["outro"] if reel else []):
+        for s in stages:
             show(px, s)
             shots.append(f"{base}_{s}.png")
             pg.screenshot(path=shots[-1])
         b.close()
     if reel:
-        read = lambda s: len(s.split()) * 0.35
-        t1 = round(max(3.2, 1.8 + read(setup)), 1)
-        t3 = round(max(3.0, 2.0 + read(punch)), 1)
-        if len(shots) == 4:
-            stills_to_reel([(shots[0], t1), (shots[1], 1.0), (shots[2], t3), (shots[3], 2.6)], out, t1 + 1.0, key)
+        # People leave at about 1.7 seconds, so the punchline lands fast (Kristin, Dec 21, 2026). The setup
+        # stays on screen with it, and the whole joke stays up long enough to read at 0.35 seconds a word.
+        n = lambda s: len(s.split())
+        t1 = round(min(2.4, max(1.4, 0.4 + 0.2 * n(setup))), 1)
+        t2 = round(max(3.6, 1.8 + 0.35 * (n(setup) + n(punch)) - t1), 1)
+        if len(shots) == 2:
+            stills_to_reel([(shots[0], t1), (shots[1], t2)], out, t1, key)
         else:
-            stills_to_reel([(shots[0], t1 + 3), (shots[1], 2.6)], out, 0.2, key)
+            stills_to_reel([(shots[0], t1 + t2)], out, 0.2, key)
     else:
         from PIL import Image
         Image.open(shots[0]).convert("RGB").save(out, quality=92)
