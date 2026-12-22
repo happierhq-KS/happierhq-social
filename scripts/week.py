@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 NY = ZoneInfo("America/New_York")
-RENDER_VERSION = 4  # bump to re-render everything still waiting
+RENDER_VERSION = 5  # bump to re-render everything still waiting
 SCENE_DAYS = (1, 3, 5)  # story Reels replace the plain snack Reel Tue, Thu, Sat (Kristin, Dec 10, 2026)
 # 16 posts a week (Kristin, Dec 10, 2026): a snack Reel and a joke Reel every day, hard-card carousels Thu and Sat.
 PLAN = [("reel", 0), ("joke", 0), ("reel", 1), ("joke", 1), ("reel", 2), ("joke", 2), ("carousel", 3), ("reel", 3), ("joke", 3),
@@ -116,7 +116,7 @@ def render(p, out):
         mp4 = os.path.join(out, pid + ".mp4")
         r = joke_render.render({**p, "variant": p.get("variant", variant(p["date"]))}, os.path.join(tmp, "j.mp4"), key)
         shutil.move(r["out"], mp4)
-        return [mp4], [r["shots"][0], r["shots"][-2]], r["fits"]
+        return [mp4], [r["shots"][0], r["shots"][-1]], r["fits"]
     if p["kind"] == "shop":
         import errdept_render
         prod = {x["key"]: x for x in load(p_("queue", "products.json"))}[p["product"]]
