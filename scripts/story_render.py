@@ -2,14 +2,14 @@
 
 Two shapes, same renderer:
   plain  question with a "Comment A, B or C" countdown, the answer, then the end card
-  scene  a short work moment first (time stamp, then 1 or 2 beats of messages, tables or statements), then the same question
+  scene  the question first, one short work moment, then the question with options and a countdown (Kristin, Dec 21, 2026)
 
 Usage: python3 story_render.py post.json out.mp4      post = {"card": {...}, "scene": {...} or absent}
 
 scene = {
   "time": "MON · 8:52 AM",                         gold chip
   "line": "The software renewal just hit your inbox.",  big opening line
-  "beats": [ [block, ...], [block, ...] ],          1 or 2 beats; every screen is timed by its word count
+  "beats": [ [block, ...], [block, ...] ],          only the LAST beat is shown, so put what people need there
   "ask": "optional shorter question text",           replaces the card prompt on screen
   "why": "optional explanation"                      replaces the card explanation on screen
 }
@@ -139,7 +139,7 @@ def question(card, scene, n=None, reveal=False):
         o += f'<div class="opt{st}{mono}"><div class="k">{"ABC"[i]}</div>{esc(t)}{" ✓" if reveal and i == win else ""}</div>'
     if reveal:
         why = scene.get("why") or card.get("explanation") or ""
-        return lbl + f'<div class="opts">{o}</div><div class="card why"><b>{esc(ans)}.</b> {esc(why)}</div>'
+        return lbl + f'<div class="opts">{o}</div><div class="card why"><b>{esc(ans)}{"" if ans[-1:] in ".?!" else "."}</b> {esc(why)}</div>'
     return lbl + q + f'<div class="opts">{o}</div><div class="cta"><span>Comment {" or ".join("ABC"[:len(opts)]) if len(opts) < 3 else "A, B or C"}</span><div class="count">{n}</div></div>'
 
 
@@ -173,16 +173,17 @@ def frames(post):
     card, scene = post["card"], post.get("scene") or {}
     pill, out = card.get("game_type", "Sheet Snacks"), []
     if scene:
-        out.append((page(f'<div class="time">{esc(scene["time"])}</div><div class="h1">{esc(scene["line"])}</div>', pill),
-                    hold(words(scene["time"], scene["line"]), 1.8, 3.5, 6), False))
-        seen = []
-        for bt in scene.get("beats") or []:
-            new = [b for b in bt if b not in seen]
-            out.append((page("".join(block(b) for b in bt), pill), hold(sum(block_words(b) for b in new), 1.8, 3.5, 9), False))
-            seen += bt
+        # Open on the question. It used to show up 15 to 23 seconds in, long after people had left.
+        ask = scene.get("ask") or HEADS.get(card.get("game_type")) or card.get("prompt")
+        out.append((page(f'<div class="h1">{esc(ask)}</div><div class="time">{esc(scene["time"])}</div><div class="say">{esc(scene["line"])}</div>', pill),
+                    hold(words(ask, scene["line"]), 0.6, 2.5, 4.5), False))
+        for bt in (scene.get("beats") or [])[-1:]:
+            out.append((page("".join(block(b) for b in bt), pill), hold(sum(block_words(b) for b in bt), 1.0, 3, 6), False))
     opts = [card.get(k) for k in ("option_a", "option_b", "option_c")]
     q_words = words(scene.get("ask") or card.get("prompt"), *opts) + (0 if scene.get("ask") else 4)
-    total = hold(q_words, 3.0, 7, 12)  # time to read the question and options, shown as a 5-step countdown
+    if scene.get("ask"):
+        q_words = words(*opts)  # they've already read the question
+    total = hold(q_words, 2.0, 5, 10)  # time to read the question and options, shown as a 5-step countdown
     for n in (5, 4, 3, 2, 1):
         out.append((page(question(card, scene, n), pill), round(total / 5, 2), False))
     why = scene.get("why") or card.get("explanation")
