@@ -21,6 +21,7 @@ blocks:
   {"say": "It's on the statement. It's not in your books."}
 """
 import html, json, os, sys, tempfile
+from ss_render import _num, is_table, split_table
 from render_tools import FONTS, GF, face, launch, stills_to_reel
 
 FONTS.setdefault("Outfit.ttf", GF + "outfit/Outfit%5Bwght%5D.ttf")
@@ -35,6 +36,7 @@ FACE = """<svg viewBox="0 0 100 100" width="{s}" height="{s}"><rect width="100" 
 
 HEADS = {"Fix the Formula": "What's wrong with this formula?", "Excel Detective": "Something's off. What's the cause?",
          "Formula Match": "Which function fits?", "True or False": "True or false?", "Spot the Pattern": "What comes next?"}
+WRONG = "What's wrong?"
 MONO = {"Fix the Formula", "Spot the Pattern", "Which Formula Wins?"}
 
 
@@ -65,6 +67,13 @@ body{{width:1080px;height:1920px;overflow:hidden;background:linear-gradient(180d
 .grid{{display:grid;border:3px solid #CFDCEB;border-radius:14px;overflow:hidden;font-size:calc(40px*var(--s))}}
 .grid div{{padding:16px 24px;border-bottom:2px solid #E6EDF5;background:#fff}}
 .grid .th{{background:#E9F0F8;font-weight:700}}
+.tbl{{width:100%;border-collapse:separate;border-spacing:0;border:3px solid #CFDCEB;border-radius:18px;overflow:hidden;background:#fff;font-size:calc(46px*var(--s))}}
+.tbl td,.tbl th{{padding:calc(20px*var(--s)) 32px;text-align:right;border-bottom:2px solid #E6EDF5;font-weight:600}}
+.tbl.wide{{font-size:calc(36px*var(--s))}} .tbl.wide td,.tbl.wide th{{padding-left:16px;padding-right:16px}}
+.tbl th{{background:#E9F0F8;font-weight:700}}
+.tbl td:first-child,.tbl th:first-child{{text-align:left}}
+.tbl tr:last-child td{{border-bottom:none}}
+.tbl tr.tot td{{font-weight:800;border-top:3px solid #CFDCEB}}
 .lbl{{align-self:flex-start;background:rgba(31,169,113,.15);color:#127a51;font-weight:700;font-size:30px;letter-spacing:2px;padding:10px 22px;border-radius:10px}}
 .code{{background:#fff;border:3px solid #CFDCEB;border-radius:18px;padding:calc(30px*var(--s)) 34px;font-size:calc(46px*var(--s));font-weight:600;line-height:1.35;word-break:break-word}}
 .mono{{font-family:SSMono,monospace;font-weight:400}}
@@ -119,15 +128,34 @@ def block(b):
     raise ValueError(f"unknown scene block {b}")
 
 
+def table_question(prompt):
+    """AI-output cards: the numbers go in a real table, not a run-on line (Kristin, Dec 23, 2026)."""
+    intro, rows, q = split_table(prompt)
+    n, out = max(len(r) for r in rows), ""
+    for i, r in enumerate(rows):
+        if len(r) == 1 and n > 1:
+            out += f'<tr><td colspan="{n}">{esc(r[0])}</td></tr>'
+            continue
+        tag = "th" if i == 0 and not any(_num(c) for c in r) else "td"
+        cls = ' class="tot"' if "total" in r[0].lower() and i == len(rows) - 1 else ""
+        out += f"<tr{cls}>" + "".join(f"<{tag}>{esc(c)}</{tag}>" for c in r + [""] * (n - len(r))) + "</tr>"
+    top = f'<div class="say">{esc(intro)}</div>' if intro else ""
+    return top + f'<table class="tbl{" wide" if n > 3 else ""}">{out}</table><div class="h2">{esc(q or WRONG)}</div>'
+
+
 def question(card, scene, n=None, reveal=False):
     gt = card.get("game_type", "")
     opts = [card.get(k) for k in ("option_a", "option_b", "option_c") if str(card.get(k) or "").strip()]
     ans = str(card.get("answer", "")).strip()
     win = next(i for i, o in enumerate(opts) if str(o).strip() == ans)
     lbl = f'<div class="lbl">{esc(gt.upper())}</div>'
+    if is_table(card) and not scene.get("ask"):
+        lbl = ""  # the game name is already in the top corner, and the table needs the room
     ask = scene.get("ask")
     if ask:
         q = f'<div class="h2">{esc(ask)}</div>'
+    elif is_table(card):
+        q = table_question(card["prompt"])
     elif gt in HEADS:
         q = f'<div class="h2">{HEADS[gt]}</div><div class="code{" mono" if gt in MONO else ""}">{esc(card.get("prompt"))}</div>'
     else:
