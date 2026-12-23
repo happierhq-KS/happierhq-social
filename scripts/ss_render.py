@@ -94,15 +94,27 @@ def _num(c):
     return bool(re.fullmatch(r"[$+\-]*[\d,.]+%?", c.replace(" ", "")))
 
 
-def looks_fine_table(prompt):
-    # "Intro: A | B / C | D. What's wrong?" -> intro line, real table, question
+def split_table(prompt):
+    """"Intro: A | B / C | D. What's wrong?" -> (intro, rows, question). Used by the carousels, Stories and Reels."""
+    import re
     p = prompt.strip()
     q = ""
     for tail in ("What's wrong?", "What is wrong?"):
         if p.endswith(tail):
             q, p = tail, p[: -len(tail)].rstrip().rstrip(".")
     intro, body = (p.split(": ", 1) + [""])[:2] if ": " in p else ("", p)
-    rows = [[c.strip() for c in r.split(" | ")] for r in body.split(" / ")]
+    if m := re.search(r"(?<=\d) (\([a-z ]+\))$", body):  # a note about the whole table, like "(ages)", goes with the intro
+        body, intro = body[: m.start()], (intro + " " + m.group(1)).strip()
+    return intro, [[c.strip() for c in r.split(" | ")] for r in body.split(" / ")], q
+
+
+def is_table(card):
+    p = card.get("prompt") or ""
+    return card.get("game_type") == "Looks Fine?" and " | " in p and " / " in p
+
+
+def looks_fine_table(prompt):
+    intro, rows, q = split_table(prompt)
     n = max(len(r) for r in rows)
     trs = ""
     for i, r in enumerate(rows):
