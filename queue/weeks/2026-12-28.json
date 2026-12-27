@@ -1,0 +1,408 @@
+{
+ "posts": [
+  {
+   "date": "2026-12-28",
+   "kind": "reel",
+   "card": {
+    "card_id": "SS-9169",
+    "game_type": "Which Formula Wins?",
+    "prompt": "Add up the amounts in B2:B10",
+    "option_a": "=SUM(B2:B10)",
+    "option_b": "=B2+B3+B4+B5+B6+B7+B8+B9+B10",
+    "option_c": "",
+    "answer": "=SUM(B2:B10)",
+    "explanation": "Both give the same total today, but SUM is shorter and grows if you insert rows inside the range."
+   },
+   "caption": "SUM vs adding cells one by one in Excel: which wins?\nNine amounts in B2:B10 and somebody types B2+B3+B4 and keeps going.\nComment A or B before the answer shows.\nSend this to whoever still adds cells one at a time.\n\nFree daily game, link in bio.\n\n#exceltips #excelformulas #spreadsheets #accountantlife #sum"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "joke",
+   "joke_id": "J-064",
+   "setup": "I froze the top row.",
+   "punchline": "Now it won't scroll with anybody.",
+   "caption": "Header rows never let anything go.\nSend this to whoever froze panes on a 40 column sheet.\n\n#accountinghumor #excelhumor #spreadsheets #officehumor #accountantlife"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "reel",
+   "card": {
+    "card_id": "SS-0785",
+    "game_type": "True or False",
+    "prompt": "RAND() gives a new number every recalculation.",
+    "option_a": "True",
+    "option_b": "False",
+    "option_c": "",
+    "answer": "True",
+    "explanation": "Copy and paste values to lock a sample."
+   },
+   "scene": {
+    "time": "TUE · 9:15 AM",
+    "line": "The auditor wants 25 random invoices by noon.",
+    "beats": [
+     [
+      {
+       "msg": "Pull 25 random invoices with RAND(). Send the list over.",
+       "who": "The auditor",
+       "at": "9:15 AM",
+       "initials": "AU"
+      },
+      {
+       "table": [
+        [
+         "Invoice",
+         "RAND()"
+        ],
+        [
+         "INV-4012",
+         "0.42"
+        ],
+        [
+         "INV-4013",
+         "0.91"
+        ],
+        [
+         "INV-4014",
+         "0.08"
+        ]
+       ],
+       "flag": 2
+      }
+     ]
+    ],
+    "ask": "Does RAND() change every time you recalc?"
+   },
+   "caption": "RAND function in Excel: does it recalculate?\nThe auditor wants a random sample, you used RAND(), then you reopened the file.\nComment A or B before the answer shows.\nSend this to whoever samples invoices with RAND.\n\nFree daily game, link in bio.\n\n#exceltips #excelformulas #spreadsheets #accountantlife #rand"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "joke",
+   "joke_id": "J-091",
+   "setup": "Why are auditors terrible party guests?",
+   "punchline": "They keep asking for supporting documentation.",
+   "caption": "Supporting documentation for the cheese plate, please.\nSend this to the auditor who somehow still gets invited.\n\n#accountinghumor #excelhumor #cpa #accountantlife #officehumor"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "reel",
+   "card": {
+    "card_id": "SS-9147",
+    "game_type": "Gut Check",
+    "prompt": "A 30-day month came back with 22 workdays (Monday to Friday).",
+    "option_a": "Looks right",
+    "option_b": "Too high",
+    "option_c": "Too low",
+    "answer": "Looks right",
+    "explanation": "Thirty days has about 21 or 22 weekdays, so this fits."
+   },
+   "caption": "Do 22 workdays in a 30 day month look right?\nThe report says 22 workdays and nobody has opened a calendar.\nComment A, B or C before the answer shows.\nSend this to whoever builds the staffing schedule.\n\nFree weekly snack pack email, link in bio.\n\n#exceltips #spreadsheets #accountantlife #financeprofessionals #brainteaser"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "joke",
+   "joke_id": "J-062",
+   "setup": "My Excel skills are a lot like my cooking.",
+   "punchline": "Mostly copy and paste.",
+   "caption": "My recipes have a Ctrl+C problem too.\nSend this to whoever's workbook is last year's file with the dates changed.\n\n#accountinghumor #excelhumor #spreadsheets #financehumor #officehumor"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "carousel",
+   "card": {
+    "card_id": "SS-0438",
+    "game_type": "Excel Detective",
+    "prompt": "Conditional formatting colors the wrong rows",
+    "option_a": "The colors are too light",
+    "option_b": "The rule's reference is locked or offset",
+    "option_c": "Calculation is Manual",
+    "answer": "The rule's reference is locked or offset",
+    "explanation": "$A$2 vs $A2 decides whether each row checks itself."
+   },
+   "caption": "Conditional formatting coloring the wrong rows? 🍪\nHalf the tracker is red and it's the wrong half. Year end and you're still fixing rules.\nGuess before you swipe.\nSend this to whoever built the color coded tracker.\n\nFree daily game, link in bio.\n\n#exceltips #conditionalformatting #spreadsheets #excelformulas #accountantlife"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "reel",
+   "card": {
+    "card_id": "SS-0367",
+    "game_type": "Formula Match",
+    "prompt": "Find what day of the week an invoice is dated",
+    "option_a": "WEEKDAY",
+    "option_b": "DAY",
+    "option_c": "WORKDAY",
+    "answer": "WEEKDAY",
+    "explanation": "WEEKDAY returns 1 to 7."
+   },
+   "scene": {
+    "time": "THU · 3:40 PM",
+    "line": "AP needs every invoice tagged before the run.",
+    "beats": [
+     [
+      {
+       "msg": "Tag each invoice with its day. Payment runs are Fridays.",
+       "who": "AP",
+       "at": "3:40 PM",
+       "initials": "AP"
+      },
+      {
+       "table": [
+        [
+         "Invoice",
+         "Date"
+        ],
+        [
+         "INV-2208",
+         "Dec 18"
+        ],
+        [
+         "INV-2209",
+         "Dec 21"
+        ],
+        [
+         "INV-2210",
+         "Dec 24"
+        ]
+       ],
+       "flag": 3
+      }
+     ]
+    ],
+    "ask": "Which function gives the day of the week?"
+   },
+   "caption": "WEEKDAY function in Excel: find the day from a date\nAP wants every invoice tagged with its day because payment runs are Fridays.\nComment A, B or C before the answer shows.\nSend this to whoever asks what day an invoice landed on.\n\nFree daily game, link in bio.\n\n#exceltips #excelformulas #weekday #accountantlife #spreadsheets"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "joke",
+   "joke_id": "J-103",
+   "setup": "What do accountants do at month-end?",
+   "punchline": "Close their eyes and hope it ties.",
+   "caption": "Hope is a valid close procedure, apparently.\nSend this to whoever has a year end close waiting for them tomorrow.\n\n#accountinghumor #excelhumor #accountantlife #cpa #financehumor"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "reel",
+   "card": {
+    "card_id": "SS-9285",
+    "game_type": "Close the Books",
+    "prompt": "Which one is a liability?",
+    "option_a": "Loan Payable",
+    "option_b": "Inventory",
+    "option_c": "Sales Revenue",
+    "answer": "Loan Payable",
+    "explanation": "A liability is money the business owes. A loan is a classic one."
+   },
+   "caption": "Liability vs asset in accounting: which one is it?\nHappy New Year. Easy one while the office is empty.\nComment A, B or C before the answer shows.\nSend this to the newest person on your accounting team.\n\nFree daily game, link in bio.\n\n#accounting #bookkeeping #accountantlife #financeteam #brainteaser"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "joke",
+   "joke_id": "J-083",
+   "setup": "What did the spreadsheet say to the PDF?",
+   "punchline": "\"You've changed.\"",
+   "caption": "Something always shifts on the way out.\nSend this to whoever's table broke when they exported to PDF.\n\n#accountinghumor #excelhumor #spreadsheets #officehumor #accountingmemes"
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "carousel",
+   "card": {
+    "card_id": "SS-1525",
+    "game_type": "Gut Check",
+    "prompt": "Total weekly hours for a 5-person team, all full time, came back as 40.",
+    "option_a": "Looks right",
+    "option_b": "Too high",
+    "option_c": "Too low",
+    "answer": "Too low",
+    "explanation": "Five full-timers should log around 200 hours. 40 looks like one person's week, so the total probably caught a single row or an average."
+   },
+   "caption": "Sanity check your SUM before you send it 🍪\nFive full timers and the weekly hours total says 40. Something's off.\nGuess before you swipe.\nSend this to whoever signs off on timesheet totals.\n\nFree daily game, link in bio.\n\n#exceltips #spreadsheets #accountantlife #financeprofessionals #sumformula"
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "reel",
+   "card": {
+    "card_id": "SS-9111",
+    "game_type": "What's Missing",
+    "prompt": "Request: \"Make place cards for Friday's client dinner.\" What do you need first?",
+    "option_a": "Gold or silver ink?",
+    "option_b": "What card stock weight?",
+    "option_c": "Who's coming?",
+    "answer": "Who's coming?",
+    "explanation": "Place cards are names, so the guest list comes first."
+   },
+   "scene": {
+    "time": "WED · 4:30 PM",
+    "line": "The client dinner is Friday. Place cards are on you.",
+    "beats": [
+     [
+      {
+       "msg": "Make place cards for Friday's client dinner. Printer closes at 5.",
+       "who": "Your boss",
+       "at": "4:30 PM",
+       "initials": "JP"
+      },
+      {
+       "msg": "Cardstock's already on your desk.",
+       "who": "Office manager",
+       "at": "4:32 PM",
+       "initials": "OM"
+      }
+     ]
+    ],
+    "ask": "What do you need before you print them?"
+   },
+   "caption": "Scoping a request: what do you ask first?\nYour boss wants place cards for Friday's client dinner. It's Saturday and the requests still find you.\nComment A, B or C before the answer shows.\nSend this to whoever's boss says \"you know what I mean.\"\n\nFree daily game, link in bio.\n\n#accountantlife #financeprofessionals #financeteam #brainteaser #spreadsheets"
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "joke",
+   "joke_id": "J-106",
+   "setup": "What did accounts receivable text the customer?",
+   "punchline": "\"u up? also u owe me\"",
+   "caption": "AR does not take weekends off.\nSend this to whoever chases invoices on a Saturday.\n\n#accountinghumor #excelhumor #accountantlife #bookkeeping #financehumor"
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "reel",
+   "card": {
+    "card_id": "SS-9152",
+    "game_type": "Excel Detective",
+    "prompt": "A number has a small green triangle in its top-left corner",
+    "option_a": "It's stored as text",
+    "option_b": "It has a comment",
+    "option_c": "It's the largest value",
+    "answer": "It's stored as text",
+    "explanation": "The green triangle is Excel's warning that a number is sitting there as text."
+   },
+   "caption": "Number stored as text: what's the green triangle?\nA little green triangle in the corner and the SUM skips that cell.\nComment A, B or C before the answer shows.\nSend this to whoever has ignored that triangle for years.\n\nFree weekly snack pack email, link in bio.\n\n#exceltips #excelformulas #spreadsheets #accountantlife #financeprofessionals"
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "joke",
+   "joke_id": "J-081",
+   "setup": "Why did the cell break up with the comment?",
+   "punchline": "Tired of that little red flag in the corner.",
+   "caption": "Red flags in the corner of the cell and in the budget.\nSend this to whoever leaves a comment instead of fixing it.\n\n#accountinghumor #excelhumor #spreadsheets #officehumor #accountingmemes"
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "snackq",
+   "card": {
+    "card_id": "SS-1525",
+    "game_type": "Gut Check",
+    "prompt": "Total weekly hours for a 5-person team, all full time, came back as 40.",
+    "option_a": "Looks right",
+    "option_b": "Too high",
+    "option_c": "Too low",
+    "answer": "Too low",
+    "explanation": "Five full-timers should log around 200 hours. 40 looks like one person's week, so the total probably caught a single row or an average."
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "snacka",
+   "card": {
+    "card_id": "SS-1525",
+    "game_type": "Gut Check",
+    "prompt": "Total weekly hours for a 5-person team, all full time, came back as 40.",
+    "option_a": "Looks right",
+    "option_b": "Too high",
+    "option_c": "Too low",
+    "answer": "Too low",
+    "explanation": "Five full-timers should log around 200 hours. 40 looks like one person's week, so the total probably caught a single row or an average."
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "snackq",
+   "card": {
+    "card_id": "SS-9245",
+    "game_type": "Formula Match",
+    "prompt": "Check whether a headcount is an even number, as TRUE or FALSE",
+    "option_a": "EVEN",
+    "option_b": "ROUND",
+    "option_c": "ISEVEN",
+    "answer": "ISEVEN",
+    "explanation": "ISEVEN answers TRUE or FALSE. EVEN rounds a number up to the next even one."
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "snacka",
+   "card": {
+    "card_id": "SS-9245",
+    "game_type": "Formula Match",
+    "prompt": "Check whether a headcount is an even number, as TRUE or FALSE",
+    "option_a": "EVEN",
+    "option_b": "ROUND",
+    "option_c": "ISEVEN",
+    "answer": "ISEVEN",
+    "explanation": "ISEVEN answers TRUE or FALSE. EVEN rounds a number up to the next even one."
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "shop",
+   "product": "iferror-hat",
+   "scene": {
+    "time": "TUE · 2:15 PM",
+    "line": "The client sent the file. As a PDF.",
+    "beats": [
+     [
+      {
+       "msg": "Can you just pull the numbers into Excel real quick?",
+       "who": "Client",
+       "at": "2:15 PM",
+       "initials": "CL"
+      },
+      {
+       "say": "Bad day? There's a formula for that."
+      }
+     ]
+    ]
+   },
+   "caption": "IFERROR embroidered dad hat for spreadsheet people\n\nWhen the day returns an error, show a smile instead. Embroidered, low-key, wearable on casual Friday.\n\nFree shipping. Shop link in bio.\n\n#accountantgifts #exceljokes #accountinghumor #dadhat #cpa"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "shop",
+   "product": "stickers",
+   "scene": {
+    "time": "WED · 10:22 AM",
+    "line": "Your laptop says nothing about you yet.",
+    "beats": [
+     [
+      {
+       "say": "It should say: I fix spreadsheets and I'm not sorry."
+      }
+     ]
+    ]
+   },
+   "caption": "IFERROR sticker sheet for accountants and Excel nerds\n\nFor laptops, water bottles and the monitor of whoever keeps hardcoding totals.\n\nFree shipping. Shop link in bio.\n\n#accountantgifts #exceljokes #laptopstickers #accountinghumor #cpa"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "shop",
+   "product": "blanket",
+   "scene": {
+    "time": "JAN · BUSY SEASON",
+    "line": "Week 3 of working late.",
+    "beats": [
+     [
+      {
+       "msg": "Can you stay a bit later tonight? Tax deadline is coming.",
+       "who": "Your manager",
+       "at": "6:45 PM",
+       "initials": "MG"
+      },
+      {
+       "say": "Fine. But I'm bringing the blanket."
+      }
+     ]
+    ]
+   },
+   "caption": "IFERROR sherpa blanket for busy season accountants\n\nLong nights, cold office, one very soft formula. A cozy gift for the accountant in your life.\n\nFree shipping. Shop link in bio.\n\n#busyseason #accountantgifts #accountinghumor #taxseason #cpa"
+  }
+ ],
+ "stories": []
+}
