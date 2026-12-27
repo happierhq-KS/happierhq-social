@@ -35,150 +35,12 @@
     "platform_id": "18112282727287493"
   },
   "_insights": {
-    "generated_at": "2026-12-21T01:43:56.762Z",
+    "generated_at": "2026-12-27T09:29:19.152Z",
     "days": 21,
     "instagram_followers": 10,
-    "instagram_media_count": 54,
+    "instagram_media_count": 71,
     "facebook_enabled": true,
     "posts": [
-      {
-        "id": "2026-11-30-ig",
-        "card_id": "SS-1518",
-        "type": "carousel",
-        "posted_at": "2026-11-30T12:42:47.635Z",
-        "hook": "Month end Monday 🍪",
-        "instagram": {
-          "views": 4,
-          "reach": 2,
-          "likes": 1,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 1
-        },
-        "facebook": {}
-      },
-      {
-        "id": "2026-12-01-ig",
-        "card_id": "SS-0699",
-        "type": "carousel",
-        "posted_at": "2026-12-01T12:56:56.360Z",
-        "hook": "Hello, December 🍪",
-        "instagram": {
-          "views": 2,
-          "reach": 2,
-          "likes": 2,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 2
-        },
-        "facebook": {}
-      },
-      {
-        "id": "2026-12-01-reel",
-        "card_id": "SS-1609",
-        "type": "reel",
-        "posted_at": "2026-12-01T17:04:10.234Z",
-        "hook": "Coffee cart report says the average ticket is $512.",
-        "instagram": {
-          "views": 15,
-          "reach": 11,
-          "likes": 1,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 1,
-          "avg_watch_seconds": 6.5
-        },
-        "facebook": {}
-      },
-      {
-        "id": "2026-12-02-ig",
-        "card_id": "SS-0281",
-        "type": "carousel",
-        "posted_at": "2026-12-02T12:33:33.134Z",
-        "hook": "Midweek brain stretch 🍪",
-        "instagram": {
-          "views": 6,
-          "reach": 2,
-          "likes": 2,
-          "comments": 2,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 4
-        },
-        "facebook": {}
-      },
-      {
-        "id": "2026-12-03-ig",
-        "card_id": "SS-1607",
-        "type": "carousel",
-        "posted_at": "2026-12-03T14:03:50.563Z",
-        "hook": "Thursday means a tougher one 🍪",
-        "instagram": {
-          "views": 9,
-          "reach": 2,
-          "likes": 0,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 0
-        },
-        "facebook": {}
-      },
-      {
-        "id": "2026-12-03-reel",
-        "card_id": "SS-0716",
-        "type": "reel",
-        "posted_at": "2026-12-03T18:41:21.063Z",
-        "hook": "Blank cells in your AVERAGE. Do they count as zero or not at all?",
-        "instagram": {
-          "views": 15,
-          "reach": 13,
-          "likes": 1,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 1,
-          "avg_watch_seconds": 3.4
-        },
-        "facebook": {}
-      },
-      {
-        "id": "2026-12-04-ig",
-        "card_id": "RECAP",
-        "type": "carousel",
-        "posted_at": "2026-12-04T13:16:43.664Z",
-        "hook": "Friday snack box, four deep 🍪",
-        "instagram": {
-          "views": 3,
-          "reach": 2,
-          "likes": 0,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 0
-        },
-        "facebook": {}
-      },
-      {
-        "id": "2026-12-05-ig",
-        "card_id": "SS-0135",
-        "type": "carousel",
-        "posted_at": "2026-12-05T14:25:56.862Z",
-        "hook": "SUMIF ranges that don't line up: Excel tip 🍪",
-        "instagram": {
-          "views": 9,
-          "reach": 3,
-          "likes": 1,
-          "comments": 0,
-          "saves": 0,
-          "shares": 0,
-          "total_interactions": 1
-        },
-        "facebook": {}
-      },
       {
         "id": "2026-12-06-ig",
         "card_id": "SS-0091",
@@ -591,8 +453,8 @@
         "posted_at": "2026-12-16T17:30:49.159Z",
         "hook": "Vague report request: what do you ask first?",
         "instagram": {
-          "views": 36,
-          "reach": 36,
+          "views": 37,
+          "reach": 37,
           "likes": 0,
           "comments": 0,
           "saves": 0,
@@ -741,7 +603,7 @@
           "saves": 0,
           "shares": 0,
           "total_interactions": 0,
-          "avg_watch_seconds": 1.7
+          "avg_watch_seconds": 1.6
         },
         "facebook": {}
       },
@@ -803,7 +665,7 @@
           "saves": 0,
           "shares": 0,
           "total_interactions": 0,
-          "avg_watch_seconds": 1.3
+          "avg_watch_seconds": 1.4
         },
         "facebook": {}
       },
@@ -822,12 +684,7 @@
         "type": "story",
         "posted_at": "2026-12-20T15:36:55.629Z",
         "hook": "",
-        "instagram": {
-          "views": 1,
-          "reach": 0,
-          "shares": 0,
-          "total_interactions": 0
-        },
+        "instagram": {},
         "facebook": {}
       },
       {
@@ -837,8 +694,8 @@
         "posted_at": "2026-12-20T17:36:24.468Z",
         "hook": "Excel sheet names with spaces: fix the formula",
         "instagram": {
-          "views": 119,
-          "reach": 109,
+          "views": 129,
+          "reach": 119,
           "likes": 0,
           "comments": 0,
           "saves": 0,
@@ -855,8 +712,8 @@
         "posted_at": "2026-12-20T22:42:43.493Z",
         "hook": "Day 1 of close and the bank rec is already giving attitude.",
         "instagram": {
-          "views": 21,
-          "reach": 17,
+          "views": 81,
+          "reach": 79,
           "likes": 0,
           "comments": 0,
           "saves": 0,
@@ -871,6 +728,333 @@
         "card_id": "SS-0136",
         "type": "story",
         "posted_at": "2026-12-20T23:22:08.651Z",
+        "hook": "",
+        "instagram": {},
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-21-reel",
+        "card_id": "SS-0665",
+        "type": "reel",
+        "posted_at": "2026-12-21T17:15:31.494Z",
+        "hook": "SUMIFS or pasted values: which report stays right?",
+        "instagram": {
+          "views": 135,
+          "reach": 119,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 0.8
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-21-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-21T22:39:37.778Z",
+        "hook": "The quick question is never quick and neither is the answer.",
+        "instagram": {
+          "views": 93,
+          "reach": 81,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "avg_watch_seconds": 2
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-21-shop",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-22T01:22:22.980Z",
+        "hook": "Month end close wine mug for accountants",
+        "instagram": {
+          "views": 10,
+          "reach": 8,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 6.5
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-22-reel",
+        "card_id": "SS-0310",
+        "type": "reel",
+        "posted_at": "2026-12-22T17:18:55.457Z",
+        "hook": "COUNTA vs COUNT: how to count cells that aren't blank",
+        "instagram": {
+          "views": 61,
+          "reach": 56,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 1.2
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-22-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-22T22:50:47.665Z",
+        "hook": "Small talk is just journal entries with worse timing.",
+        "instagram": {
+          "views": 85,
+          "reach": 76,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "avg_watch_seconds": 1.6
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-23-reel",
+        "card_id": "SS-9121",
+        "type": "reel",
+        "posted_at": "2026-12-23T17:30:36.552Z",
+        "hook": "Check AI output for bad data before you send it",
+        "instagram": {
+          "views": 24,
+          "reach": 22,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 3.2
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-23-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-24T02:42:58.371Z",
+        "hook": "Every file I've ever sent had a little faith in it.",
+        "instagram": {
+          "views": 90,
+          "reach": 76,
+          "likes": 2,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 2,
+          "avg_watch_seconds": 1.6
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-23-shop",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-24T02:43:31.771Z",
+        "hook": "Reconciliation plug mug for month end close",
+        "instagram": {
+          "views": 82,
+          "reach": 66,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "avg_watch_seconds": 1.8
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-24-ig",
+        "card_id": "SS-2372",
+        "type": "carousel",
+        "posted_at": "2026-12-24T16:48:46.164Z",
+        "hook": "AI merge duplicate customers: what do you ask first? 🍪",
+        "instagram": {
+          "views": 4,
+          "reach": 2,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-24-reel",
+        "card_id": "SS-0129",
+        "type": "reel",
+        "posted_at": "2026-12-24T21:54:03.998Z",
+        "hook": "Fix the divide by zero error with IF: which formula?",
+        "instagram": {
+          "views": 114,
+          "reach": 96,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 2
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-24-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-25T02:18:32.153Z",
+        "hook": "Good boy, just don't ask him to look back.",
+        "instagram": {
+          "views": 104,
+          "reach": 85,
+          "likes": 3,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 3,
+          "avg_watch_seconds": 2.6
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-25-reel",
+        "card_id": "SS-0294",
+        "type": "reel",
+        "posted_at": "2026-12-25T21:54:25.430Z",
+        "hook": "Next number in the sequence: 2, 1, 4, 3, 6, 5",
+        "instagram": {
+          "views": 150,
+          "reach": 123,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 1.6
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-25-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-26T02:08:50.757Z",
+        "hook": "The bank rec doesn't know it's a holiday.",
+        "instagram": {
+          "views": 57,
+          "reach": 52,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "avg_watch_seconds": 1
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-25-shop",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-26T02:09:22.947Z",
+        "hook": "PBC list mug for accountants surviving audit season",
+        "instagram": {
+          "views": 48,
+          "reach": 44,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 1.9
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-26-ig",
+        "card_id": "SS-1520",
+        "type": "carousel",
+        "posted_at": "2026-12-26T15:21:48.045Z",
+        "hook": "Average per workshop looks off: spot the error 🍪",
+        "instagram": {
+          "views": 1,
+          "reach": 1,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-26-snack-story-q",
+        "card_id": "SS-1520",
+        "type": "story",
+        "posted_at": "2026-12-26T15:22:00.315Z",
+        "hook": "",
+        "instagram": {
+          "views": 4,
+          "reach": 0,
+          "shares": 0,
+          "total_interactions": 0
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-26-reel",
+        "card_id": "SS-1656",
+        "type": "reel",
+        "posted_at": "2026-12-26T19:38:08.557Z",
+        "hook": "Chart request: what do you ask before you build it?",
+        "instagram": {
+          "views": 89,
+          "reach": 73,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 0,
+          "avg_watch_seconds": 0.9
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-26-joke",
+        "card_id": "",
+        "type": "reel",
+        "posted_at": "2026-12-26T23:04:42.212Z",
+        "hook": "Honestly a fair opener.",
+        "instagram": {
+          "views": 170,
+          "reach": 150,
+          "likes": 1,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "avg_watch_seconds": 1.4
+        },
+        "facebook": {}
+      },
+      {
+        "id": "2026-12-26-snack-story-a",
+        "card_id": "SS-1520",
+        "type": "story",
+        "posted_at": "2026-12-26T23:04:55.554Z",
         "hook": "",
         "instagram": {
           "views": 1,
