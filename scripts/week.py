@@ -12,7 +12,8 @@ Each post: {"date", "kind", "caption"} plus
   joke      joke_id, setup, punchline                    Reel, 5:30 PM
   reel      card (short, easy; no date in the Card Bank) {card_id, game_type, prompt, option_a, option_b, option_c, answer, explanation}   Reel, 12:00 PM
             Tue, Thu and Sat reels also get a "scene" (a short work moment before the question; format in scripts/story_render.py)
-  carousel  card                                         2 slides, 7:30 AM (9:00 AM weekends)
+  puzzle    card (short Spot the Pattern)                Reel, 7:30 AM Thu and 9:00 AM Sat; never gets a scene
+  carousel  card                                         2 slides, 7:30 AM (9:00 AM weekends); not in the weekly plan since Jan 2, 2027
   recap     cards [card or "date of a post above", ...], week_label   7:30 AM
   shop      product (key in queue/products.json), scene {time, line, beats, reveal?}   Error Department Reel, 8:00 PM
             prep fills these from queue/shop_scenes.json (scene + caption per product), so they need no writing
@@ -29,9 +30,11 @@ sys.path.insert(0, HERE)
 NY = ZoneInfo("America/New_York")
 RENDER_VERSION = 6  # bump to re-render everything still waiting
 SCENE_DAYS = (1, 3, 5)  # story Reels replace the plain snack Reel Tue, Thu, Sat (Kristin, Dec 10, 2026)
-# 16 posts a week (Kristin, Dec 10, 2026): a snack Reel and a joke Reel every day, hard-card carousels Thu and Sat.
-PLAN = [("reel", 0), ("joke", 0), ("reel", 1), ("joke", 1), ("reel", 2), ("joke", 2), ("carousel", 3), ("reel", 3), ("joke", 3),
-        ("reel", 4), ("joke", 4), ("carousel", 5), ("reel", 5), ("joke", 5), ("reel", 6), ("joke", 6),
+# 16 posts a week (Kristin, Dec 10, 2026): a snack Reel and a joke Reel every day, number-puzzle Reels Thu and Sat
+# (Kristin, Jan 2, 2027: they replace the carousels, which only reached 1 to 3 people).
+PUZZLE_DAYS = (3, 5)
+PLAN = [("reel", 0), ("joke", 0), ("reel", 1), ("joke", 1), ("reel", 2), ("joke", 2), ("puzzle", 3), ("reel", 3), ("joke", 3),
+        ("reel", 4), ("joke", 4), ("puzzle", 5), ("reel", 5), ("joke", 5), ("reel", 6), ("joke", 6),
         # Weekend Sheet Snacks Stories (Kristin, Dec 15, 2026): the day's snack at 10 AM, the answer at 6 PM, Sat and Sun.
         ("snackq", 5), ("snacka", 5), ("snackq", 6), ("snacka", 6)]
 STORY_KINDS = {"snackq", "snacka"}
@@ -70,7 +73,7 @@ def when(date, kind):
 
 
 def post_id(p):
-    return p["date"] + {"joke": "-joke", "reel": "-reel", "shop": "-shop", "snackq": "-snack-story-q",
+    return p["date"] + {"joke": "-joke", "reel": "-reel", "shop": "-shop", "puzzle": "-puzzle", "snackq": "-snack-story-q",
                         "snacka": "-snack-story-a"}.get(p["kind"], "-ig")
 
 
@@ -90,6 +93,12 @@ def _base(o, kind):
 
 
 def music(p):
+    if p["kind"] == "puzzle":  # goes out between last night's Reels and the noon one, so skip all their songs
+        d = day(p["date"])
+        near = [(d, "reel"), (d, "joke"), (d - dt.timedelta(days=1), "joke"), (d - dt.timedelta(days=1), "shop")]
+        avoid = {music({"date": x.isoformat(), "kind": k}).split("@")[0] for x, k in near}
+        pool = MOODS["reel"] + MOODS["joke"]
+        return f"{next((m for m in pool if m not in avoid), pool[0])}@{d.toordinal() % 6}"
     kind = p["kind"] if p["kind"] in MOODS else "reel"
     o = day(p["date"]).toordinal()
     i = SLOTS.index(kind)
@@ -124,7 +133,7 @@ def render(p, out):
         r = errdept_render.render({"product": prod, "scene": p["scene"]}, os.path.join(tmp, "s.mp4"), key)
         shutil.move(r["out"], mp4)
         return [mp4], r["shots"], r["fits"]
-    if p["kind"] == "reel":
+    if p["kind"] in ("reel", "puzzle"):
         import story_render  # light blue look with comment countdown (Dec 10, 2026)
         mp4 = os.path.join(out, pid + ".mp4")
         r = story_render.render({"card": p["card"], "scene": p.get("scene") or {}}, os.path.join(tmp, "r.mp4"), key)
@@ -173,7 +182,7 @@ def check(week):
             if "link in bio" in c.lower():
                 errs.append(f"{t}: jokes don't sell, drop 'link in bio'")
             continue
-        if p["kind"] == "reel" and re.search(r"\b(\d+|five|seven)[ -]seconds?\b", c, re.I):
+        if p["kind"] in ("reel", "puzzle") and re.search(r"\b(\d+|five|seven)[ -]seconds?\b", c, re.I):
             errs.append(f"{t}: don't promise a number of seconds in the caption")
         if p["kind"] == "shop":
             keys = {x["key"] for x in load(p_("queue", "products.json"))}
@@ -232,7 +241,7 @@ def preview(path, out):
 def entries(week, products, queue, start):
     for p in week["posts"]:
         e = {"id": post_id(p), "platform": "instagram",
-             "type": {"joke": "reel", "reel": "reel", "shop": "reel", "snackq": "story", "snacka": "story"}.get(p["kind"], "carousel"),
+             "type": {"joke": "reel", "reel": "reel", "puzzle": "reel", "shop": "reel", "snackq": "story", "snacka": "story"}.get(p["kind"], "carousel"),
              "publish_at": when(p["date"], p["kind"]), "caption": p.get("caption", "")}
         if p["kind"] == "joke":
             e["joke_id"] = p.get("joke_id", "")
@@ -378,7 +387,7 @@ def prep(cards_file, monday):
     rank = lambda c: hashlib.sha1((monday.isoformat() + c["card_id"]).encode()).hexdigest()
     pool.sort(key=rank)
     short = lambda c: len(c["prompt"]) <= 95 and max(len(c[o]) for o in ("option_a", "option_b", "option_c")) <= 34
-    # Daily cards: one per date, shown on the website as that day's challenge. Thu and Sat are hard and post as carousels.
+    # Daily cards: one per date, shown on the website as that day's challenge. Website only; Thu and Sat are hard.
     want = {0: ("12", None), 1: ("12", "Reviewer"), 2: ("12", None), 3: ("3", None), 4: ("12", None), 5: ("3", "Reviewer"), 6: ("1", None)}
     picks, spare, last = {}, {}, ""
     for i in range(7):
@@ -402,10 +411,19 @@ def prep(cards_file, monday):
         deck = "Reviewer" if i in (2, 5) else None
         ok = [c for c in reel_pool if c["game_type"] != last and c not in reels.values() and (not deck or c["deck"] == deck)]
         ok = ok or [c for c in reel_pool if c["game_type"] != last and c not in reels.values()]
+        if i in PUZZLE_DAYS:  # the morning Reel is already a number puzzle
+            ok = [c for c in ok if c["game_type"] != "Spot the Pattern"] or ok
         ok.sort(key=lambda c: c["game_type"] in types)
         reels[i], rspare[i] = ok[0], ok[1]
         last = reels[i]["game_type"]
     reel_left = len(reel_pool) - 7
+    # Number-puzzle Reels: short Spot the Pattern cards, easiest first, no date in the Card Bank.
+    taken_ids = {c["card_id"] for c in [*picks.values(), *reels.values(), *rspare.values()]}
+    puz = [c for c in pool if c["game_type"] == "Spot the Pattern" and short(c) and c["card_id"] not in taken_ids
+           and len(re.findall(r"\d+", c["prompt"])) >= 4 and len(c["prompt"]) <= 45]
+    puz.sort(key=lambda c: c["difficulty"] not in "12")
+    puzzles = {i: puz[n] for n, i in enumerate(PUZZLE_DAYS)}
+    pspare = {i: puz[n + len(PUZZLE_DAYS)] for n, i in enumerate(PUZZLE_DAYS)}
     slim = lambda c: {k: c[k] for k in CARD_KEYS}
     recent = {q.get("product") for q in queue if q["type"] == "story" and q["publish_at"][:10] >= (monday - dt.timedelta(days=14)).isoformat()}
     md = monday.strftime("%m%d")
@@ -429,6 +447,8 @@ def prep(cards_file, monday):
             x["card"] = slim(reels[i])
             if i in SCENE_DAYS:
                 x["scene"] = {}
+        elif kind == "puzzle":
+            x["card"] = slim(puzzles[i])
         else:
             x["card"] = slim(picks[i])
         posts.append({**x, "caption": ""})
@@ -448,14 +468,21 @@ def prep(cards_file, monday):
     used = [q["caption"].split("\n\n")[0] for q in sorted(queue, key=lambda q: q["publish_at"]) if q.get("caption")][-15:]
     line = lambda c: " | ".join([c["card_id"], c["game_type"], "L" + c["difficulty"], c["prompt"], "/".join(filter(None, (c["option_a"], c["option_b"], c["option_c"]))), "ANS " + c["answer"], c["explanation"]])
     print("WEEK FILE", out)
-    print("DAILY CARDS (website; Thu and Sat are also the carousels)"); [print(f" {iso(i)} {line(picks[i])}") for i in range(7)]
+    print("PLAN CHANGE (Kristin, Jan 2, 2027): no more carousels. Thu 7:30 AM and Sat 9:00 AM are now number-puzzle Reels (kind \"puzzle\", already in the week file). "
+          "Anywhere the batch steps say carousel, use these instead: solve them too, swap in the spare if one is wrong or can't be solved in about 10 seconds, and give them no scene. "
+          "Captions follow the snack Reel rules (comment A, B or C, a share line, no cookie emoji, never give the answer). Queue tab format = Puzzle Reel. "
+          "Still 16 captions. In the reply say 16 Reels (7 snacks, 2 number puzzles, 7 jokes) and no carousels.")
+    print("DAILY CARDS (website only)"); [print(f" {iso(i)} {line(picks[i])}") for i in range(7)]
     print("DAILY SPARES"); [print(f" {iso(i)} {line(c)}") for i, c in spare.items()]
     print("REEL CARDS"); [print(f" {iso(i)} {line(reels[i])}") for i in range(7)]
     print("REEL SPARES"); [print(f" {iso(i)} {line(c)}") for i, c in rspare.items()]
+    print("PUZZLE REEL CARDS"); [print(f" {iso(i)} {line(c)}") for i, c in puzzles.items()]
+    print("PUZZLE SPARES"); [print(f" {iso(i)} {line(c)}") for i, c in pspare.items()]
     cells = [[f"Cards!V{c['_row']}:W{c['_row']}", ["queued", "'" + iso(i)]] for i, c in picks.items() if iso(i) not in taken]
-    cells += [[f"Cards!V{c['_row']}:W{c['_row']}", ["queued", ""]] for c in reels.values()]
+    cells += [[f"Cards!V{c['_row']}:W{c['_row']}", ["queued", ""]] for c in [*reels.values(), *puzzles.values()]]
     print("CARD CELLS", json.dumps(cells))
     print("REEL CARDS LEFT", reel_left, "(LOW: tell Kristin)" if reel_left < REEL_WARN else "")
+    print("PUZZLE CARDS LEFT", len(puz) - 2, "(LOW: tell Kristin)" if len(puz) - 2 < 8 else "")
     n = 2 + (monday - dt.date(2026, 12, 14)).days // 7 * 30 % 150  # a different 30 jokes each week
     print(f"JOKES read Jokes!A{n}:D{n + 29} and pick 7 with a blank Status (if fewer than 7, read Jokes!A{n + 30 if n < 122 else 2}:D{n + 59 if n < 122 else 31} too)")
     print("STORIES", stories)
